@@ -4,6 +4,7 @@ using UnityEngine;
 [CreateAssetMenu]
 public class EquipmentWeaponSO : ScriptableObject
 {
+    
      public string itemname;
     public int damge,defence;
     public Itemtype itemtype;
