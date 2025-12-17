@@ -2,11 +2,18 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class item : MonoBehaviour
+public enum itemType
+{
+    Usable,
+    Resource,
+    None
+}
+[CreateAssetMenu]
+public class itemSO : ScriptableObject
 {
     [SerializeField] private string iitemName;
     [SerializeField] private int iitemQuatity;
-    [SerializeField] private Sprite sspriteItem;
+    [SerializeField] private Sprite spriteItem;
     [TextArea]
     [SerializeField] private string itemDescrition;
     public Itemtype itemtype;
@@ -18,7 +25,7 @@ public class item : MonoBehaviour
     }
     public void dropItem()
     {
-            int leftOverItem = im.appItem(iitemName, iitemQuatity, sspriteItem,itemDescrition,itemtype);
+            int leftOverItem = im.appItem(iitemName, iitemQuatity, spriteItem,itemDescrition,itemtype);
             if (leftOverItem <= 0)
             { 
             }
