@@ -5,7 +5,7 @@ using UnityEngine;
 public class StatManager : MonoBehaviour
 {
     private List<WeaponStatSO> weaponStatDatabase;
-    private List<ArmorStatSO> armorStatDatabase;
+    private List<ArmorStatSo> armorStatDatabase;
     private List<PlayerStatSO> playerCharacterStatDatabase;
     private List<SkillStatSO> playerSkillStatDatabase;
 
