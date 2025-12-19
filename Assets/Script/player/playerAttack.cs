@@ -30,4 +30,21 @@ public class playerAttack : MonoBehaviour
             timeUntilMelee -= this.ttime;
         } 
     }
+    public void skill(Animator ani,float dmg,buffType buffType)
+    {
+        ani.SetTrigger("");
+    }
+    public void ultimate(Animator ani,float dmg,buffType buffType)
+    {
+    ani.SetTrigger("");
+    }
+}
+public enum buffType
+{
+    atkBuff,
+    defBuff,
+    reduceCooldown,
+    walkSpeed,
+    numberOfUses,
+    none
 }

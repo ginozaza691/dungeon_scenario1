@@ -7,13 +7,13 @@ using UnityEngine.UI;
 public class ahhhh : MonoBehaviour
 {
 public float damage;
-public MonsterHealthManger mhm;
+public MonsterHealthBar afrekingstonelizard;
 
         void OnTriggerEnter2D(Collider2D collision)
     {
         if (collision.gameObject.name == "afrekingstonelizard")
         {
-            mhm.takingDamage(damage);
+            afrekingstonelizard.takingDamage(damage);
         }
     }
 }

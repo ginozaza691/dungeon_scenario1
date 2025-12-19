@@ -4,7 +4,7 @@ using UnityEditorInternal;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class MonsterHealthManger : MonoBehaviour
+public class MonsterHealthBar : MonoBehaviour
 {
 
     public RectTransform health;
@@ -21,19 +21,12 @@ void Start()
         healthAmount -= damage;
         healthBar.fillAmount = healthAmount/maxHealth;
     }
-    public void heal(float healingAmount)
+    public void DeathCheck()
     {
-        healthAmount += healingAmount;
-        healthAmount = Mathf.Clamp(healthAmount, 0,maxHealth);
-        healthBar.fillAmount = healthAmount/maxHealth;
-    }
-    public void maxHealthUpdate()
-    {
-        border.sizeDelta = new Vector2(maxHealth,border.rect.height);
-    }
-    public void allPlayerHealth()
-    {
-
+        if(healthAmount <= 0)
+        {
+            Destroy(gameObject); 
+        }
     }
 }
 

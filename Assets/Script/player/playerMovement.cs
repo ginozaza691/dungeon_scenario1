@@ -18,10 +18,10 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private Transform groundCheck;
     [SerializeField] private LayerMask groundLayer;
     [SerializeField] private LayerMask entityLayer;
-    [SerializeField] private Animator ani;
+    [SerializeField] private Animator normalAttack;
     [SerializeField] private float meleeSpeed;
     [SerializeField] private float dmg;
-    [SerializeField] private Animator ani2;
+    [SerializeField] private Animator playerMoveentAnimation;
     void Start()
     {
         playerAttack = GetComponent<playerAttack>();
@@ -30,26 +30,34 @@ public class PlayerMovement : MonoBehaviour
     {
         if (Input.GetAxis("Horizontal") != 0)
         {
-            ani2.SetBool("walking", true);
+            playerMoveentAnimation.SetBool("walking", true);
             horizontal = Input.GetAxis("Horizontal");
 
         }
         else
         {
-            ani2.SetBool("walking", false);
+            playerMoveentAnimation.SetBool("walking", false);
         }
         Flip();
 
         if (Input.GetButtonDown("Jump") == true && IsGrounded())
         {
-            ani2.SetBool("jump", true);
+            playerMoveentAnimation.SetBool("jump", true);
             rb.velocity = new Vector2(rb.velocity.x, jumpPower);
         }
-        else{ani2.SetBool("jump", false);}
-        if (Input.GetMouseButtonDown(0))
+        else{playerMoveentAnimation.SetBool("jump", false);}
+        if (Input.GetKeyDown(KeyCode.J))
         {
-            
-            playerAttack.attack(this.ani,this.meleeSpeed,this.dmg);
+            //normal Attack
+            playerAttack.attack(this.normalAttack,this.meleeSpeed,this.dmg);
+        }
+        if (Input.GetKeyDown(KeyCode.K))
+        {
+            //skill
+        }
+        if (Input.GetKeyDown(KeyCode.L))
+        {
+            //ultimate
         }
     }
 
