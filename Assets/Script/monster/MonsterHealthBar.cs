@@ -12,14 +12,14 @@ public class MonsterHealthBar : MonoBehaviour
     public Image healthBar;
     public float healthAmount;
     public float maxHealth;
-void Start() 
+    void Update()
     {
-        healthAmount = maxHealth;
+        DeathCheck();
     }
     public void takingDamage(float damage)
     {
-        healthAmount -= damage;
-        healthBar.fillAmount = healthAmount/maxHealth;
+            healthAmount -= damage;
+            healthBar.fillAmount = healthAmount / maxHealth;
     }
     public void DeathCheck()
     {

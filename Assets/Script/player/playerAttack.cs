@@ -46,5 +46,5 @@ public enum buffType
     reduceCooldown,
     walkSpeed,
     numberOfUses,
-    none
+    normalAttack
 }
