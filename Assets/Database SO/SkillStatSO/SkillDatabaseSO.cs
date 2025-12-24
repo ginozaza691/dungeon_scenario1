@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
 [CreateAssetMenu]
-public class SkillStatSO : ScriptableObject
+public class SkillDatabaseSO : ScriptableObject
 {
    public string skillName;
    public float skillHP;

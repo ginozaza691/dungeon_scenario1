@@ -4,10 +4,10 @@ using UnityEngine;
 
 public class StatManager : MonoBehaviour
 {
-    private List<WeaponStatSO> weaponStatDatabase;
-    private List<ArmorStatSo> armorStatDatabase;
-    private List<PlayerStatSO> playerCharacterStatDatabase;
-    private List<SkillStatSO> playerSkillStatDatabase;
+    //private List<WeaponStatSO> weaponStatDatabase;
+    //private List<ArmorStatSo> armorStatDatabase;
+    //private List<PlayerStatSO> playerCharacterStatDatabase;
+    //private List<SkillStatSO> playerSkillStatDatabase;
 
     public void UpdateHP(float damage)
     {

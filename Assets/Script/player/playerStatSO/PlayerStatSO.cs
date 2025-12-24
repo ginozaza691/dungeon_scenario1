@@ -8,5 +8,5 @@ public string playerName;
 public float playerHP;
 public float playerDamge;
 public float playerDefense;
-public WeaponStatSO playerWeaponType;
+public ItemDatabaseSO playerWeaponType;
 }
