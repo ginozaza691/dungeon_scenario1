@@ -12,6 +12,7 @@ public class MonsterHealthBar : MonoBehaviour
     public Image healthBar;
     public float healthAmount;
     public float maxHealth;
+    public MonsterStatus monsterStatus;
     void Update()
     {
         DeathCheck();
@@ -20,6 +21,7 @@ public class MonsterHealthBar : MonoBehaviour
     {
             healthAmount -= damage;
             healthBar.fillAmount = healthAmount / maxHealth;
+            monsterStatus.animatorMonster.SetTrigger("takingDamge");
     }
     public void DeathCheck()
     {

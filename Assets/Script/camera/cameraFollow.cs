@@ -7,12 +7,11 @@ public class CameraFollow : MonoBehaviour
     public float FollowSpeed = 2f;
     public float yOffset =1f;
     public Transform target;
-        public Transform playercamera;
+    public Transform playercamera;
     public Transform playercamera1;
     public Transform playercamera2;
     public Transform playercamera3;
 
-    // Update is called once per frame
     void Start ()
     {
     playercamera = GameObject.Find("player").GetComponent<Transform>();

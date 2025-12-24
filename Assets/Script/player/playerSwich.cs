@@ -15,6 +15,8 @@ public class playerSwich : MonoBehaviour
     public PlayerStatus playerStatus1;
     public PlayerStatus playerStatus2;
     public PlayerStatus playerStatus3;
+    public Transform playerTranform,playerTranform1,playerTranform2,playerTranform3;
+    public EnemyFollowPlayer enemyFollowPlayer;
 
     public bool playerActive = true;
     public bool player1Active = false;
@@ -31,12 +33,18 @@ public class playerSwich : MonoBehaviour
     playerStatus1 = GameObject.Find("player1").GetComponent<PlayerStatus>();
     playerStatus2 = GameObject.Find("player2").GetComponent<PlayerStatus>();
     playerStatus3 = GameObject.Find("player3").GetComponent<PlayerStatus>();
+    playerTranform = GameObject.Find("player").GetComponent<Transform>();
+    playerTranform1 = GameObject.Find("player1").GetComponent<Transform>();
+    playerTranform2 = GameObject.Find("player2").GetComponent<Transform>();
+    playerTranform3 = GameObject.Find("player3").GetComponent<Transform>();
 
 
             player.enabled = true;
             player1.enabled = false;
             player2.enabled = false;
             player3.enabled = false;
+
+            enemyFollowPlayer.target = playerTranform;
     }
     void Update()
     {
@@ -76,6 +84,9 @@ public class playerSwich : MonoBehaviour
             player1Active = false;
             player2Active = false;
             player3Active = false;
+
+            enemyFollowPlayer.target = playerTranform;
+
             equipedSlotArmor.clearEquipedSlot();
             equipedSlotWeapon.clearEquipedSlot();
             equipedSlotWeapon.equipGear(playerStatus.weaponitemSprite,playerStatus.weaponitemname,playerStatus.weaponitemDescription,playerStatus.weaponitemtype);
@@ -97,6 +108,9 @@ public class playerSwich : MonoBehaviour
             player1Active = true;
             player2Active = false;
             player3Active = false;
+
+            enemyFollowPlayer.target = playerTranform1;
+
             equipedSlotArmor.clearEquipedSlot();
             equipedSlotWeapon.clearEquipedSlot();
             equipedSlotWeapon.equipGear(playerStatus1.weaponitemSprite,playerStatus1.weaponitemname,playerStatus1.weaponitemDescription,playerStatus1.weaponitemtype);
@@ -118,6 +132,9 @@ public class playerSwich : MonoBehaviour
             player1Active = false;
             player2Active = true;
             player3Active = false;
+
+            enemyFollowPlayer.target = playerTranform2;
+
             equipedSlotArmor.clearEquipedSlot();
             equipedSlotWeapon.clearEquipedSlot();
             equipedSlotWeapon.equipGear(playerStatus2.weaponitemSprite,playerStatus2.weaponitemname,playerStatus2.weaponitemDescription,playerStatus2.weaponitemtype);
@@ -139,6 +156,8 @@ public class playerSwich : MonoBehaviour
             player1Active = false;
             player2Active = false;
             player3Active = true;
+
+            enemyFollowPlayer.target = playerTranform3;
 
             equipedSlotArmor.clearEquipedSlot();
             equipedSlotWeapon.clearEquipedSlot();

@@ -7,7 +7,7 @@ public class PlayerMovement : MonoBehaviour
 {
     private playerAttack playerAttack;
     private float horizontal;
-    private float speed = 8f;
+    [SerializeField] private float speed = 8f;
     private float jumpPower = 22f;
     private bool isFacingRight = true;
 

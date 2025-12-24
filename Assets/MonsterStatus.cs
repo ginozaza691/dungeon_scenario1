@@ -18,7 +18,6 @@ monsterHealthBar.healthAmount = healthMonster;
 defenseMonster = monsterSO.defenseMonster;
 damgeMonster = monsterSO.damgeMonster;
 spriteMonster = monsterSO.spriteMonster;
-animatorMonster = monsterSO.animatorMonster;
 }
 }
 
