@@ -6,6 +6,7 @@ public class playerSwich : MonoBehaviour
 {
     public EquipedSlot equipedSlotWeapon,equipedSlotArmor;
     public allplayer allplayer;
+    public Transform Target;
     [SerializeField] public CameraFollow cameraFollow;
     public PlayerMovement player;
     public PlayerMovement player1;
@@ -44,7 +45,7 @@ public class playerSwich : MonoBehaviour
             player2.enabled = false;
             player3.enabled = false;
 
-            enemyFollowPlayer.target = playerTranform;
+            Target = playerTranform;
     }
     void Update()
     {
@@ -85,7 +86,7 @@ public class playerSwich : MonoBehaviour
             player2Active = false;
             player3Active = false;
 
-            enemyFollowPlayer.target = playerTranform;
+            Target = playerTranform;
 
             equipedSlotArmor.clearEquipedSlot();
             equipedSlotWeapon.clearEquipedSlot();
@@ -97,7 +98,7 @@ public class playerSwich : MonoBehaviour
     {
         if (player1Active == false)
         {
-                    string weaponname = playerStatus.weaponitemname;
+        string weaponname = playerStatus.weaponitemname;
         string armorname = playerStatus.armoritemname;
             player.enabled = false;
             player1.enabled = true;
@@ -109,7 +110,7 @@ public class playerSwich : MonoBehaviour
             player2Active = false;
             player3Active = false;
 
-            enemyFollowPlayer.target = playerTranform1;
+            Target = playerTranform1;
 
             equipedSlotArmor.clearEquipedSlot();
             equipedSlotWeapon.clearEquipedSlot();
@@ -133,7 +134,7 @@ public class playerSwich : MonoBehaviour
             player2Active = true;
             player3Active = false;
 
-            enemyFollowPlayer.target = playerTranform2;
+            Target = playerTranform2;
 
             equipedSlotArmor.clearEquipedSlot();
             equipedSlotWeapon.clearEquipedSlot();
@@ -157,7 +158,7 @@ public class playerSwich : MonoBehaviour
             player2Active = false;
             player3Active = true;
 
-            enemyFollowPlayer.target = playerTranform3;
+            Target = playerTranform3;
 
             equipedSlotArmor.clearEquipedSlot();
             equipedSlotWeapon.clearEquipedSlot();

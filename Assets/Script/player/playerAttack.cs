@@ -4,40 +4,46 @@ using UnityEngine;
 
 public class playerAttack : MonoBehaviour
 {
-    public float ttime;
+    float timeUntilMelee;
+    float ttime;
+    public PlayerStatus playerbasedamage;
+    public Collider2D swordCollider2D;
+    public PlayerMovement playerMovement;
+    private void Start() {
+        playerMovement = GetComponent<PlayerMovement>();
+    }
     void Update()
     {
-       ttime = Time.deltaTime+1;
+       ttime = Time.deltaTime;
+       timeUntilMelee -= this.ttime;
     }
-    float timeUntilMelee;
-    void OnTriggerEnter2D(Collider2D other)
+    void OnTriggerEnter2D(Collider2D swordCollider2D)
     {
-        if (other.tag == "Enemy")
+        if (swordCollider2D.TryGetComponent(out MonsterHealthBar monsterHealth))
         {
-            
+            monsterHealth.takingDamage(playerbasedamage.damge);
         }
     }
-    public void attack(Animator ani,float meleeSpeed,float dmg)
+    public void attack(Animator ani,float meleeSpeed)
     {
         if (timeUntilMelee <= 0f)
         {
-           // Debug.Log("attacked");
             ani.SetTrigger("attack");
             timeUntilMelee = meleeSpeed;
         }
-        else
-        {
-            timeUntilMelee -= this.ttime;
-        } 
+
     }
     public void skill(Animator ani,float dmg,buffType buffType)
     {
-        ani.SetTrigger("");
+        ani.SetTrigger("skill");
     }
     public void ultimate(Animator ani,float dmg,buffType buffType)
     {
-    ani.SetTrigger("");
+
+    ani.SetTrigger("ultimate");
+
     }
+
 }
 public enum buffType
 {

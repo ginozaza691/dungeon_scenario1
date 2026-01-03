@@ -37,6 +37,7 @@ void Update()
     }
 private void FixedUpdate() 
     {
+    if(target == playerSwich.Target){
     float dir = target.position.x - rb.position.x;
     float dist = Mathf.Abs(dir);
         if(dist > maxDistance)
@@ -56,11 +57,17 @@ private void FixedUpdate()
         {
            fire(); 
         }
+        }
+        else
+        {
+            target = playerSwich.Target;
+        }
     }
 private void OnDrawGizmosSelected() 
     {
         Gizmos.color = Color.green;
         Gizmos.DrawWireSphere(transform.position,shootingRange);
+        Gizmos.DrawWireSphere(transform.position,maxDistance);
     }
 public void fire()
     {

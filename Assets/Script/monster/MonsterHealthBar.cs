@@ -19,6 +19,7 @@ public class MonsterHealthBar : MonoBehaviour
     }
     public void takingDamage(float damage)
     {
+        Debug.Log("taking "+damage);
             healthAmount -= damage;
             healthBar.fillAmount = healthAmount / maxHealth;
             monsterStatus.animatorMonster.SetTrigger("takingDamge");

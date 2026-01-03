@@ -20,7 +20,6 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private LayerMask entityLayer;
     [SerializeField] private Animator normalAttack;
     [SerializeField] private float meleeSpeed;
-    [SerializeField] private float dmg;
     [SerializeField] private Animator playerMoveentAnimation;
     void Start()
     {
@@ -49,7 +48,7 @@ public class PlayerMovement : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.J))
         {
             //normal Attack
-            playerAttack.attack(this.normalAttack,this.meleeSpeed,this.dmg);
+            playerAttack.attack(this.normalAttack,this.meleeSpeed);
         }
         if (Input.GetKeyDown(KeyCode.K))
         {
@@ -57,7 +56,7 @@ public class PlayerMovement : MonoBehaviour
         }
         if (Input.GetKeyDown(KeyCode.L))
         {
-            //ultimate
+            playerAttack.ultimate(this.playerMoveentAnimation,0,buffType.atkBuff);
         }
     }
 

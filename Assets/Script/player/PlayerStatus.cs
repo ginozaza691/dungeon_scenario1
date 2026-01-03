@@ -25,6 +25,7 @@ public Itemtype weaponitemtype;
 [SerializeField] public int maxHealth;
 [SerializeField] public int damge;
 [SerializeField] public int defence; 
+[SerializeField] public float meleeSpeed;
 
 public inventoryManager inventoryManager;
 public EquipmentSolibray equipmentSolibray;

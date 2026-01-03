@@ -23,7 +23,7 @@ public class swicherPoint : MonoBehaviour
         //countdownText.text = currentTime.ToString("0");
         if (swicherPointCount < 4)
         {
-            currentTime -= 1 * Time.deltaTime;
+            currentTime -= Time.deltaTime;
             timerRest();
             coolDown(currentTime,startingTime);
         }
