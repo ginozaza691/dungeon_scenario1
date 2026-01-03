@@ -1,0 +1,132 @@
+using System.Collections;
+using System.Collections.Generic;
+using Unity.VisualScripting;
+using UnityEngine;
+
+public class InventoryPresenter : MonoBehaviour
+{
+    public static InventoryPresenter Instance; //Singleton
+
+    [Header("Model and View")]
+    private InventoryModel inventoryModel;
+    [SerializeField] private InventoryView[] inventoryView;
+
+    private void Awake()
+    {
+        Instance = this;
+    }
+    private void Start()
+    {
+        //1. Assign the size of itemData[] in InventoryModel by send a parameter to constructor
+        //The size is from the length of array inventoryView (Slots)
+        inventoryModel = new(inventoryView.Length);
+
+        //2. Assign the slot index of each slots for view and model
+        AssignSlotIndex();
+
+        //3. Bind Event and method
+        BindEventAndMethod();
+    }
+
+    private void AssignSlotIndex()
+    {
+        for(int i = 0; i < inventoryView.Length; i++)
+        {
+            inventoryView[i].SlotIndex = i;
+            inventoryModel.itemData[i].slotIndex = i;
+        }
+    }
+
+    private void BindEventAndMethod()
+    {
+        //1. Inventory Change Event
+        inventoryModel.OnInventoryChange += OnInventorySlotChangeHandler;
+
+        //2. Inventory View Detail, Use and Unuse Item Event
+        for (int i = 0; i < inventoryView.Length; i++)
+        {
+            inventoryView[i].OnViewDetail += OnViewDetailHandler;
+            inventoryView[i].OnUseItem += OnUseItemHandler;
+            inventoryView[i].OnUnuseItem += OnUnuseItemHandler;
+        }
+    }
+
+    public void AddItemIntoInventory(ItemSO itemSO, int itemQty)
+    {
+        //1. Check the free slot in inventory
+        int freeSlot = inventoryModel.FindFreeInventorySlot(itemSO);
+
+        //2. if the free slot is not -1 it means there has free slot
+        if(freeSlot != -1)
+        {
+            //3. Start Add item into inventory
+            inventoryModel.AddItem(itemSO, itemQty, freeSlot);
+        }
+    }
+    public void OnInventorySlotChangeHandler(int slotIndex)
+    {
+        ItemData2 itemData = inventoryModel.itemData[slotIndex];
+        inventoryView[slotIndex].UpdateUI(itemData);
+    }
+    public void OnViewDetailHandler(int slotIndex)
+    {
+        ItemData2 itemData = inventoryModel.InventorySlotDetail(slotIndex);
+        inventoryView[slotIndex].UpdateUIWhenSelect(itemData);
+    }
+    public void OnUseItemHandler(int slotIndex)
+    {
+        //1. Check if the selected item can be use and is there empty equipment slot
+
+        int freeSlot = inventoryModel.FindFreeEquipmentSlot(slotIndex);
+
+        if (inventoryModel.UseItem(slotIndex) == 0
+            && freeSlot != -1)
+        {
+            //2. Add Item into equipment free slot ** qty of item always be 1 **
+            inventoryModel.AddItem(inventoryModel.itemData[slotIndex].itemSO, 1, freeSlot);
+
+            //3. Remove the item from inventory slot ** qty of item always be 1 **
+            inventoryModel.RemoveItem(slotIndex, 1);
+        }
+
+        else if (inventoryModel.UseItem(slotIndex) == 1)
+        {
+            //Consume item
+            //ApplyEffect call another presenter to apply effect
+            //inventoryModel.RemoveItem(slotIndex, 1);
+        }
+
+        else
+        {
+            Debug.Log("Equipment slot is full or item cannot be used");
+        }
+    }
+    public void OnUnuseItemHandler(int slotIndex)
+    {
+        //Weapon slot = [itemData[] Length - 1]
+        //Armor slot = [itemData[] Length - 2]
+
+        if(slotIndex == inventoryModel.itemData[inventoryModel.itemData.Length - 1].slotIndex
+            || slotIndex == inventoryModel.itemData[inventoryModel.itemData.Length - 2].slotIndex)
+        {
+            //1.Check free slot in inventory to unequip
+            int freeslot = inventoryModel.FindFreeInventorySlot(inventoryModel.itemData[slotIndex].itemSO);
+
+            //2. if freeslot != -1 means there has a free slot
+            if(freeslot != -1)
+            {
+                //3.Add Item into inventory
+                inventoryModel.AddItem(inventoryModel.itemData[slotIndex].itemSO, 1, freeslot);
+
+                //4.Remove Item from equipment slot
+                inventoryModel.RemoveItem(slotIndex, 1);
+            }
+        }
+
+        else
+        {
+            Debug.Log("Cannot unequip item because inventory is full");
+        }
+    }
+
+}
