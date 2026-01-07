@@ -11,6 +11,10 @@ public class InventoryPresenter : MonoBehaviour
     private InventoryModel inventoryModel;
     [SerializeField] private InventoryView[] inventoryView;
 
+    /// <test field>
+    public ItemSO itemSO;
+    /// 
+
     private void Awake()
     {
         Instance = this;
@@ -28,6 +32,31 @@ public class InventoryPresenter : MonoBehaviour
         BindEventAndMethod();
     }
 
+    /// <summary>
+    /// Test Method
+    /// </summary>
+    private void Update()
+    {
+        if (Input.GetKeyDown(KeyCode.W))
+        {
+            AddItemIntoInventory(itemSO, 1);
+        }
+    }
+
+    private void OnDestroy() //Unsubscribe Event
+    {
+        //Model Event
+        inventoryModel.OnInventoryChange -= OnInventorySlotChangeHandler;
+
+        //View Event
+        for (int i = 0; i < inventoryView.Length; i++)
+        {
+            inventoryView[i].OnViewDetail -= OnViewDetailHandler;
+            inventoryView[i].OnUseItem -= OnUseItemHandler;
+            inventoryView[i].OnUnuseItem -= OnUnuseItemHandler;
+        }
+    }
+
     private void AssignSlotIndex()
     {
         for(int i = 0; i < inventoryView.Length; i++)
@@ -39,10 +68,10 @@ public class InventoryPresenter : MonoBehaviour
 
     private void BindEventAndMethod()
     {
-        //1. Inventory Change Event
+        //1. Inventory Change Event //Model
         inventoryModel.OnInventoryChange += OnInventorySlotChangeHandler;
 
-        //2. Inventory View Detail, Use and Unuse Item Event
+        //2. Inventory View Detail, Use and Unuse Item Event //View
         for (int i = 0; i < inventoryView.Length; i++)
         {
             inventoryView[i].OnViewDetail += OnViewDetailHandler;
@@ -71,7 +100,7 @@ public class InventoryPresenter : MonoBehaviour
     public void OnViewDetailHandler(int slotIndex)
     {
         ItemData2 itemData = inventoryModel.InventorySlotDetail(slotIndex);
-        inventoryView[slotIndex].UpdateUIWhenSelect(itemData);
+        if(itemData.itemSO != null) inventoryView[slotIndex].UpdateUIWhenSelect(itemData);
     }
     public void OnUseItemHandler(int slotIndex)
     {

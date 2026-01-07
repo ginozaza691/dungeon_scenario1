@@ -39,11 +39,13 @@ public class ItemSO : ScriptableObject
     public Itemtype itemType;
 }
 
+[CreateAssetMenu(menuName = "ItemSO/WeaponDataSO")]
 public class WeaponSO : ItemSO
 {
     public float damage;
 }
 
+[CreateAssetMenu(menuName = "ItemSO/ArmorDataSO")]
 public class ArmorSO : ItemSO
 {
     public float defense;

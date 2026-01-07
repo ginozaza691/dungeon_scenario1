@@ -20,16 +20,16 @@ public class InventoryModel
     {
         itemData = new ItemData2[slotQty];
 
-        //Assign weapon slot index = [slotQty Length - 1]
-        itemData[slotQty].isThisEquipSlot = true;
+        //Assign weapon slot index = [slotQty Length - 2]
+        itemData[slotQty - 2].isThisEquipSlot = true;
 
-        //Assign armor slot index = [slotQty Length - 2]
+        //Assign armor slot index = [slotQty Length - 1]
         itemData[slotQty - 1].isThisEquipSlot = true;
     }
 
     public void AddItem(ItemSO itemSO, int itemQty, int slotIndex)
     {
-        itemData[slotIndex].itemQty = itemQty;
+        itemData[slotIndex].itemQty += itemQty;
         itemData[slotIndex].itemSO = itemSO;
 
         OnInventoryChange?.Invoke(slotIndex);
@@ -127,16 +127,16 @@ public class InventoryModel
         int freeSlot = -1; //if free slot = -1 means there is no empty equipment slot
 
         //weapon slot index = [slotQty Length]
-        if (itemData[itemData.Length - 1].itemSO == null
+        if (itemData[itemData.Length - 2].itemSO == null
             && itemData[selectedSlotIndex].itemSO.itemType == Itemtype.sword) //Checking if the weapon slot is empty
         {
-            freeSlot = itemData.Length - 1;
+            freeSlot = itemData.Length - 2;
         }
 
-        else if (itemData[itemData.Length - 2].itemSO == null
+        else if (itemData[itemData.Length - 1].itemSO == null
                 && itemData[selectedSlotIndex].itemSO.itemType == Itemtype.armor)
         {
-            freeSlot = itemData.Length - 2;
+            freeSlot = itemData.Length - 1;
         }
 
        return freeSlot;

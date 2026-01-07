@@ -9,24 +9,32 @@ using UnityEngine.UI;
 
 public class InventoryView : MonoBehaviour, IPointerClickHandler
 {
-    public int SlotIndex { get; set; }
+    public int SlotIndex { get; set; } //Auto Assing
 
     [Header("UI")]
-    [SerializeField] private TMP_Text itemNameText;
-    [SerializeField] private TMP_Text itemQtyText;
-    [SerializeField] private Button itemSprite;
-    [SerializeField] private TMP_Text itemDescText;
+    [SerializeField] private TMP_Text itemNameText;//Manual Assign
+    [SerializeField] private TMP_Text itemQtyText;//Auto Assign
+    [SerializeField] private Button itemSprite; //Auto Assign
+    [SerializeField] private TMP_Text itemDescText;// Manuak Assign
 
     public event Action<int> OnViewDetail;
     public event Action<int> OnUseItem;
     public event Action<int> OnUnuseItem;
+
+    private void Awake()
+    {
+        itemQtyText = transform.GetChild(0).GetComponent<TMP_Text>();
+        itemSprite = GetComponent<Button>();
+    }
 
     public void UpdateUI(ItemData2 itemData) //Update only Qty and item icon
     {
         Image itemIcon = itemSprite.GetComponent<Image>();
 
         itemQtyText.text = itemData.itemQty.ToString();
-        itemIcon.sprite = itemData.itemSO.itemSprite;
+
+        if (itemData.itemSO == null) itemIcon.sprite = null;
+        else itemIcon.sprite = itemData.itemSO.itemSprite;
         
     }
     public void UpdateUIWhenSelect(ItemData2 itemData) //Update only item name, and item description
