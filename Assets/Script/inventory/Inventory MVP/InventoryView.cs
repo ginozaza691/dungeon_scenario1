@@ -9,13 +9,14 @@ using UnityEngine.UI;
 
 public class InventoryView : MonoBehaviour, IPointerClickHandler
 {
-    public int SlotIndex { get; set; } //Auto Assing
+    public int SlotIndex { get; set; } //Auto Assign
 
     [Header("UI")]
     [SerializeField] private TMP_Text itemNameText;//Manual Assign
     [SerializeField] private TMP_Text itemQtyText;//Auto Assign
     [SerializeField] private Button itemSprite; //Auto Assign
-    [SerializeField] private TMP_Text itemDescText;// Manuak Assign
+    [SerializeField] private TMP_Text itemDescText;// Manual Assign
+    [SerializeField] private Image itemDescSprite; // Manual Assign
 
     public event Action<int> OnViewDetail;
     public event Action<int> OnUseItem;
@@ -41,6 +42,7 @@ public class InventoryView : MonoBehaviour, IPointerClickHandler
     {
         itemNameText.text = itemData.itemSO.itemName;
         itemDescText.text = itemData.itemSO.itemDesc;
+        itemDescSprite.sprite = itemData.itemSO.itemSprite;
     }
 
     public void OnPointerClick(PointerEventData eventData)
