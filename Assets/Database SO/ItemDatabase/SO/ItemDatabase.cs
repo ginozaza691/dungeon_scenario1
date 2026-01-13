@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-[CreateAssetMenu(menuName = "ItemDatabase/Item")]
+[CreateAssetMenu(menuName = "ItemDatabase/Item_Database")]
 public class ItemDatabase : ScriptableObject
 {
     public List<ItemSO> items = new();
@@ -16,6 +16,7 @@ public class ItemDatabase : ScriptableObject
             if(item.itemId == itemId)
             {
                 itemToReturn = item;
+                break;
             }
         }
 
