@@ -12,6 +12,9 @@ public class HealthManager : MonoBehaviour
     public Image healthBar;
     public float healthAmount;
     public float maxHealth;
+    private void Start() {
+        healthAmount = maxHealth;
+    }
     void Update()
     {
         health.sizeDelta = new Vector2(healthAmount, health.rect.height);

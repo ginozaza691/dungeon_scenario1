@@ -22,6 +22,7 @@ public class playerAttack : MonoBehaviour
         if (swordCollider2D.TryGetComponent(out MonsterHealthBar monsterHealth))
         {
             monsterHealth.takingDamage(playerbasedamage.damge);
+            
         }
     }
     public void attack(Animator ani,float meleeSpeed)

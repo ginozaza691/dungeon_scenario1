@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
+
 public class CameraFollow : MonoBehaviour
 {
     public float FollowSpeed = 2f;
@@ -12,7 +13,7 @@ public class CameraFollow : MonoBehaviour
     public Transform playercamera2;
     public Transform playercamera3;
 
-    void Start ()
+    void Awake ()
     {
     playercamera = GameObject.Find("player").GetComponent<Transform>();
     playercamera1 = GameObject.Find("player1").GetComponent<Transform>();

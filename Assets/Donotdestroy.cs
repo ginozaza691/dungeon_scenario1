@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class Donotdestroy : MonoBehaviour
 {
-    private static GameObject[] persitanceObject = new GameObject[5];
+    private static GameObject[] persitanceObject = new GameObject[100];
     public int objectIndex;   
     // Start is called before the first frame update
     void Awake()
