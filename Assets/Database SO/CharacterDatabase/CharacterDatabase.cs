@@ -40,6 +40,7 @@ public enum ChaId
 public class CharacterSO : ScriptableObject
 {
     public ChaId chaId;
+    public GameObject chaModel;
     public string chaName;
     public float chaBaseDmg;
     public float chaBaseDfs;

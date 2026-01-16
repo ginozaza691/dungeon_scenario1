@@ -1,11 +1,14 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Xml.Schema;
 using UnityEngine;
+using UnityEngine.Rendering;
+using UnityEngine.TextCore.Text;
 
 public struct CharacterData
 {
-    public int characterId;
+    public GameObject chaModel;
     public float chaDmg;
     public float chaDfs;
     //public ChaSkill chaSkill;
@@ -14,38 +17,104 @@ public struct CharacterData
 
 public class CharacterStatModel
 {
-    public CharacterData[] characterData;
-    public int currentCha;
+    private CharacterData[] characterData; //all character data in the scene
+    public int currentCha; //current playing character (id of character)
     public float currentHp; //Shared Hp
+    private  float baseHp;
 
     public Action OnStatChange;
     public Action OnPlayerDie;
+    public Action<GameObject, Vector2> OnCharacterSpawn;
 
-    public CharacterStatModel(int chaNum, float baseHp)
+    public CharacterStatModel(float _baseHp, CharacterSO[] characters)
     {
+        characterData = new CharacterData[characters.Length];
+        currentHp = _baseHp;
+        baseHp = _baseHp;
 
+        //Assign Data to the character
+        for (int i = 0; i < characterData.Length; i++)
+        {
+            characterData[i].characterSO = characters[i];
+            characterData[i].chaDmg = characterData[i].characterSO.chaBaseDmg;
+            characterData[i].chaDfs = characterData[i].characterSO.chaBaseDfs;
+            //characterData[i].chaSkill = characterData[i].characterSO.chaSkill;
+            characterData[i].chaModel = characterData[i].characterSO.chaModel;
+
+            //Select the first character to play
+            if (characterData[i].characterSO.chaId == ChaId.King) currentCha = i; 
+        }
+
+        OnStatChange?.Invoke();
     }
 
     public void HpChange(float volume, bool isDecrease)
     {
+        if (isDecrease == true) currentHp -= volume;
+        else currentHp += volume;
 
+        if (currentHp > baseHp) currentHp = baseHp;
+        OnStatChange?.Invoke();
     }
     public void DamageChange(float volume, bool isDecrease)
     {
-
+        if(isDecrease == true) characterData[currentCha].chaDmg -= volume;
+        else characterData[currentCha].chaDmg += volume;
+        OnStatChange?.Invoke();
     }
+
+    public void DefenseChange( float volume, bool isDecrease)
+    {
+        if (isDecrease == true) characterData[currentCha].chaDfs -= volume;
+        else characterData[currentCha].chaDmg += volume;
+        OnStatChange?.Invoke();
+    }
+
     //public void SkillChange(ChaSkill skill)
     //{
 
     //}
 
-    public void SwitchCharacter(int characterId)
+    public Vector2 SwitchCharacter(int characterId)
     {
+        //New Selected Character
+        currentCha = characterId;
 
+        //Find the new Position for camera
+        //new camera position = character position
+        Vector2 camPos = characterData[characterId].chaModel.transform.position;
+
+        //Make the stat ui update
+        OnStatChange?.Invoke();
+
+        return camPos; //return the new position of camera
     }
 
-    private bool IsPlayerDie()
+    public void SpawnPlayer(Vector2 center)
     {
-        return false;
+        Vector2 originPos = center;
+
+        //Spawn left to right
+        for(int i = 0; i < characterData.Length; i++)
+        {
+            originPos.x += i;
+            OnCharacterSpawn?.Invoke(characterData[i].chaModel, originPos);
+        }
+    }
+
+    public bool IsPlayerDie()
+    {
+        bool isDie = false;
+        if (currentHp <= 0)
+        {
+            isDie = true;
+            OnPlayerDie?.Invoke();
+        }
+        return isDie;
+    }
+
+    public CharacterData GetDataOfCurrentCharacter()
+    {
+        return characterData[currentCha];
     }
 }
