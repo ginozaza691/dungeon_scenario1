@@ -107,6 +107,7 @@ public class InventoryPresenter : MonoBehaviour
         //1. Check if the selected item can be use and is there empty equipment slot
 
         int freeSlot = inventoryModel.FindFreeEquipmentSlot(slotIndex);
+        
 
         if (inventoryModel.UseItem(slotIndex) == 0
             && freeSlot != -1)
@@ -114,7 +115,24 @@ public class InventoryPresenter : MonoBehaviour
             //2. Add Item into equipment free slot ** qty of item always be 1 **
             inventoryModel.AddItem(inventoryModel.itemData[slotIndex].itemSO, 1, freeSlot);
 
-            //3. Remove the item from inventory slot ** qty of item always be 1 **
+            //3. Update Stat
+            ItemData2 itemData = inventoryModel.InventorySlotDetail(slotIndex);
+
+                //if it is a weapon
+            if (itemData.itemSO.itemType == Itemtype.sword)
+            {
+                Debug.Log("Update Damage Stat");
+                CharacterStatPresenter.Instance.DamageChange(((WeaponSO)itemData.itemSO).damage, false);
+            }
+
+               //if it is an armor
+            else if(itemData.itemSO.itemType == Itemtype.armor)
+            {
+                Debug.Log("Update Defense Stat");
+                CharacterStatPresenter.Instance.DefenseChange(((ArmorSO)itemData.itemSO).defense, false);
+            }
+
+            //4. Remove the item from inventory slot ** qty of item always be 1 **
             inventoryModel.RemoveItem(slotIndex, 1);
         }
 
@@ -146,6 +164,23 @@ public class InventoryPresenter : MonoBehaviour
             {
                 //3.Add Item into inventory
                 inventoryModel.AddItem(inventoryModel.itemData[slotIndex].itemSO, 1, freeslot);
+
+                //4. Update Stat
+                ItemData2 itemData = inventoryModel.InventorySlotDetail(slotIndex);
+
+                     //if it is a weapon
+                if (itemData.itemSO.itemType == Itemtype.sword)
+                {
+                    Debug.Log("Update Damage Stat");
+                    CharacterStatPresenter.Instance.DamageChange(((WeaponSO)itemData.itemSO).damage, true);
+                }
+
+                     //if it is an armor
+                else if (itemData.itemSO.itemType == Itemtype.armor)
+                {
+                    Debug.Log("Update Defense Stat");
+                    CharacterStatPresenter.Instance.DefenseChange(((ArmorSO)itemData.itemSO).defense, true);
+                }
 
                 //4.Remove Item from equipment slot
                 inventoryModel.RemoveItem(slotIndex, 1);

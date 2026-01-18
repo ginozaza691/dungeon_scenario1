@@ -14,6 +14,8 @@ public class CharacterStatPresenter : MonoBehaviour
 
     private void Start()
     {
+        Instance = this;
+
         //Define the number of character and its base hp
         characterStatModel = new(baseHp, characters);
 
@@ -21,6 +23,9 @@ public class CharacterStatPresenter : MonoBehaviour
 
         //Spawn Chatacter
         characterStatModel.SpawnPlayer(centerSpawnPoint.position);
+
+        //Pan Camera to the main character
+        characterStatModel.SwitchCharacter(characterStatModel.currentCha);
     }
 
     private void BindEventAndMethod()
@@ -32,6 +37,7 @@ public class CharacterStatPresenter : MonoBehaviour
 
         //View Event
         characterStatView.OnChaSwitch += OnChaSwitchHandler;
+        characterStatView.OnNewChaInstantiate += OnNewChaInstantiateHandler;
     }
 
     public void HpChange(float volume, bool isDecrease)
@@ -82,8 +88,14 @@ public class CharacterStatPresenter : MonoBehaviour
         characterStatView.PanCamToCharacter(newCamPos);
     }
 
-    private void OnCharacterSpawnHandler(GameObject character, Vector2 positionToSpawn)
+    private void OnCharacterSpawnHandler(GameObject character, Vector2 positionToSpawn, int chaId)
     {
-        characterStatView.SpawnCharacterModel(character, positionToSpawn);
+        characterStatView.SpawnCharacterModel(character, positionToSpawn, chaId);
+    }
+
+    private void OnNewChaInstantiateHandler(GameObject character, int chaId)
+    {
+        //Tell the model to add new character instantiate
+        characterStatModel.AssignNewChaInstantiate(character, chaId);
     }
 }
