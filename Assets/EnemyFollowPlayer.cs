@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using JetBrains.Annotations;
 using UnityEngine;
 
 public class EnemyFollowPlayer : MonoBehaviour
@@ -18,63 +19,133 @@ public float shootingRange;
 public GameObject bullet;
 public GameObject bulletParent;
 public playerSwich playerSwich;
+public float jumpPower;
+    public float forwardJumpBoost;
+    [SerializeField] private float groundAheadDistance;
+[SerializeField] private Transform groundCheck;
+[SerializeField] private Transform groundAheadCheck;
+[SerializeField] private LayerMask groundLayer;
+[SerializeField] float offsetX = 0.6f;
 
-void Start() 
-{
-    rb = GetComponent<Rigidbody2D>();
-    srd = GetComponent<SpriteRenderer>();
-    rb.freezeRotation = true;
-}
-void Update()
-{
-    //transform.position = Vector2.MoveTowards(this.transform.position,player.position,speed*Time.deltaTime);
-    //rb.velocity = Vector2.MoveTowards(this.transform.position,player.position,speed*Time.deltaTime);
-    //float distanceFromPlayer = Vector2.Distance(player.position, transform.position);
-    /*if(distanceFromPlayer < lineofsite)
-        {
-            transform.position = Vector2.MoveTowards(this.transform.position,player.position,speed*Time.deltaTime); 
-    }*/
-    }
-private void FixedUpdate() 
+void Start()
     {
-    if(target == playerSwich.Target){
-    float dir = target.position.x - rb.position.x;
-    float dist = Mathf.Abs(dir);
-        if(dist > maxDistance)
+        rb = GetComponent<Rigidbody2D>();
+        srd = GetComponent<SpriteRenderer>();
+        rb.freezeRotation = true;
+
+        target = playerSwich.Target;
+    }
+
+    void FixedUpdate()
+    {
+        if (target != playerSwich.Target) return;
+
+        float dir = target.position.x - rb.position.x;
+        float dist = Mathf.Abs(dir);
+        float moveDir = Mathf.Sign(dir);
+
+        // ----- MOVE -----
+        if (dist > maxDistance && dist < lineofsite)
         {
-            rb.velocity = new Vector2(Mathf.Sign(dir)*speed, rb.velocity.y);
+            if (IsGrounded())
+                rb.velocity = new Vector2(moveDir * speed, rb.velocity.y);
         }
-        else if (dist < minDistance)
+        else if (dist < minDistance && dist < lineofsite)
         {
-            rb.velocity = new Vector2(-Mathf.Sign(dir)*speed, rb.velocity.y);
+            if (IsGrounded())
+                rb.velocity = new Vector2(-moveDir * speed, rb.velocity.y);
         }
         else
         {
-            rb.velocity = new Vector2(0f, rb.velocity.y);
+            if (IsGrounded())
+                rb.velocity = new Vector2(0f, rb.velocity.y);
         }
-        srd.flipX = dir > 0;
-        if (dist <= shootingRange && nextFireTime < Time.time)
+
+        // ----- FLIP -----
+      srd.flipX = moveDir > 0;
+        if (moveDir > 0)
         {
-           fire(); 
+            FlipCheckPoint(dir);
         }
-        }
-        else
+void FlipCheckPoint(float dir)
+{
+    Vector3 pos = groundAheadCheck.localPosition;
+    pos.x = Mathf.Abs(offsetX) * Mathf.Sign(dir);
+    groundAheadCheck.localPosition = pos;
+}
+
+
+        
+
+        // ----- JUMP (ก่อนถึงเหว) -----
+        if (IsGrounded() && IsLedgeAhead())
         {
-            target = playerSwich.Target;
+            Jump(moveDir);
+        }
+
+        // ----- FIRE -----
+        if (dist <= shootingRange && Time.time > nextFireTime && dist < lineofsite)
+        {
+            Fire();
         }
     }
-private void OnDrawGizmosSelected() 
+
+    // ===================== JUMP =====================
+    void Jump(float dir)
+    {
+        rb.velocity = new Vector2(rb.velocity.x, 0f);
+
+        rb.AddForce(Vector2.up * jumpPower, ForceMode2D.Impulse);
+        rb.AddForce(Vector2.right * dir * forwardJumpBoost, ForceMode2D.Impulse);
+    }
+
+    // ===================== FIRE =====================
+    void Fire()
+    {
+        GameObject _bullet = Instantiate(bullet, bulletParent.transform.position, Quaternion.identity);
+        BulletScript __bullet = _bullet.GetComponent<BulletScript>();
+        __bullet.Target = target;
+        __bullet.StartGoing();
+        nextFireTime = Time.time + fireRate;
+    }
+
+    // ===================== GROUND =====================
+    bool IsGrounded()
+    {
+        return Physics2D.OverlapCircle(groundCheck.position, 0.2f, groundLayer);
+    }
+
+    bool IsLedgeAhead()
+    {
+        RaycastHit2D hit = Physics2D.Raycast(
+            groundAheadCheck.position,
+            Vector2.down,
+            groundAheadDistance,
+            groundLayer
+        );
+
+        return !hit;
+    }
+
+    // ===================== DEBUG =====================
+    void OnDrawGizmos()
+    {
+        if (groundAheadCheck != null)
+        {
+            Gizmos.color = Color.red;
+            Gizmos.DrawLine(
+                groundAheadCheck.position,
+                groundAheadCheck.position + Vector3.down * groundAheadDistance
+            );
+        }
+    }
+
+    void OnDrawGizmosSelected()
     {
         Gizmos.color = Color.green;
-        Gizmos.DrawWireSphere(transform.position,shootingRange);
-        Gizmos.DrawWireSphere(transform.position,maxDistance);
-    }
-public void fire()
-    {
-            GameObject _bullet = Instantiate(bullet,bulletParent.transform.position,Quaternion.identity);
-            BulletScript __bullet = _bullet.GetComponent<BulletScript>();
-            __bullet.Target = target;
-            __bullet.StartGoing();
-            nextFireTime = Time.time + fireRate; 
+        Gizmos.DrawWireSphere(transform.position, shootingRange);
+        Gizmos.DrawWireSphere(transform.position, maxDistance);
+        Gizmos.DrawWireSphere(transform.position, minDistance);
+        Gizmos.DrawWireSphere(transform.position, lineofsite);
     }
 }

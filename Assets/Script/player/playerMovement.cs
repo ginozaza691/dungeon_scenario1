@@ -7,7 +7,7 @@ public class PlayerMovement : MonoBehaviour
 {
     private playerAttack playerAttack;
     private float horizontal;
-    [SerializeField] private float speed = 8f;
+    [SerializeField] public float speed = 8f;
     private float jumpPower = 22f;
     private bool isFacingRight = true;
 
@@ -36,6 +36,7 @@ public class PlayerMovement : MonoBehaviour
         else
         {
             playerMoveentAnimation.SetBool("walking", false);
+            horizontal = 0;
         }
         Flip();
 

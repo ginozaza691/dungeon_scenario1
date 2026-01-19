@@ -20,19 +20,16 @@ public TMP_Text DefenceText;
 [SerializeField] private Image preImage;
 
 private void Start() {
+
     player1 = GameObject.Find("player").GetComponent<PlayerStatus>();
     player2 = GameObject.Find("player1").GetComponent<PlayerStatus>();
     player3 = GameObject.Find("player2").GetComponent<PlayerStatus>();
     player4 = GameObject.Find("player3").GetComponent<PlayerStatus>();
-    allPlayerHealth(player1,player2,player3,player4);
+
+
     UpdateEquipmentStatus();
 }
-    public void allPlayerHealth(PlayerStatus player1,PlayerStatus player2,PlayerStatus player3,PlayerStatus player4)
-    {
-        hm.maxHealth = player1.maxHealth+player2.maxHealth+player3.maxHealth+player4.maxHealth;
-        hm.healthAmount = hm.maxHealth;
-        hm.border.sizeDelta = new Vector2(hm.maxHealth,hm.border.rect.height);
-    }
+
     public void UpdateEquipmentStatus()
     {
         if(playerSwich.playerActive == true)

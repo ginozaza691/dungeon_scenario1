@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 5242648233872759069}
   - component: {fileID: 4453694774757439403}
   - component: {fileID: 5650893818393719133}
+  - component: {fileID: 2792944381003011727}
   m_Layer: 0
   m_Name: BulletTriangle
   m_TagString: Untagged
@@ -125,5 +126,54 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cd7ea0db83ea09e44b0280fdfb4c9e81, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speed: 9
+  enemyFollowPlayer: {fileID: 0}
+  speed: 3
+  dmg: 50
   Target: {fileID: 0}
+  destroyMask:
+    serializedVersion: 2
+    m_Bits: 192
+  healthManager: {fileID: 0}
+--- !u!68 &2792944381003011727
+EdgeCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1320071570988697352}
+  m_Enabled: 1
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_UsedByComposite: 0
+  m_Offset: {x: 0, y: 0}
+  m_EdgeRadius: 0
+  m_Points:
+  - {x: -0.50038147, y: -0.28800577}
+  - {x: 0.000058174133, y: 0.5814448}
+  - {x: 0.5015645, y: -0.29008836}
+  - {x: -0.5013747, y: -0.2885875}
+  m_AdjacentStartPoint: {x: 0, y: 0}
+  m_AdjacentEndPoint: {x: 0, y: 0}
+  m_UseAdjacentStartPoint: 0
+  m_UseAdjacentEndPoint: 0

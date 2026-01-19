@@ -7,17 +7,25 @@ public class playerSwich : MonoBehaviour
     public EquipedSlot equipedSlotWeapon,equipedSlotArmor;
     public allplayer allplayer;
     public Transform Target;
-    [SerializeField] public CameraFollow cameraFollow;
-    public PlayerMovement player;
-    public PlayerMovement player1;
-    public PlayerMovement player2;
-    public PlayerMovement player3;
+    public Cinemachine.CinemachineVirtualCamera Target1;
+    public GameObject player;
+    public GameObject player1;
+    public GameObject player2;
+    public GameObject player3;
+    public PlayerMovement playerMovement;
+    public PlayerMovement playerMovement1;
+    public PlayerMovement playerMovement2;
+    public PlayerMovement playerMovement3;
     public PlayerStatus playerStatus;
     public PlayerStatus playerStatus1;
     public PlayerStatus playerStatus2;
     public PlayerStatus playerStatus3;
     public Transform playerTranform,playerTranform1,playerTranform2,playerTranform3;
     public EnemyFollowPlayer enemyFollowPlayer;
+    BoxCollider2D playercollider;
+    BoxCollider2D playercollider1;
+    BoxCollider2D playercollider2;
+    BoxCollider2D playercollider3;
 
     public bool playerActive = true;
     public bool player1Active = false;
@@ -26,26 +34,35 @@ public class playerSwich : MonoBehaviour
 
     void Start()
     {
-    player = GameObject.Find("player").GetComponent<PlayerMovement>();
-    player1 = GameObject.Find("player1").GetComponent<PlayerMovement>();
-    player2 = GameObject.Find("player2").GetComponent<PlayerMovement>();
-    player3 = GameObject.Find("player3").GetComponent<PlayerMovement>();
-    playerStatus = GameObject.Find("player").GetComponent<PlayerStatus>();
-    playerStatus1 = GameObject.Find("player1").GetComponent<PlayerStatus>();
-    playerStatus2 = GameObject.Find("player2").GetComponent<PlayerStatus>();
-    playerStatus3 = GameObject.Find("player3").GetComponent<PlayerStatus>();
-    playerTranform = GameObject.Find("player").GetComponent<Transform>();
-    playerTranform1 = GameObject.Find("player1").GetComponent<Transform>();
-    playerTranform2 = GameObject.Find("player2").GetComponent<Transform>();
-    playerTranform3 = GameObject.Find("player3").GetComponent<Transform>();
-
-
-            player.enabled = true;
-            player1.enabled = false;
-            player2.enabled = false;
-            player3.enabled = false;
-
+    player = GameObject.Find("player");
+    player1 = GameObject.Find("player1");
+    player2 = GameObject.Find("player2");
+    player3 = GameObject.Find("player3");
+    playerMovement = player.GetComponent<PlayerMovement>();
+    playerMovement1 = player1.GetComponent<PlayerMovement>();
+    playerMovement2 = player2.GetComponent<PlayerMovement>();
+    playerMovement3 = player3.GetComponent<PlayerMovement>();
+    playerStatus = player.GetComponent<PlayerStatus>();
+    playerStatus1 = player1.GetComponent<PlayerStatus>();
+    playerStatus2 = player2.GetComponent<PlayerStatus>();  
+    playerStatus3 = player3.GetComponent<PlayerStatus>();
+    playerTranform = player.GetComponent<Transform>();
+    playerTranform1 = player1.GetComponent<Transform>();
+    playerTranform2 = player2.GetComponent<Transform>();
+    playerTranform3 = player3.GetComponent<Transform>();
+    playercollider = player.GetComponent<BoxCollider2D>();
+    playercollider1 = player1.GetComponent<BoxCollider2D>();
+    playercollider2 = player2.GetComponent<BoxCollider2D>();
+    playercollider3 = player3.GetComponent<BoxCollider2D>();
             Target = playerTranform;
+            playerMovement.enabled = true;
+            playerMovement1.enabled = false;
+            playerMovement2.enabled = false;
+            playerMovement3.enabled = false;
+            player.tag = "Player";
+            player1.tag = "notTarget";
+            player2.tag = "notTarget";
+            player3.tag = "notTarget";
     }
     void Update()
     {
@@ -76,18 +93,24 @@ public class playerSwich : MonoBehaviour
         string armorname = playerStatus.armoritemname;
         if (playerActive == false)
         {
-            player.enabled = true;
-            player1.enabled = false;
-            player2.enabled = false;
-            player3.enabled = false;
+            playerMovement.enabled = true;
+            playerMovement1.enabled = false;
+            playerMovement2.enabled = false;
+            playerMovement3.enabled = false;
 
             playerActive = true;
             player1Active = false;
             player2Active = false;
             player3Active = false;
+            
+            player.tag = "Player";
+            player1.tag = "notTarget";
+            player2.tag = "notTarget";
+            player3.tag = "notTarget";
+
 
             Target = playerTranform;
-
+            Target1.Follow = Target.transform;
             equipedSlotArmor.clearEquipedSlot();
             equipedSlotWeapon.clearEquipedSlot();
             equipedSlotWeapon.equipGear(playerStatus.weaponitemSprite,playerStatus.weaponitemname,playerStatus.weaponitemDescription,playerStatus.weaponitemtype);
@@ -100,18 +123,23 @@ public class playerSwich : MonoBehaviour
         {
         string weaponname = playerStatus.weaponitemname;
         string armorname = playerStatus.armoritemname;
-            player.enabled = false;
-            player1.enabled = true;
-            player2.enabled = false;
-            player3.enabled = false;
+            playerMovement.enabled = false;
+            playerMovement1.enabled = true;
+            playerMovement2.enabled = false;
+            playerMovement3.enabled = false;
 
             playerActive = false;
             player1Active = true;
             player2Active = false;
             player3Active = false;
 
-            Target = playerTranform1;
+            player1.tag = "Player";
+            player.tag = "notTarget";
+            player2.tag = "notTarget";
+            player3.tag = "notTarget";
 
+            Target = playerTranform1;
+Target1.Follow = Target.transform;
             equipedSlotArmor.clearEquipedSlot();
             equipedSlotWeapon.clearEquipedSlot();
             equipedSlotWeapon.equipGear(playerStatus1.weaponitemSprite,playerStatus1.weaponitemname,playerStatus1.weaponitemDescription,playerStatus1.weaponitemtype);
@@ -124,18 +152,23 @@ public class playerSwich : MonoBehaviour
         {
                     string weaponname = playerStatus.weaponitemname;
         string armorname = playerStatus.armoritemname;
-            player.enabled = false;
-            player1.enabled = false;
-            player2.enabled = true;
-            player3.enabled = false;
+            playerMovement.enabled = false;
+            playerMovement1.enabled = false;
+            playerMovement2.enabled = true;
+            playerMovement3.enabled = false;
 
             playerActive = false;
             player1Active = false;
             player2Active = true;
             player3Active = false;
 
-            Target = playerTranform2;
+            player2.tag = "Player";
+            player.tag = "notTarget";
+            player1.tag = "notTarget";
+            player3.tag = "notTarget";
 
+            Target = playerTranform2;
+Target1.Follow = Target.transform;
             equipedSlotArmor.clearEquipedSlot();
             equipedSlotWeapon.clearEquipedSlot();
             equipedSlotWeapon.equipGear(playerStatus2.weaponitemSprite,playerStatus2.weaponitemname,playerStatus2.weaponitemDescription,playerStatus2.weaponitemtype);
@@ -148,18 +181,23 @@ public class playerSwich : MonoBehaviour
         {
                     string weaponname = playerStatus.weaponitemname;
         string armorname = playerStatus.armoritemname;
-            player.enabled = false;
-            player1.enabled = false;
-            player2.enabled = false;
-            player3.enabled = true;
+            playerMovement.enabled = false;
+            playerMovement1.enabled = false;
+            playerMovement2.enabled = false;
+            playerMovement3.enabled = true;
 
             playerActive = false;
             player1Active = false;
             player2Active = false;
             player3Active = true;
 
-            Target = playerTranform3;
+            player3.tag = "Player";
+            player.tag = "notTarget";
+            player2.tag = "notTarget";
+            player1.tag = "notTarget";
 
+            Target = playerTranform3;
+Target1.Follow = Target.transform;
             equipedSlotArmor.clearEquipedSlot();
             equipedSlotWeapon.clearEquipedSlot();
            equipedSlotWeapon.equipGear(playerStatus3.weaponitemSprite,playerStatus3.weaponitemname,playerStatus3.weaponitemDescription,playerStatus3.weaponitemtype);
