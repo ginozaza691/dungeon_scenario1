@@ -9,6 +9,7 @@ using UnityEngine.TextCore.Text;
 public struct CharacterData
 {
     public GameObject chaModel;
+    public string chaName;
     public float chaDmg;
     public float chaDfs;
     //public ChaSkill chaSkill;
@@ -24,7 +25,7 @@ public class CharacterStatModel
 
     public Action OnStatChange;
     public Action OnPlayerDie;
-    public Action<GameObject, Vector2> OnCharacterSpawn;
+    public Action<GameObject, Vector2, int> OnCharacterSpawn;
 
     public CharacterStatModel(float _baseHp, CharacterSO[] characters)
     {
@@ -36,6 +37,7 @@ public class CharacterStatModel
         for (int i = 0; i < characterData.Length; i++)
         {
             characterData[i].characterSO = characters[i];
+            characterData[i].chaName = characterData[i].characterSO.chaName;
             characterData[i].chaDmg = characterData[i].characterSO.chaBaseDmg;
             characterData[i].chaDfs = characterData[i].characterSO.chaBaseDfs;
             //characterData[i].chaSkill = characterData[i].characterSO.chaSkill;
@@ -66,7 +68,7 @@ public class CharacterStatModel
     public void DefenseChange( float volume, bool isDecrease)
     {
         if (isDecrease == true) characterData[currentCha].chaDfs -= volume;
-        else characterData[currentCha].chaDmg += volume;
+        else characterData[currentCha].chaDfs += volume;
         OnStatChange?.Invoke();
     }
 
@@ -77,15 +79,22 @@ public class CharacterStatModel
 
     public Vector2 SwitchCharacter(int characterId)
     {
-        //New Selected Character
-        currentCha = characterId;
+        Vector2 camPos = characterData[currentCha].chaModel.transform.position;
 
-        //Find the new Position for camera
-        //new camera position = character position
-        Vector2 camPos = characterData[characterId].chaModel.transform.position;
+        //if try to select the unavailable character
+        if (characterId > characterData.Length - 1) return camPos; // camera position = same character position
+        else
+        {
+            //New Selected Character
+            currentCha = characterId;
 
-        //Make the stat ui update
-        OnStatChange?.Invoke();
+            //Find the new Position for camera
+            //new camera position = character position
+            camPos = characterData[characterId].chaModel.transform.position;
+
+            //Make the stat ui update
+            OnStatChange?.Invoke();
+        }
 
         return camPos; //return the new position of camera
     }
@@ -98,8 +107,13 @@ public class CharacterStatModel
         for(int i = 0; i < characterData.Length; i++)
         {
             originPos.x += i;
-            OnCharacterSpawn?.Invoke(characterData[i].chaModel, originPos);
+            OnCharacterSpawn?.Invoke(characterData[i].chaModel, originPos, i);
         }
+    }
+
+    public void AssignNewChaInstantiate(GameObject character , int chaId)
+    {
+        characterData[chaId].chaModel = character;
     }
 
     public bool IsPlayerDie()

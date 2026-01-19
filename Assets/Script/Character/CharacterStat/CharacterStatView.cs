@@ -4,9 +4,11 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.TextCore.Text;
 
 public class CharacterStatView : MonoBehaviour, IChaSwitchByKey
 {
+    [SerializeField] private TMP_Text chaNameText;
     [SerializeField] private TMP_Text chaHpText;
     [SerializeField] private TMP_Text chaDmgText;
     [SerializeField] private TMP_Text chaDfsText;
@@ -14,6 +16,7 @@ public class CharacterStatView : MonoBehaviour, IChaSwitchByKey
     [SerializeField] private Camera cam;
 
     public Action<int> OnChaSwitch;
+    public Action<GameObject, int> OnNewChaInstantiate; //Use the action to tell the model ref new character instantiate
 
 
     private void Update()
@@ -23,14 +26,16 @@ public class CharacterStatView : MonoBehaviour, IChaSwitchByKey
 
     public void UpdateUI(CharacterData characterData, float hp)
     {
+        chaNameText.text = characterData.chaName;
         chaHpText.text = hp.ToString();
         chaDmgText.text = characterData.chaDmg.ToString();
         chaDfsText.text = characterData.chaDfs.ToString();
     }
 
-    public void SpawnCharacterModel(GameObject character, Vector2 positionToSpawn)
+    public void SpawnCharacterModel(GameObject character, Vector2 positionToSpawn, int chaId)
     {
-        Instantiate(character, positionToSpawn, Quaternion.identity);
+        GameObject newCharacter = Instantiate(character, positionToSpawn, Quaternion.identity);
+        OnNewChaInstantiate?.Invoke(newCharacter, chaId);
     }
 
     public void PanCamToCharacter(Vector2 chaPosition)
