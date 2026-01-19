@@ -7,8 +7,8 @@ public class playerSwich : MonoBehaviour
     public EquipedSlot equipedSlotWeapon,equipedSlotArmor;
     public allplayer allplayer;
     public Transform Target;
-    [SerializeField] public CameraFollow cameraFollow;
-        public GameObject player;
+    public Cinemachine.CinemachineVirtualCamera Target1;
+    public GameObject player;
     public GameObject player1;
     public GameObject player2;
     public GameObject player3;
@@ -110,7 +110,7 @@ public class playerSwich : MonoBehaviour
 
 
             Target = playerTranform;
-
+            Target1.Follow = Target.transform;
             equipedSlotArmor.clearEquipedSlot();
             equipedSlotWeapon.clearEquipedSlot();
             equipedSlotWeapon.equipGear(playerStatus.weaponitemSprite,playerStatus.weaponitemname,playerStatus.weaponitemDescription,playerStatus.weaponitemtype);
@@ -139,7 +139,7 @@ public class playerSwich : MonoBehaviour
             player3.tag = "notTarget";
 
             Target = playerTranform1;
-
+Target1.Follow = Target.transform;
             equipedSlotArmor.clearEquipedSlot();
             equipedSlotWeapon.clearEquipedSlot();
             equipedSlotWeapon.equipGear(playerStatus1.weaponitemSprite,playerStatus1.weaponitemname,playerStatus1.weaponitemDescription,playerStatus1.weaponitemtype);
@@ -168,7 +168,7 @@ public class playerSwich : MonoBehaviour
             player3.tag = "notTarget";
 
             Target = playerTranform2;
-
+Target1.Follow = Target.transform;
             equipedSlotArmor.clearEquipedSlot();
             equipedSlotWeapon.clearEquipedSlot();
             equipedSlotWeapon.equipGear(playerStatus2.weaponitemSprite,playerStatus2.weaponitemname,playerStatus2.weaponitemDescription,playerStatus2.weaponitemtype);
@@ -197,7 +197,7 @@ public class playerSwich : MonoBehaviour
             player1.tag = "notTarget";
 
             Target = playerTranform3;
-
+Target1.Follow = Target.transform;
             equipedSlotArmor.clearEquipedSlot();
             equipedSlotWeapon.clearEquipedSlot();
            equipedSlotWeapon.equipGear(playerStatus3.weaponitemSprite,playerStatus3.weaponitemname,playerStatus3.weaponitemDescription,playerStatus3.weaponitemtype);
