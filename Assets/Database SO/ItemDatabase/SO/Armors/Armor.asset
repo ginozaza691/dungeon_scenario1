@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: Armor
   m_EditorClassIdentifier: Assembly-CSharp::ArmorSO
   itemId: 0
-  itemName: Iron Armor
-  itemMax: 1
-  itemDesc: This is Iron Armor
-  itemSprite: {fileID: 21300000, guid: a7e01e9fe99e8764a9ef89dfb85a6ec3, type: 3}
-  itemType: 3
-  defense: 10
+  itemName: 
+  itemMax: 0
+  itemDesc: 
+  itemSprite: {fileID: 0}
+  itemType: 0
+  defense: 0
