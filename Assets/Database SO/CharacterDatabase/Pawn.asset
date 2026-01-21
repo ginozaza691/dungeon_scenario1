@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Pawn
   m_EditorClassIdentifier: Assembly-CSharp::CharacterSO
   chaId: 0
-  chaModel: {fileID: 1262613986308913679, guid: bf9d3a381c7dde6418833a6a826e954a, type: 3}
-  chaName: Pawn
-  chaBaseDmg: 2
-  chaBaseDfs: 1
+  chaModel: {fileID: 4727976574008506845, guid: 5f6ec5e1a81898b43800198965cd255f, type: 3}
+  chaName: pawn
+  chaBaseDmg: 10
+  chaBaseDfs: 15

@@ -3,9 +3,10 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-public class fightStarting : MonoBehaviour
+public class UIopen : MonoBehaviour
 {
 public GameObject ui;
+public string sannem;
     void Start()
     {
         Scene scene = SceneManager.GetActiveScene();

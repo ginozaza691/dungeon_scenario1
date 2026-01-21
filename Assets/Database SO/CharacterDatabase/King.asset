@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: King
   m_EditorClassIdentifier: Assembly-CSharp::CharacterSO
   chaId: 6
-  chaModel: {fileID: 1262613986308913679, guid: bf9d3a381c7dde6418833a6a826e954a, type: 3}
-  chaName: King
-  chaBaseDmg: 10
-  chaBaseDfs: 2
+  chaModel: {fileID: 4727976574008506845, guid: 4c0ac16c3065803478deed436be5c13e, type: 3}
+  chaName: king
+  chaBaseDmg: 50
+  chaBaseDfs: 10

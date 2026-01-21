@@ -7,7 +7,7 @@ public class playerSwich : MonoBehaviour
     public EquipedSlot equipedSlotWeapon,equipedSlotArmor;
     public allplayer allplayer;
     public Transform Target;
-    public Cinemachine.CinemachineVirtualCamera Target1;
+    public Cinemachine.CinemachineVirtualCamera cinema;
     public GameObject player;
     public GameObject player1;
     public GameObject player2;
@@ -127,7 +127,7 @@ public class playerSwich : MonoBehaviour
             
 
             Target = playerTranform;
-            Target1.Follow = Target.transform;
+            cinema.Follow = Target.transform;
             equipedSlotArmor.clearEquipedSlot();
             equipedSlotWeapon.clearEquipedSlot();
             equipedSlotWeapon.equipGear(playerStatus.weaponitemSprite,playerStatus.weaponitemname,playerStatus.weaponitemDescription,playerStatus.weaponitemtype);
