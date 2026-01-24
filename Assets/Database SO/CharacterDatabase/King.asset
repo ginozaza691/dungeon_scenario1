@@ -16,4 +16,4 @@ MonoBehaviour:
   chaModel: {fileID: 1262613986308913679, guid: bf9d3a381c7dde6418833a6a826e954a, type: 3}
   chaName: King
   chaBaseDmg: 10
-  chaBaseDfs: 2
+  chaBaseDfs: 5

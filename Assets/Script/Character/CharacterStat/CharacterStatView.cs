@@ -5,6 +5,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.TextCore.Text;
+using UnityEngine.UI;
 
 public class CharacterStatView : MonoBehaviour, IChaSwitchByKey
 {
@@ -13,11 +14,18 @@ public class CharacterStatView : MonoBehaviour, IChaSwitchByKey
     [SerializeField] private TMP_Text chaDmgText;
     [SerializeField] private TMP_Text chaDfsText;
     //[SerializeField] private TMP_Text chaSkillText;
-    [SerializeField] private Camera cam;
+    [SerializeField] private Slider chaHpBar;
+    [SerializeField] private Cinemachine.CinemachineVirtualCamera cinemachine;
+
 
     public Action<int> OnChaSwitch;
     public Action<GameObject, int> OnNewChaInstantiate; //Use the action to tell the model ref new character instantiate
 
+    public void SetSliderHpValue(float baseHp)
+    {
+        chaHpBar.maxValue = baseHp;
+        chaHpBar.value = baseHp;
+    }
 
     private void Update()
     {
@@ -30,6 +38,7 @@ public class CharacterStatView : MonoBehaviour, IChaSwitchByKey
         chaHpText.text = hp.ToString();
         chaDmgText.text = characterData.chaDmg.ToString();
         chaDfsText.text = characterData.chaDfs.ToString();
+        chaHpBar.value = Mathf.Clamp(hp, 0, chaHpBar.maxValue);
     }
 
     public void SpawnCharacterModel(GameObject character, Vector2 positionToSpawn, int chaId)
@@ -38,9 +47,9 @@ public class CharacterStatView : MonoBehaviour, IChaSwitchByKey
         OnNewChaInstantiate?.Invoke(newCharacter, chaId);
     }
 
-    public void PanCamToCharacter(Vector2 chaPosition)
+    public void PanCamToCharacter(Transform chaPosition)
     {
-        cam.transform.position = chaPosition;
+        cinemachine.Follow = chaPosition;
     }
 
     public void SwitchPlayerByKey()
