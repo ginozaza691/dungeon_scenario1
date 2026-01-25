@@ -6,13 +6,13 @@ using TMPro;
 using UnityEngine.EventSystems;
 using System;
 
-public class EquipedSlot : MonoBehaviour,IPointerClickHandler
+public class EquipedSlot : MonoBehaviour
 {
-[SerializeField] public swordChange swordChange;
+//[SerializeField] public swordChange swordChange;
 [SerializeField] private Image slotImage;
 private TMP_Text slotName;
 
-[SerializeField] private Itemtype itemtype = new Itemtype();
+[SerializeField] private Itemtype itemtype;
 private Sprite itemSprite;
 private string itemName;
 private string itemDescription;
@@ -23,12 +23,13 @@ private string itemDescription;
 public inventoryManager inventoryManager;
 public playerSwich playerSwich;
 
-public EquipmentSolibray equipmentSolibray;
+//public EquipmentSolibray equipmentSolibray;
 public PlayerStatus player,player1,player2,player3;
+
 private void Start() 
 {
   inventoryManager = GameObject.Find("inventory").GetComponent<inventoryManager>();
-  equipmentSolibray = GameObject.Find("inventory").GetComponent<EquipmentSolibray>();
+  //equipmentSolibray = GameObject.Find("inventory").GetComponent<EquipmentSolibray>();
   playerSwich = GameObject.Find("playerSwitcher").GetComponent<playerSwich>();
     player = GameObject.Find("player").GetComponent<PlayerStatus>();
     player1 = GameObject.Find("player1").GetComponent<PlayerStatus>();
@@ -43,7 +44,7 @@ public void setZero()
 
 public void equipGear(Sprite itemSprite, string itemName, string itemDescription,Itemtype itemtype)
     {
-        if (slotInUse && thisitemisselected)
+        /*if (slotInUse && thisitemisselected)
         {
             uneqiupedGear();
         }
@@ -105,7 +106,7 @@ public void equipGear(Sprite itemSprite, string itemName, string itemDescription
                 
         } }
       slotInUse = true;  
-      swordChange.setGFX(itemSprite);
+      swordChange.setGFX(itemSprite);*/
     }
 
     public void OnPointerClick(PointerEventData eventData)
@@ -142,10 +143,10 @@ public void equipGear(Sprite itemSprite, string itemName, string itemDescription
     private void uneqiupedGear()
     {
       inventoryManager.deSelected();
-      inventoryManager.appItem(itemName,1,itemSprite,itemDescription,itemtype);
+      inventoryManager.appItem(itemName,1,itemSprite,itemDescription,Itemtype.Collectible);
  /*       this.itemSprite = enptysprite;
         slotImage.sprite = this.enptysprite;
-        slotInUse = false;*/
+        slotInUse = false;
         clearEquipedSlot();
         if (itemtype != Itemtype.armor){
         for (int i = 0;i < equipmentSolibray.equipmentSOWeapon.Length;i++)
@@ -201,7 +202,7 @@ public void equipGear(Sprite itemSprite, string itemName, string itemDescription
                     }
                 }
                 }
-        } 
+        } */
         }
     
     public void clearEquipedSlot()

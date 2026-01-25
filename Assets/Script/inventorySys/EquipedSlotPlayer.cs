@@ -8,11 +8,11 @@ using System;
 
 public class EquipedSlotPlayer : MonoBehaviour
 {
-[SerializeField] public swordChange swordChange;
+//[SerializeField] public swordChange swordChange;
 [SerializeField] private Image slotImage;
 private TMP_Text slotName;
 
-[SerializeField] private Itemtype itemtype = new Itemtype();
+[SerializeField] private Itemtype Itemtype;
 private Sprite itemSprite;
 private string itemName;
 private string itemDescription;
@@ -21,12 +21,12 @@ private string itemDescription;
 [SerializeField] private Sprite enptysprite;
 [SerializeField] public bool slotInUse;
 public inventoryManager inventoryManager;
-public EquipmentSolibray equipmentSolibray;
+//public EquipmentSolibray equipmentSolibray;
 
 private void Start() 
 {
   inventoryManager = GameObject.Find("inventory").GetComponent<inventoryManager>();
-  equipmentSolibray = GameObject.Find("inventory").GetComponent<EquipmentSolibray>();
+  //equipmentSolibray = GameObject.Find("inventory").GetComponent<EquipmentSolibray>();
 
 }
 public void setZero()
@@ -36,7 +36,7 @@ public void setZero()
     }
 
 public void equipGear(Sprite itemSprite, string itemName, string itemDescription,Itemtype itemtype)
-    {
+    {/*
         if (slotInUse)
         {
             uneqiupedGear();
@@ -67,7 +67,7 @@ public void equipGear(Sprite itemSprite, string itemName, string itemDescription
                 } 
         } }
       slotInUse = true;  
-      swordChange.setGFX(itemSprite);
+      swordChange.setGFX(itemSprite);*/
     }
 
     public void OnPointerClick(PointerEventData eventData)
@@ -102,7 +102,7 @@ public void equipGear(Sprite itemSprite, string itemName, string itemDescription
     }
 
     private void uneqiupedGear()
-    {
+    {/*
       inventoryManager.deSelected();
       inventoryManager.appItem(itemName,0,itemSprite,itemDescription,itemtype);
         this.itemSprite = enptysprite;
@@ -126,7 +126,7 @@ public void equipGear(Sprite itemSprite, string itemName, string itemDescription
                     equipmentSolibray.equipmentSOArmor[i].unEquipItem();
                 } 
         } }
-    }
+   */ }
     public void unEquipPlayerSwitch()
     {
         inventoryManager.deSelected();

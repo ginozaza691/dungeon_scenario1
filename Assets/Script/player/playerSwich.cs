@@ -26,6 +26,10 @@ public class playerSwich : MonoBehaviour
     BoxCollider2D playercollider1;
     BoxCollider2D playercollider2;
     BoxCollider2D playercollider3;
+    EnemyFollowPlayer playerBot;
+    EnemyFollowPlayer playerBot1;
+    EnemyFollowPlayer playerBot2;
+    EnemyFollowPlayer playerBot3;
 
     public bool playerActive = true;
     public bool player1Active = false;
@@ -54,6 +58,10 @@ public class playerSwich : MonoBehaviour
     playercollider1 = player1.GetComponent<BoxCollider2D>();
     playercollider2 = player2.GetComponent<BoxCollider2D>();
     playercollider3 = player3.GetComponent<BoxCollider2D>();
+    playerBot = player.GetComponent<EnemyFollowPlayer>();
+    playerBot1 = player1.GetComponent<EnemyFollowPlayer>();
+    playerBot2 = player2.GetComponent<EnemyFollowPlayer>();
+    playerBot3 = player3.GetComponent<EnemyFollowPlayer>();
             Target = playerTranform;
             playerMovement.enabled = true;
             playerMovement1.enabled = false;
@@ -63,6 +71,10 @@ public class playerSwich : MonoBehaviour
             player1.tag = "notTarget";
             player2.tag = "notTarget";
             player3.tag = "notTarget";
+            player.layer = 9;
+            player1.layer = 8;
+            player2.layer = 8;
+            player3.layer = 8;
     }
     void Update()
     {
@@ -107,7 +119,12 @@ public class playerSwich : MonoBehaviour
             player1.tag = "notTarget";
             player2.tag = "notTarget";
             player3.tag = "notTarget";
-
+            
+            player.layer = 9;
+            player1.layer = 8;
+            player2.layer = 8;
+            player3.layer = 8;
+            
 
             Target = playerTranform;
             Target1.Follow = Target.transform;
@@ -138,6 +155,11 @@ public class playerSwich : MonoBehaviour
             player2.tag = "notTarget";
             player3.tag = "notTarget";
 
+            player.layer = 8;
+            player1.layer = 9;
+            player2.layer = 8;
+            player3.layer = 8;
+
             Target = playerTranform1;
 Target1.Follow = Target.transform;
             equipedSlotArmor.clearEquipedSlot();
@@ -167,6 +189,11 @@ Target1.Follow = Target.transform;
             player1.tag = "notTarget";
             player3.tag = "notTarget";
 
+            player.layer = 8;
+            player1.layer = 8;
+            player2.layer = 9;
+            player3.layer = 8;
+
             Target = playerTranform2;
 Target1.Follow = Target.transform;
             equipedSlotArmor.clearEquipedSlot();
@@ -195,6 +222,11 @@ Target1.Follow = Target.transform;
             player.tag = "notTarget";
             player2.tag = "notTarget";
             player1.tag = "notTarget";
+
+            player.layer = 8;
+            player1.layer = 8;
+            player2.layer = 8;
+            player3.layer = 9;
 
             Target = playerTranform3;
 Target1.Follow = Target.transform;
