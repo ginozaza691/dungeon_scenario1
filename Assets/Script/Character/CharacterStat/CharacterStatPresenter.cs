@@ -6,10 +6,10 @@ public class CharacterStatPresenter : MonoBehaviour
 {
     public static CharacterStatPresenter Instance;
     [SerializeField] private float baseHp;
-    private CharacterStatModel characterStatModel; //Model
+    [SerializeField] public CharacterStatModel characterStatModel; //Model
     [SerializeField] private CharacterStatView characterStatView; //View
 
-    [SerializeField] private CharacterSO[] characters;
+    [SerializeField] public CharacterSO[] characters;
     [SerializeField] private Transform centerSpawnPoint;
 
     private void Start()

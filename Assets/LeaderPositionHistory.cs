@@ -1,0 +1,44 @@
+using System.Collections.Generic;
+using UnityEngine;
+
+[System.Serializable]
+public struct LeaderFrame
+{
+    public Vector2 position;
+    public bool isJumping;
+    public bool faceRight;
+}
+
+public class LeaderPositionHistory : MonoBehaviour
+{
+    public List<LeaderFrame> frames = new List<LeaderFrame>();
+    public int maxFrame = 300;
+
+    Rigidbody2D rb;
+    [SerializeField] Transform visualRoot;
+
+    void Awake()
+    {
+        rb = GetComponent<Rigidbody2D>();
+
+        if (visualRoot == null)
+            visualRoot = transform;
+    }
+
+    void FixedUpdate()
+    {
+        if (rb == null) return;
+
+        LeaderFrame frame = new LeaderFrame
+        {
+            position = rb.position,
+            isJumping = rb.velocity.y > 0.1f,
+            faceRight = visualRoot.localScale.x > 0
+        };
+
+        frames.Insert(0, frame);
+
+        if (frames.Count > maxFrame)
+            frames.RemoveAt(frames.Count - 1);
+    }
+}

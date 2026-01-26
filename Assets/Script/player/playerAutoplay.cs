@@ -4,7 +4,14 @@ using UnityEngine;
 
 public class playerAutoplay : MonoBehaviour
 {
+public Animator animator;
+public int followIndex = 10;
+LeaderPositionHistory leaderHistory;
 public float speed;
+bool lastLeaderJump;
+[SerializeField] private Transform visualRoot;
+
+
 public float maxDistance;
 public float minDistance;
 public float fireRate;
@@ -13,72 +20,86 @@ public Transform target;
 public SpriteRenderer srd;
 [SerializeField] public Rigidbody2D rb;
 public float lineofsite;
+public bool isLeader;
 public float shootingRange;
 public GameObject bullet;
 public GameObject bulletParent;
 public playerSwich playerSwich;
 public float jumpPower;
-    public float forwardJumpBoost;
-    [SerializeField] private float groundAheadDistance;
+public float forwardJumpBoost;
+[SerializeField] private float groundAheadDistance;
 [SerializeField] private Transform groundCheck;
 [SerializeField] private Transform groundAheadCheck;
 [SerializeField] private LayerMask groundLayer;
 [SerializeField] float offsetX = 0.6f;
+[SerializeField]float stopDistance = 0.1f;
 
 void Start()
-    {
-        rb.freezeRotation = true;
-        target = playerSwich.Target;
-    }
+{
+    rb.freezeRotation = true;
+}
 
-    void FixedUpdate()
-    {
-        target = playerSwich.Target;
-        if (target != playerSwich.Target) return;
 
-        float dir = target.position.x - rb.position.x;
-        float dist = Mathf.Abs(dir);
-        float moveDir = Mathf.Sign(dir);
+void FixedUpdate()
+{
 
-        // ----- MOVE -----
-        if (dist > maxDistance && dist < lineofsite)
+    if (isLeader) return;
+    if (playerSwich == null) return;
+
+    Transform leader = playerSwich.CurrentLeader;
+    if (leader == null) return;
+
+    leaderHistory = leader.GetComponent<LeaderPositionHistory>();
+    if (leaderHistory == null) return;
+
+    if (leaderHistory.frames.Count <= followIndex)
+        return;
+
+LeaderFrame frame = leaderHistory.frames[followIndex];
+Vector2 followPos = frame.position;
+
+    float dir = followPos.x - rb.position.x;
+    float moveDir = Mathf.Sign(dir);
+    float dist = Mathf.Abs(dir);
+
+// walk
+if (dist > stopDistance && IsGrounded())
+{
+    rb.velocity = new Vector2(moveDir * speed, rb.velocity.y);
+    
+}
+// stand still
+else if (IsGrounded())
+{
+   rb.velocity = new Vector2(0, rb.velocity.y);
+   
+}
+
+    // FLIP
+SetFacing(frame.faceRight);
+
+    FlipCheckPoint(frame.faceRight ? 1 : -1);
+
+if (frame.isJumping && !lastLeaderJump && IsGrounded())
+{
+    Jump(moveDir);
+    animator.SetBool("jump",true);
+}
+else
         {
-            if (IsGrounded())
-                rb.velocity = new Vector2(moveDir * speed, rb.velocity.y);
+            animator.SetBool("jump",false);
         }
-        else if (dist < minDistance && dist < lineofsite)
+if(rb.velocity.x != 0 )
         {
-            if (IsGrounded())
-                rb.velocity = new Vector2(-moveDir * speed, rb.velocity.y);
+            animator.SetBool("walking",true);
         }
         else
         {
-            if (IsGrounded())
-                rb.velocity = new Vector2(0f, rb.velocity.y);
+            animator.SetBool("walking",false);
         }
 
-        // ----- FLIP -----
-        if (srd != null)
-        {
-         srd.flipX = moveDir > 0;   
-        }
-      
-        if (moveDir > 0)
-        {
-            FlipCheckPoint(dir);
-        }
-void FlipCheckPoint(float dir)
-{
-    Vector3 pos = groundAheadCheck.localPosition;
-    pos.x = Mathf.Abs(offsetX) * Mathf.Sign(dir);
-    groundAheadCheck.localPosition = pos;
-}
 
-        // ----- JUMP (ก่อนถึงเหว) -----
-        if (IsGrounded() && IsLedgeAhead())
-        {
-            Jump(moveDir);
-        }
+lastLeaderJump = frame.isJumping;
 
         // ----- FIRE -----
         if(bullet != null && bulletParent != null){
@@ -124,6 +145,13 @@ void FlipCheckPoint(float dir)
 
         return !hit;
     }
+    void SetFacing(bool faceRight)
+{
+    Vector3 scale = visualRoot.localScale;
+    scale.x = Mathf.Abs(scale.x) * (faceRight ? 1 : -1);
+    visualRoot.localScale = scale;
+}
+
 
     // ===================== DEBUG =====================
     void OnDrawGizmos()
@@ -146,5 +174,9 @@ void FlipCheckPoint(float dir)
         Gizmos.DrawWireSphere(transform.position, minDistance);
         Gizmos.DrawWireSphere(transform.position, lineofsite);
     }
+    void FlipCheckPoint(float dir) 
+    { 
+        Vector3 pos = groundAheadCheck.localPosition; pos.x = Mathf.Abs(offsetX) * Mathf.Sign(dir); groundAheadCheck.localPosition = pos; 
+        }
 
 }

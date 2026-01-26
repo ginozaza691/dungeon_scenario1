@@ -8,7 +8,7 @@ public class PlayerMovement : MonoBehaviour
     private playerAttack playerAttack;
     private float horizontal;
     [SerializeField] public float speed = 8f;
-    private float jumpPower = 22f;
+    public float jumpPower = 15f;
     private bool isFacingRight = true;
 
 
@@ -42,14 +42,14 @@ public class PlayerMovement : MonoBehaviour
 
         if (Input.GetButtonDown("Jump") == true && IsGrounded())
         {
+            
             playerMoveentAnimation.SetBool("jump", true);
             rb.velocity = new Vector2(rb.velocity.x, jumpPower);
         }
         else{playerMoveentAnimation.SetBool("jump", false);}
         if (Input.GetKeyDown(KeyCode.J))
         {
-            //normal Attack
-            playerAttack.attack(this.normalAttack,this.meleeSpeed);
+        playerAttack.attack(this.normalAttack,this.meleeSpeed);
         }
         if (Input.GetKeyDown(KeyCode.K))
         {
@@ -66,7 +66,7 @@ public class PlayerMovement : MonoBehaviour
         rb.velocity = new Vector2(horizontal * speed, rb.velocity.y);
     }
 
-    private bool IsGrounded()
+    public bool IsGrounded()
     {
         if (Physics2D.OverlapCircle(groundCheck.position, 0.2f, groundLayer) || Physics2D.OverlapCircle(groundCheck.position, 0.2f, entityLayer))
         {

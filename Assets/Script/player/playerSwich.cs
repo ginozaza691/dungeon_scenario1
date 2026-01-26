@@ -4,8 +4,10 @@ using UnityEngine;
 
 public class playerSwich : MonoBehaviour
 {
-    public EquipedSlot equipedSlotWeapon,equipedSlotArmor;
     public allplayer allplayer;
+    public List<Transform> partyMembers;
+    public Transform CurrentLeader => partyMembers[leaderIndex];
+    public int leaderIndex;
     public Transform Target;
     public Cinemachine.CinemachineVirtualCamera Target1;
     public GameObject player;
@@ -36,8 +38,8 @@ public class playerSwich : MonoBehaviour
     public bool player2Active = false;
     public bool player3Active = false;
 
-    void Start()
-    {
+void Start() {
+    
     player = GameObject.Find("player");
     player1 = GameObject.Find("player1");
     player2 = GameObject.Find("player2");
@@ -62,7 +64,6 @@ public class playerSwich : MonoBehaviour
     playerBot1 = player1.GetComponent<EnemyFollowPlayer>();
     playerBot2 = player2.GetComponent<EnemyFollowPlayer>();
     playerBot3 = player3.GetComponent<EnemyFollowPlayer>();
-            Target = playerTranform;
             playerMovement.enabled = true;
             playerMovement1.enabled = false;
             playerMovement2.enabled = false;
@@ -75,34 +76,41 @@ public class playerSwich : MonoBehaviour
             player1.layer = 8;
             player2.layer = 8;
             player3.layer = 8;
+            Target = playerTranform.transform;
+            Target1.Follow = Target;
+            SetLeader(CurrentLeader); 
+            
     }
     void Update()
     {
         if (Input.GetKeyDown(KeyCode.Alpha1))
         {
             playerSwicth();
+            SwitchLeader(0);
             allplayer.UpdateEquipmentStatus();
         }
         else if (Input.GetKeyDown(KeyCode.Alpha2))
         {
             player1Swicth();
+            SwitchLeader(1);
             allplayer.UpdateEquipmentStatus();
         }
         else if (Input.GetKeyDown(KeyCode.Alpha3))
         {
             player2Swicth();
+            SwitchLeader(2);
             allplayer.UpdateEquipmentStatus();
         }
         else if (Input.GetKeyDown(KeyCode.Alpha4))
         {
             player3Swicth();
+            SwitchLeader(3);
             allplayer.UpdateEquipmentStatus();
         }
     }
     public void playerSwicth()
     {
-        string weaponname = playerStatus.weaponitemname;
-        string armorname = playerStatus.armoritemname;
+
         if (playerActive == false)
         {
             playerMovement.enabled = true;
@@ -125,21 +133,16 @@ public class playerSwich : MonoBehaviour
             player2.layer = 8;
             player3.layer = 8;
             
-
-            Target = playerTranform;
-            Target1.Follow = Target.transform;
-            equipedSlotArmor.clearEquipedSlot();
-            equipedSlotWeapon.clearEquipedSlot();
-            equipedSlotWeapon.equipGear(playerStatus.weaponitemSprite,playerStatus.weaponitemname,playerStatus.weaponitemDescription,playerStatus.weaponitemtype);
-            equipedSlotArmor.equipGear(playerStatus.armoritemSprite,playerStatus.armoritemname,playerStatus.armoritemDescription,playerStatus.armoritemtype);
+            Target = playerTranform.transform;
+            Target1.Follow = Target;
+            
         }
     }
     public void player1Swicth()
     {
         if (player1Active == false)
         {
-        string weaponname = playerStatus.weaponitemname;
-        string armorname = playerStatus.armoritemname;
+
             playerMovement.enabled = false;
             playerMovement1.enabled = true;
             playerMovement2.enabled = false;
@@ -160,20 +163,16 @@ public class playerSwich : MonoBehaviour
             player2.layer = 8;
             player3.layer = 8;
 
-            Target = playerTranform1;
-Target1.Follow = Target.transform;
-            equipedSlotArmor.clearEquipedSlot();
-            equipedSlotWeapon.clearEquipedSlot();
-            equipedSlotWeapon.equipGear(playerStatus1.weaponitemSprite,playerStatus1.weaponitemname,playerStatus1.weaponitemDescription,playerStatus1.weaponitemtype);
-            equipedSlotArmor.equipGear(playerStatus1.armoritemSprite,playerStatus1.armoritemname,playerStatus1.armoritemDescription,playerStatus1.armoritemtype);
+Target = playerTranform1.transform;
+            Target1.Follow = Target;
+            
         }
     }
     public void player2Swicth()
     {
         if (player2Active == false)
         {
-                    string weaponname = playerStatus.weaponitemname;
-        string armorname = playerStatus.armoritemname;
+            
             playerMovement.enabled = false;
             playerMovement1.enabled = false;
             playerMovement2.enabled = true;
@@ -194,20 +193,16 @@ Target1.Follow = Target.transform;
             player2.layer = 9;
             player3.layer = 8;
 
-            Target = playerTranform2;
-Target1.Follow = Target.transform;
-            equipedSlotArmor.clearEquipedSlot();
-            equipedSlotWeapon.clearEquipedSlot();
-            equipedSlotWeapon.equipGear(playerStatus2.weaponitemSprite,playerStatus2.weaponitemname,playerStatus2.weaponitemDescription,playerStatus2.weaponitemtype);
-            equipedSlotArmor.equipGear(playerStatus2.armoritemSprite,playerStatus2.armoritemname,playerStatus2.armoritemDescription,playerStatus2.armoritemtype);
+            Target = playerTranform2.transform;
+            Target1.Follow = Target;
+            
     }
     }
     public void player3Swicth()
     {
         if (player3Active == false)
         {
-                    string weaponname = playerStatus.weaponitemname;
-        string armorname = playerStatus.armoritemname;
+
             playerMovement.enabled = false;
             playerMovement1.enabled = false;
             playerMovement2.enabled = false;
@@ -228,12 +223,40 @@ Target1.Follow = Target.transform;
             player2.layer = 8;
             player3.layer = 9;
 
-            Target = playerTranform3;
-Target1.Follow = Target.transform;
-            equipedSlotArmor.clearEquipedSlot();
-            equipedSlotWeapon.clearEquipedSlot();
-           equipedSlotWeapon.equipGear(playerStatus3.weaponitemSprite,playerStatus3.weaponitemname,playerStatus3.weaponitemDescription,playerStatus3.weaponitemtype);
-            equipedSlotArmor.equipGear(playerStatus3.armoritemSprite,playerStatus3.armoritemname,playerStatus3.armoritemDescription,playerStatus3.armoritemtype);
+            Target = playerTranform3.transform;
+            Target1.Follow = Target;
+            
         }
+    }    
+ public void SwitchLeader(int newIndex)
+    {
+        if (newIndex < 0 || newIndex >= partyMembers.Count)
+            return;
+
+        leaderIndex = newIndex;
+        SetLeader(CurrentLeader);
+    }
+        void SetLeader(Transform newLeader)
+    {
+        // delet all old history 
+        foreach (var m in partyMembers)
+        {
+            var h = m.GetComponent<LeaderPositionHistory>();
+            if (h != null)
+                Destroy(h);
+
+            // deactive autoplay
+            var auto = m.GetComponent<playerAutoplay>();
+            if (auto != null)
+                auto.isLeader = false;
+        }
+
+        // add history to new leader 
+        newLeader.gameObject.AddComponent<LeaderPositionHistory>();
+
+        // active manual control 
+        var leaderAuto = newLeader.GetComponent<playerAutoplay>();
+        if (leaderAuto != null)
+            leaderAuto.isLeader = true;
     }
 }

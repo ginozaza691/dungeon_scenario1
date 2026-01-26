@@ -29,7 +29,15 @@ public class playerAttack : MonoBehaviour
     {
         if (timeUntilMelee <= 0f)
         {
-            ani.SetTrigger("attack");
+            if (!playerMovement.IsGrounded())
+            {
+             ani.SetTrigger("jumpatk");   
+            }
+            else
+            {
+                ani.SetTrigger("attack"); 
+            }
+            
             timeUntilMelee = meleeSpeed;
         }
 
