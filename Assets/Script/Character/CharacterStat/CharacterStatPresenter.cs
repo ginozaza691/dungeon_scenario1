@@ -25,7 +25,22 @@ public class CharacterStatPresenter : MonoBehaviour
         characterStatModel.SpawnPlayer(centerSpawnPoint.position);
 
         //Pan Camera to the main character
-        characterStatModel.SwitchCharacter(characterStatModel.currentCha);
+        OnChaSwitchHandler(characterStatModel.currentCha);
+
+        //Set Value of Hp Slider in View
+        characterStatView.SetSliderHpValue(characterStatModel.baseHp);
+    }
+
+    private void OnDestroy()
+    {
+        //Model Event
+        characterStatModel.OnCharacterSpawn -= OnCharacterSpawnHandler;
+        characterStatModel.OnStatChange -= OnStatChangeHandler;
+        characterStatModel.OnPlayerDie -= OnPlayerDieHandler;
+
+        //View Event
+        characterStatView.OnChaSwitch -= OnChaSwitchHandler;
+        characterStatView.OnNewChaInstantiate -= OnNewChaInstantiateHandler;
     }
 
     private void BindEventAndMethod()
@@ -66,6 +81,16 @@ public class CharacterStatPresenter : MonoBehaviour
         characterStatModel.DefenseChange(volume, isDecrease);
     }
 
+    public void WeaponChange(WeaponSO weapon)
+    {
+        characterStatModel.WeaponChange(weapon);
+    }
+
+    public void ArmorChange(ArmorSO armor)
+    {
+        characterStatModel.ArmorChange(armor);
+    }
+
     //public void SkillChange(ChaSkill skill)
     //{
 
@@ -84,8 +109,12 @@ public class CharacterStatPresenter : MonoBehaviour
 
     private void OnChaSwitchHandler(int characterId)
     {
-        Vector2 newCamPos = characterStatModel.SwitchCharacter(characterId);
+        //New Camera Position
+        Transform newCamPos = characterStatModel.SwitchCharacter(characterId);
         characterStatView.PanCamToCharacter(newCamPos);
+
+        //Load Equipment 
+        InventoryPresenter.Instance.LoadEquipment();
     }
 
     private void OnCharacterSpawnHandler(GameObject character, Vector2 positionToSpawn, int chaId)
@@ -98,4 +127,14 @@ public class CharacterStatPresenter : MonoBehaviour
         //Tell the model to add new character instantiate
         characterStatModel.AssignNewChaInstantiate(character, chaId);
     }
+
+    public ItemSO[] GetEquipmentData()
+    {
+        //return WeaponSO and ArmorSO (both can be null)
+        ItemSO[] item = new ItemSO[2];
+        item[0] = characterStatModel.GetDataOfCurrentCharacter().weaponData;
+        item[1] = characterStatModel.GetDataOfCurrentCharacter().armorData;
+        return item;
+    }
+
 }

@@ -105,7 +105,7 @@ public class InventoryPresenter : MonoBehaviour
     public void OnUseItemHandler(int slotIndex)
     {
         //1. Check if the selected item can be use and is there empty equipment slot
-
+        //Check the selected is empty
         int freeSlot = inventoryModel.FindFreeEquipmentSlot(slotIndex);
         
 
@@ -123,6 +123,7 @@ public class InventoryPresenter : MonoBehaviour
             {
                 Debug.Log("Update Damage Stat");
                 CharacterStatPresenter.Instance.DamageChange(((WeaponSO)itemData.itemSO).damage, false);
+                CharacterStatPresenter.Instance.WeaponChange((WeaponSO)itemData.itemSO);
             }
 
                //if it is an armor
@@ -130,6 +131,7 @@ public class InventoryPresenter : MonoBehaviour
             {
                 Debug.Log("Update Defense Stat");
                 CharacterStatPresenter.Instance.DefenseChange(((ArmorSO)itemData.itemSO).defense, false);
+                CharacterStatPresenter.Instance.ArmorChange((ArmorSO)itemData.itemSO);
             }
 
             //4. Remove the item from inventory slot ** qty of item always be 1 **
@@ -173,6 +175,7 @@ public class InventoryPresenter : MonoBehaviour
                 {
                     Debug.Log("Update Damage Stat");
                     CharacterStatPresenter.Instance.DamageChange(((WeaponSO)itemData.itemSO).damage, true);
+                    CharacterStatPresenter.Instance.WeaponChange(null);
                 }
 
                      //if it is an armor
@@ -180,6 +183,7 @@ public class InventoryPresenter : MonoBehaviour
                 {
                     Debug.Log("Update Defense Stat");
                     CharacterStatPresenter.Instance.DefenseChange(((ArmorSO)itemData.itemSO).defense, true);
+                    CharacterStatPresenter.Instance.ArmorChange(null);
                 }
 
                 //4.Remove Item from equipment slot
@@ -191,6 +195,29 @@ public class InventoryPresenter : MonoBehaviour
         {
             Debug.Log("Cannot unequip item because inventory is full");
         }
+    }
+
+    public void LoadEquipment() //Use for switching character
+    {
+        //Weapon slot = [itemData[] Length - 1]
+        //Armor slot = [itemData[] Length - 2]
+
+        //Load Weapon
+        ItemSO[] item = CharacterStatPresenter.Instance.GetEquipmentData();
+
+        //Clear the old equipment slot
+        if (inventoryModel.itemData[inventoryView.Length - 2].itemSO != null) 
+               inventoryModel.RemoveItem(inventoryView.Length - 2, 1); //Clear weapon slot
+
+        if (inventoryModel.itemData[inventoryView.Length - 1].itemSO != null)
+            inventoryModel.RemoveItem(inventoryView.Length - 1, 1); //Clear armor slot
+
+        //Load Equipment data
+        if (item[0] != null) 
+            inventoryModel.AddItem(item[0], 1, inventoryView.Length - 2); //Load Weapon
+
+        if (item[1] != null)
+            inventoryModel.AddItem(item[1], 1, inventoryView.Length - 1); //Load Armor
     }
 
 }
