@@ -2,12 +2,14 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Xml.Schema;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.TextCore.Text;
 
 public struct CharacterData
 {
+    public int chaIndex;
     public GameObject chaModel;
     public string chaName;
     public float chaDmg;
@@ -20,70 +22,107 @@ public struct CharacterData
 
 public class CharacterStatModel
 {
-    private CharacterData[] characterData; //all character data in the scene
-    public int currentCha; //current playing character (id of character)
+    private List<CharacterData> characterData = new(); //all character dataInModel in the scene
     public float currentHp; //Shared Hp
     public float baseHp;
 
     public Action OnStatChange;
     public Action OnPlayerDie;
-    public Action<GameObject, Vector2, int> OnCharacterSpawn;
 
-    public CharacterStatModel(float _baseHp, CharacterSO[] characters)
+    public void AssignBaseStat(CharacterSO characterSO, ActiveCharacterSO activeCharacterSO)
     {
-        characterData = new CharacterData[characters.Length];
-        currentHp = _baseHp;
-        baseHp = _baseHp;
+        CharacterData chaData = new CharacterData();
 
-        //Assign Data to the character
-        for (int i = 0; i < characterData.Length; i++)
-        {
-            characterData[i].characterSO = characters[i];
-            characterData[i].chaName = characterData[i].characterSO.chaName;
-            characterData[i].chaDmg = characterData[i].characterSO.chaBaseDmg;
-            characterData[i].chaDfs = characterData[i].characterSO.chaBaseDfs;
-            //characterData[i].chaSkill = characterData[i].characterSO.chaSkill;
-            characterData[i].chaModel = characterData[i].characterSO.chaModel;
-            characterData[i].weaponData = null;
-            characterData[i].armorData = null;
+        chaData.chaIndex = characterData.Count;
+        chaData.chaModel = characterSO.chaModel;
+        chaData.chaName = characterSO.chaName;
+        chaData.chaDmg = characterSO.chaBaseDmg;
+        chaData.chaDfs = characterSO.chaBaseDfs;
+        chaData.characterSO = characterSO;
+        chaData.weaponData = null;
+        chaData.armorData = null;
 
-            //Select the first character to play
-            if (characterData[i].characterSO.chaId == ChaId.King) currentCha = i; 
-        }
-
-        OnStatChange?.Invoke();
+        characterData.Add(chaData);
+        activeCharacterSO.characterData.Add(chaData);
     }
 
     public void HpChange(float volume, bool isDecrease)
     {
+        if (IsPlayerDie() == true) return;
+
         if (isDecrease == true) currentHp -= volume;
         else currentHp += volume;
 
         if (currentHp > baseHp) currentHp = baseHp;
         OnStatChange?.Invoke();
     }
-    public void DamageChange(float volume, bool isDecrease)
+
+    public void DamageChange(float volume, bool isDecrease, ActiveCharacterSO activeCha)
     {
-        if(isDecrease == true) characterData[currentCha].chaDmg -= volume;
-        else characterData[currentCha].chaDmg += volume;
+        //Update value in both model and ActiveCharacterSO
+
+        if (isDecrease == true)
+        {
+            CharacterData dataInModel = characterData[activeCha.chaIndex];
+            float newDmg = dataInModel.chaDmg - volume;
+            dataInModel.chaDmg = newDmg;
+
+            CharacterData dataInContainer = activeCha.characterData[activeCha.chaIndex];
+            dataInContainer.chaDmg = newDmg; 
+        }
+        else 
+        {
+            CharacterData dataInModel = characterData[activeCha.chaIndex];
+            float newDmg = dataInModel.chaDmg + volume;
+            dataInModel.chaDmg = newDmg;
+
+            CharacterData dataInContainer = activeCha.characterData[activeCha.chaIndex];
+            dataInContainer.chaDmg = newDmg;
+        }
+
         OnStatChange?.Invoke();
     }
 
-    public void DefenseChange( float volume, bool isDecrease)
+    public void DefenseChange( float volume, bool isDecrease, ActiveCharacterSO activeCha)
     {
-        if (isDecrease == true) characterData[currentCha].chaDfs -= volume;
-        else characterData[currentCha].chaDfs += volume;
+        if (isDecrease == true)
+        {
+            CharacterData dataInModel = characterData[activeCha.chaIndex];
+            float newDfs = dataInModel.chaDfs - volume;
+            dataInModel.chaDfs = newDfs;
+
+            CharacterData dataInContainer = activeCha.characterData[activeCha.chaIndex];
+            dataInContainer.chaDfs = newDfs;
+        }
+
+        else 
+        {
+            CharacterData dataInModel = characterData[activeCha.chaIndex];
+            float newDfs = dataInModel.chaDfs + volume;
+            dataInModel.chaDfs = newDfs;
+
+            CharacterData dataInContainer = activeCha.characterData[activeCha.chaIndex];
+            dataInContainer.chaDfs = newDfs;
+        }
         OnStatChange?.Invoke();
     }
 
-    public void WeaponChange(WeaponSO weapon)
+    public void WeaponChange(WeaponSO weapon, ActiveCharacterSO activeCha)
     {
-        characterData[currentCha].weaponData = weapon;
+        CharacterData dataInModel = characterData[activeCha.chaIndex];
+        dataInModel.weaponData = weapon;
+
+        CharacterData dataInContainer = activeCha.characterData[activeCha.chaIndex];
+        dataInContainer.weaponData = weapon;
     }
 
-    public void ArmorChange(ArmorSO armor)
+    public void ArmorChange(ArmorSO armor, ActiveCharacterSO activeCha)
     {
-        characterData[currentCha].armorData = armor;
+        CharacterData dataInModel = characterData[activeCha.chaIndex];
+        dataInModel.armorData = armor;
+
+        CharacterData dataInContainer = activeCha.characterData[activeCha.chaIndex];
+        dataInContainer.armorData = armor;
     }
 
     //public void SkillChange(ChaSkill skill)
@@ -91,44 +130,6 @@ public class CharacterStatModel
 
     //}
 
-    public Transform SwitchCharacter(int characterId)
-    {
-        Transform camPos = characterData[currentCha].chaModel.transform;
-
-        //if try to select the unavailable character
-        if (characterId > characterData.Length - 1) return camPos; // camera position = same character position
-        else
-        {
-            //New Selected Character
-            currentCha = characterId;
-
-            //Find the new Position for camera
-            //new camera position = character position
-            camPos = characterData[characterId].chaModel.transform;
-
-            //Make the stat ui update
-            OnStatChange?.Invoke();
-        }
-
-        return camPos; //return the new position of camera
-    }
-
-    public void SpawnPlayer(Vector2 center)
-    {
-        Vector2 originPos = center;
-
-        //Spawn left to right
-        for(int i = 0; i < characterData.Length; i++)
-        {
-            originPos.x += i;
-            OnCharacterSpawn?.Invoke(characterData[i].chaModel, originPos, i);
-        }
-    }
-
-    public void AssignNewChaInstantiate(GameObject character , int chaId)
-    {
-        characterData[chaId].chaModel = character;
-    }
 
     public bool IsPlayerDie()
     {
@@ -141,8 +142,8 @@ public class CharacterStatModel
         return isDie;
     }
 
-    public CharacterData GetDataOfCurrentCharacter()
+    public CharacterData GetDataOfCurrentCharacter(ActiveCharacterSO activeCharacterSO)
     {
-        return characterData[currentCha];
+        return characterData[activeCharacterSO.chaIndex];
     }
 }

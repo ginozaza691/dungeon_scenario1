@@ -20,7 +20,7 @@ public class InventoryView : MonoBehaviour, IPointerClickHandler
 
     public event Action<int> OnViewDetail;
     public event Action<int> OnUseItem;
-    public event Action<int> OnUnuseItem;
+
 
     private void Awake()
     {
@@ -57,7 +57,6 @@ public class InventoryView : MonoBehaviour, IPointerClickHandler
         if(eventData.clickCount >= 2)
         {
             OnUseItem?.Invoke(SlotIndex);
-            OnUnuseItem?.Invoke(SlotIndex);
         }
     }
 }
