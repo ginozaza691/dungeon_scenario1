@@ -71,11 +71,6 @@ void Start()
         {
             FlipCheckPoint(dir);
         }
-        Debug.Log(IsGrounded());
-        Debug.Log("dir "+dir);
-        Debug.Log(moveDir);
-        Debug.Log("dist "+dist);
-        Debug.Log(rb.velocity);
 void FlipCheckPoint(float dir)
 {
     Vector3 pos = groundAheadCheck.localPosition;

@@ -21,6 +21,7 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private Animator normalAttack;
     [SerializeField] private float meleeSpeed;
     [SerializeField] private Animator playerMoveentAnimation;
+    public skilluse skilluse;
     void Start()
     {
         playerAttack = GetComponent<playerAttack>();
@@ -43,10 +44,11 @@ public class PlayerMovement : MonoBehaviour
         if (Input.GetButtonDown("Jump") == true && IsGrounded())
         {
             
-            playerMoveentAnimation.SetBool("jump", true);
+            playerMoveentAnimation.SetBool("jump", !IsGrounded());
             rb.velocity = new Vector2(rb.velocity.x, jumpPower);
         }
-        else{playerMoveentAnimation.SetBool("jump", false);}
+        else{playerMoveentAnimation.SetBool("jump", !IsGrounded());}
+        Debug.Log(IsGrounded());
         if (Input.GetKeyDown(KeyCode.J))
         {
         playerAttack.attack(this.normalAttack,this.meleeSpeed);
@@ -54,6 +56,7 @@ public class PlayerMovement : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.K))
         {
             //skill
+            skilluse.useskill();
         }
         if (Input.GetKeyDown(KeyCode.L))
         {

@@ -11,9 +11,6 @@ public float speed;
 bool lastLeaderJump;
 [SerializeField] private Transform visualRoot;
 
-
-public float maxDistance;
-public float minDistance;
 public float fireRate;
 public float nextFireTime;
 public Transform target;
@@ -79,15 +76,15 @@ else if (IsGrounded())
 SetFacing(frame.faceRight);
 
     FlipCheckPoint(frame.faceRight ? 1 : -1);
-
+Debug.Log(IsGrounded());
 if (frame.isJumping && !lastLeaderJump && IsGrounded())
 {
     Jump(moveDir);
-    animator.SetBool("jump",true);
+    animator.SetBool("jump",!IsGrounded());
 }
 else
         {
-            animator.SetBool("jump",false);
+            animator.SetBool("jump",!IsGrounded());
         }
 if(rb.velocity.x != 0 )
         {
@@ -131,7 +128,10 @@ lastLeaderJump = frame.isJumping;
     // ===================== GROUND =====================
     bool IsGrounded()
     {
-        return Physics2D.OverlapCircle(groundCheck.position, 0.2f, groundLayer);
+        if(Physics2D.OverlapCircle(groundCheck.position, 0.2f, groundLayer))
+        return true;
+        else
+        return false;
     }
 
     bool IsLedgeAhead()
@@ -169,10 +169,6 @@ lastLeaderJump = frame.isJumping;
     void OnDrawGizmosSelected()
     {
         Gizmos.color = Color.green;
-        Gizmos.DrawWireSphere(transform.position, shootingRange);
-        Gizmos.DrawWireSphere(transform.position, maxDistance);
-        Gizmos.DrawWireSphere(transform.position, minDistance);
-        Gizmos.DrawWireSphere(transform.position, lineofsite);
     }
     void FlipCheckPoint(float dir) 
     { 
