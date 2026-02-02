@@ -94,7 +94,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3799609715292394403}
-  - component: {fileID: 8272867540431056775}
   - component: {fileID: 3350307707761740859}
   m_Layer: 0
   m_Name: swordmangyo
@@ -119,19 +118,6 @@ Transform:
   - {fileID: 1261238626586346054}
   m_Father: {fileID: 7726432134442805918}
   m_LocalEulerAnglesHint: {x: 180, y: 0, z: -100}
---- !u!114 &8272867540431056775
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1083967194246074588}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 56d938f0575d9424d991d2cbfa7c7c6b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  GFX: {fileID: 0}
 --- !u!61 &3350307707761740859
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -188,8 +174,10 @@ GameObject:
   - component: {fileID: 7726432134442805918}
   - component: {fileID: 4520530032759411271}
   - component: {fileID: 785935062806645919}
-  m_Layer: 8
-  m_Name: player
+  - component: {fileID: -3396203433418327030}
+  - component: {fileID: 1115443214151809020}
+  m_Layer: 0
+  m_Name: player (Test)
   m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -229,7 +217,7 @@ Rigidbody2D:
   m_Mass: 1
   m_LinearDrag: 0
   m_AngularDrag: 0.05
-  m_GravityScale: 0
+  m_GravityScale: 4
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
@@ -286,6 +274,51 @@ BoxCollider2D:
   serializedVersion: 2
   m_Size: {x: 3.865241, y: 10.968622}
   m_EdgeRadius: 0
+--- !u!114 &-3396203433418327030
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1262613986308913679}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f2cd47d133d4a249b5222ba8ae37aff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  speed: 8
+  rb: {fileID: 4520530032759411271}
+  groundCheck: {fileID: 4246522197244253155}
+  groundLayer:
+    serializedVersion: 2
+    m_Bits: 64
+  entityLayer:
+    serializedVersion: 2
+    m_Bits: 256
+  normalAttack: {fileID: 0}
+  meleeSpeed: 0
+  playerMoveentAnimation: {fileID: 1115443214151809020}
+--- !u!95 &1115443214151809020
+Animator:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1262613986308913679}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 6bbc466307e6ffa4f94df98e81872730, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &1818716825570562602
 GameObject:
   m_ObjectHideFlags: 0

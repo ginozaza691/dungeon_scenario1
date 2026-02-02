@@ -16,7 +16,7 @@ public class InventoryPresenter : MonoBehaviour
     public ItemSO itemSO;
     /// 
 
-    private void Start()
+    private void Awake()
     {
         //1. Assign the size of itemData[] in InventoryModel by send a parameter to constructor
         //The size is from the length of array inventoryView (Slots)
@@ -96,6 +96,7 @@ public class InventoryPresenter : MonoBehaviour
     public void OnUseItemHandler(int slotIndex)
     {
         ItemData2 itemData = inventoryModel.itemData[slotIndex];
+        if (itemData.itemSO == null) return;
         OnUseItemRequest?.Invoke(itemData, slotIndex, 1);        
     }
 }

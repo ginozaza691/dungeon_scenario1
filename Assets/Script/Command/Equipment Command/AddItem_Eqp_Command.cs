@@ -2,12 +2,12 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class UseItem_Eqp_Command : ICommand
+public class AddItem_Eqp_Command : ICommand
 {
     private EquipmentModel equipmentModel;
     private ItemSO itemToAdd;
 
-    public UseItem_Eqp_Command(EquipmentModel equipmentModel, ItemSO itemToAdd)
+    public AddItem_Eqp_Command(EquipmentModel equipmentModel, ItemSO itemToAdd)
     {
         this.equipmentModel = equipmentModel;
         this.itemToAdd = itemToAdd;
@@ -21,7 +21,7 @@ public class UseItem_Eqp_Command : ICommand
         else
         {
             //Add Item into equipment slot
-            equipmentModel.UseItem(itemToAdd, freeSlotIndex);
+            equipmentModel.AddItem(itemToAdd, freeSlotIndex);
         }
     }
 }

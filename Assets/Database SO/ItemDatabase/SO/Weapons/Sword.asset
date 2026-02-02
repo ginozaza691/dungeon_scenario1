@@ -18,4 +18,5 @@ MonoBehaviour:
   itemDesc: This is sword DMG +5
   itemSprite: {fileID: 21300000, guid: c7ba76ba6d77c7a4e8667b742f2ac8e1, type: 3}
   itemType: 2
+  slotType: 1
   damage: 5

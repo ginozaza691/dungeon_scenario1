@@ -9,10 +9,12 @@ public class CharacterSwitchPresenter : MonoBehaviour
     [SerializeField] private CharacterSwitchView characterSwitchView;
     [SerializeField] private ActiveCharacterSO activeCharacterSO;
 
-    public Action<int> OnCharacterSwitchRequest;
+    public Action<int, WeaponSO, ArmorSO> OnCharacterSwitchRequest;
 
-    private void Start()
+    private void Awake()
     {
+        characterSwitchModel = new CharacterSwitchModel();
+         
         //Model Event
         characterSwitchModel.OnCharacterStartSwitch += OnCharacterStartSwitchHandler;
 
@@ -33,6 +35,12 @@ public class CharacterSwitchPresenter : MonoBehaviour
     {
         ICommand switchCamWhenStartCommand = new SwitchCamWhenGameStartCommand(characterSwitchModel, activeCharacterSO);
         switchCamWhenStartCommand.Execute();
+
+        ICommand characterSwitchCommand = new CharacterSwitchCommand(characterSwitchModel,
+                                                                     this,
+                                                                     activeCharacterSO,
+                                                                     0);
+        characterSwitchCommand.Execute();
     }
   
     public void OnCharacterStartSwitchHandler(Transform chaTransform)

@@ -12,7 +12,7 @@ public class GameMediator : MonoBehaviour
     [SerializeField] private CharacterSpawnPresenter characterSpawnPresenter;
     [SerializeField] private CharacterSwitchPresenter characterSwitchPresenter;
 
-    private void Start()
+    private void Awake()
     {
         #region Inventory Presenter Event
 
@@ -35,6 +35,10 @@ public class GameMediator : MonoBehaviour
         characterSpawnPresenter.OnSelectFirstCharacterRequest += HandleSelectFirstCharacracterLogic;
 
         #endregion
+
+        #region Character Switch Presenter Event
+        characterSwitchPresenter.OnCharacterSwitchRequest += HandleCharacterSwitchLogic;
+        #endregion
     }
 
     private void OnDestroy()
@@ -50,6 +54,10 @@ public class GameMediator : MonoBehaviour
         equipmentPresenter.OnDamageChangeRequest -= HandleDamageChangeLogic;
         equipmentPresenter.OnDefenseChangeRqquest -= HandleDefenseChangeLogic;
         #endregion
+
+        #region Character Switch Presenter Event
+        characterSwitchPresenter.OnCharacterSwitchRequest -= HandleCharacterSwitchLogic;
+        #endregion
     }
 
     #region Inventory Event Logic
@@ -62,10 +70,38 @@ public class GameMediator : MonoBehaviour
         if (freeSlot == -1) return;
         else
         {
-            equipmentPresenter.UseItem(itemData.itemSO); //Add item in equipment slot
+            equipmentPresenter.AddItemEquipment(itemData.itemSO); //Add item in equipment slot
             inventoryPresenter.RemoveItem(slotIndex, itemQuantity); //Remove item from inventory
+
+            //Update Stat
+
+            //if the use item is weapon
+            if (itemData.itemSO.itemType == Itemtype.sword)
+            {
+                WeaponSO weapon = itemData.itemSO as WeaponSO;
+                characterStatPresenter.DamageChange(weapon.damage, false);
+
+                //Save Weapon Data
+                characterStatPresenter.WeaponChange(weapon);
+            }
+
+            //if use armor
+            else if (itemData.itemSO.itemType == Itemtype.armor)
+            {
+                ArmorSO armor = itemData.itemSO as ArmorSO;
+                characterStatPresenter.DefenseChange(armor.defense, false);
+
+                //Save Weapon Data
+                characterStatPresenter.ArmorChange(armor);
+            }
+
+            //if use healing item
+            //else if ()
+            //{
+            //  
+            //
+            //}
         }
-        
     }
     #endregion
 
@@ -80,7 +116,26 @@ public class GameMediator : MonoBehaviour
         else
         {
             inventoryPresenter.AddItemIntoInventory(itemSO, itemQuantity); //Add item back into inventory
-            equipmentPresenter.UnuseItem(slotIndex);
+            equipmentPresenter.RemoveItemEquipment(slotIndex);
+
+            //Update Stat
+
+            if(itemSO.itemType == Itemtype.sword)
+            {
+                WeaponSO weapon = itemSO as WeaponSO;
+                characterStatPresenter.DamageChange(weapon.damage, true);
+
+                //Remove Save Data
+                characterStatPresenter.WeaponChange(null);
+            }
+
+            else if(itemSO.itemType == Itemtype.armor)
+            {
+                ArmorSO armor = itemSO as ArmorSO;
+                characterStatPresenter.DefenseChange(armor.defense, true);
+
+                characterStatPresenter.ArmorChange(null);
+            }
         }
     }
 
@@ -108,6 +163,8 @@ public class GameMediator : MonoBehaviour
     private void HandleCharacterStatAssignLogic(CharacterSO character, GameObject spawnedCha)
     {
         if (characterStatPresenter == null) return;
+
+        Debug.Log("Game Mediator Assign Stat");
         //Tell CharacterStatPresenter save the spawned character
         characterStatPresenter.AssignBaseStat(character, spawnedCha);
     }
@@ -122,14 +179,14 @@ public class GameMediator : MonoBehaviour
 
     #region Character Switch Logic
 
-    private void HandleCharacterSwitchLogic(int chaIndex)
+    private void HandleCharacterSwitchLogic(int chaIndex, WeaponSO weapon, ArmorSO armor)
     {
         if (characterStatPresenter == null) return;
+        characterStatPresenter.SetSelectedCharacter(chaIndex);
         characterStatPresenter.LoadNewCharacterData();
+        equipmentPresenter.LoadNewCharacterEquipment(weapon, armor);
     }
 
     #endregion
-
-
 
 }

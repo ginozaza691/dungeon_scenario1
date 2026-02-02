@@ -10,8 +10,10 @@ public class CharacterSwitchModel
 
     public void SwitchCharacter(int chaIndex, ActiveCharacterSO activeCharacterSO)
     {
+        if (chaIndex > activeCharacterSO.characterData.Count - 1) return;
+
         currentChaIndex = chaIndex;
         activeCharacterSO.chaIndex = currentChaIndex;
-        OnCharacterStartSwitch?.Invoke(activeCharacterSO.characterData[chaIndex].chaModel.transform);
+        OnCharacterStartSwitch?.Invoke(activeCharacterSO.characterData[currentChaIndex].chaModel.transform);
     }
 }

@@ -14,13 +14,13 @@ public class EquipmentModel
         itemData = new ItemData2[slotQty];
     }
 
-    public void UseItem(ItemSO itemSO, int slotIndex)
+    public void AddItem(ItemSO itemSO, int slotIndex)
     {
         itemData[slotIndex].itemSO = itemSO;
         OnEquipmentChange?.Invoke(slotIndex);
     }
 
-    public void UnuseItem(int slotIndex)
+    public void RemoveItem(int slotIndex)
     {
         
         itemData[slotIndex].itemSO = null;

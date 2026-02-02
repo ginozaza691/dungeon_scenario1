@@ -7,14 +7,12 @@ using UnityEngine;
 public class ActiveCharacterSO : ScriptableObject
 {
     [HideInInspector] public int chaIndex;
-    [HideInInspector] public List<CharacterData> characterData;
+    [HideInInspector] public List<CharacterData> characterData = new();
 
     private void OnEnable()
     {
+        if (characterData.Count == 0) return;
         chaIndex = 0;
-        for (int i = 0; i < characterData.Count; i++)
-        {
-            characterData.Remove(characterData[i]);
-        }
+        characterData.Clear();
     }
 }

@@ -20,6 +20,8 @@ public class CharacterSwitchCommand : ICommand
     public void Execute()
     {
         characterSwitchModel.SwitchCharacter(chaIndex, activeCharacterSO);
-        characterSwitchPresenter.OnCharacterSwitchRequest?.Invoke(chaIndex);
+        characterSwitchPresenter.OnCharacterSwitchRequest?.Invoke(chaIndex,
+                                                                  activeCharacterSO.characterData[activeCharacterSO.chaIndex].weaponData,
+                                                                  activeCharacterSO.characterData[activeCharacterSO.chaIndex].armorData);
     }
 }

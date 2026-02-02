@@ -10,10 +10,10 @@ public class EquipmentView : MonoBehaviour, IPointerClickHandler //Attach this s
 {
     public SlotType slotType; //Manual Assign Set to Weapon or Armor, General is not allow
     public int slotIndex; //Auto Assign
-    private TMP_Text itemNameText; //Manual Assign
+    [SerializeField] private TMP_Text itemNameText; //Manual Assign
     private Button itemSprite; //Auto Assign
-    private TMP_Text itemDescText;//Munual Assign
-    private Image itemDescSprite; //Munual Assign
+    [SerializeField] private TMP_Text itemDescText;//Munual Assign
+    [SerializeField] private Image itemDescSprite; //Munual Assign
 
     public Action<int> OnViewDetail;
     public Action<int> OnUnuseItem;
@@ -27,14 +27,27 @@ public class EquipmentView : MonoBehaviour, IPointerClickHandler //Attach this s
     {
         Image itemIcon = itemSprite.GetComponent<Image>();
 
-        itemNameText.text = itemData.itemSO.itemName;
-        itemIcon.sprite = itemData.itemSO.itemSprite;
-        itemDescText.text = itemData.itemSO.itemDesc;
-        itemDescSprite.sprite = itemData.itemSO.itemSprite;
+        if(itemData.itemSO == null)
+        {
+            itemNameText.text = null;
+            itemIcon.sprite = null;
+            itemDescText.text = null;
+            itemDescSprite.sprite = null;
+        }
+
+        else
+        {
+            itemNameText.text = itemData.itemSO.itemName;
+            itemIcon.sprite = itemData.itemSO.itemSprite;
+            itemDescText.text = itemData.itemSO.itemDesc;
+            itemDescSprite.sprite = itemData.itemSO.itemSprite;
+        }
     }
 
     public void UpdateUIWhenSelect(ItemData2 itemData)
     {
+        if (itemData.itemSO == null) return;
+
         itemNameText.text = itemData.itemSO.itemName;
         itemDescText.text = itemData.itemSO.itemDesc;
         itemDescSprite.sprite = itemData.itemSO.itemSprite;

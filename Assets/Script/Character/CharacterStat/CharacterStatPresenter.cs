@@ -9,14 +9,25 @@ public class CharacterStatPresenter : MonoBehaviour
     [SerializeField] private CharacterStatView characterStatView; //View
     [SerializeField] private ActiveCharacterSO activeCharacterSO;
 
-    private void Start()
+    private void Awake()
     {
+        characterStatModel = new();
+
         //Model Event
         characterStatModel.OnStatChange += OnStatChangeHandler;
         characterStatModel.OnPlayerDie += OnPlayerDieHandler;
 
-        //Set Value of Hp Slider in View
-        characterStatView.SetSliderHpValue(characterStatModel.baseHp);
+        //Set Value of Hp Slider in View and Model
+        characterStatModel.SetUpHp(baseHp);
+        characterStatView.SetSliderHpValue(baseHp);
+    }
+
+    private void Update()
+    {
+        if (Input.GetKeyDown(KeyCode.E))
+        {
+            HpChange(1, true);
+        }   
     }
 
     private void OnDestroy()
@@ -28,8 +39,15 @@ public class CharacterStatPresenter : MonoBehaviour
 
     public void AssignBaseStat(CharacterSO character, GameObject spawnedModel)
     {
-        ICommand assignBStatCommand = new AssignBaseStatCommand(characterStatModel, activeCharacterSO, character);
+        Debug.Log("Start Assign Stat");
+
+        ICommand assignBStatCommand = new AssignBaseStatCommand(characterStatModel, activeCharacterSO, character, spawnedModel);
         assignBStatCommand.Execute();
+    }
+
+    public void SetSelectedCharacter(int chaIndex)
+    {
+        characterStatModel.SetSelectedCharacter(chaIndex);
     }
 
     public void HpChange(float volume, bool isDecrease)

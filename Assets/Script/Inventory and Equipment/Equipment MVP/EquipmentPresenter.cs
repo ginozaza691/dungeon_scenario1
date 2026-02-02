@@ -13,7 +13,7 @@ public class EquipmentPresenter : MonoBehaviour
     public Action<float, bool> OnDefenseChangeRqquest;
     public Action<Enum> OnSkillChange;
 
-    private void Start()
+    private void Awake()
     {
         //1. Define the size of equipment slot
         equipmentModel = new EquipmentModel(equipmentViews.Length);
@@ -50,16 +50,23 @@ public class EquipmentPresenter : MonoBehaviour
         }
     }
 
-    public void UseItem(ItemSO itemSO)
+    public void AddItemEquipment(ItemSO itemSO)
     {
-        ICommand useItemCommand = new UseItem_Eqp_Command(equipmentModel, itemSO);
+        ICommand useItemCommand = new AddItem_Eqp_Command(equipmentModel, itemSO);
         useItemCommand.Execute();
     }
 
-    public void UnuseItem(int slotIndex)
+    public void RemoveItemEquipment(int slotIndex)
     {
-        ICommand unuseItemCommand = new UnuseItem_Eqp_Command(equipmentModel, this, slotIndex);
+        ICommand unuseItemCommand = new UnuseItem_Eqp_Command(equipmentModel, slotIndex);
         unuseItemCommand.Execute();
+    }
+
+    public void LoadNewCharacterEquipment(WeaponSO weapon, ArmorSO armor)
+    {
+        //Use command to update model
+        ICommand loadNewEquipmentCommand = new LoadNewEquipmentCommand(equipmentModel, weapon, armor);
+        loadNewEquipmentCommand.Execute();
     }
 
     public void OnEquipmentChangeHandler(int slotIndex)

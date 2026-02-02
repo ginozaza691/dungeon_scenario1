@@ -128,7 +128,7 @@ public class InventoryController : MonoBehaviour
 
         if (CheckPlayerUseItemInventory(previousSelectedSlot, _currentSelectedSlot) == true)
         {
-            //UseItem
+            //AddItemEquipment
 
             if(Inventory.Instance.CanPlayerUseItem(currentSlot) == true)
             {

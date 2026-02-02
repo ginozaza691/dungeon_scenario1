@@ -10,12 +10,9 @@ public class CharacterSpawnModel
     public Action<CharacterSO, Vector2> OnCharacterSpawn;
     public Action OnAllFinishSpawn;
 
-    public CharacterSpawnModel(CharacterSO[] character)
+    public CharacterSpawnModel(CharacterSO[] _character)
     {
-        for(int i = 0; i < character.Length; i++)
-        {
-            this.character[i] = character[i];
-        }
+        character = _character;
     }
 
     public void StartSpawnCharacter(Transform centerSpawnPoint)

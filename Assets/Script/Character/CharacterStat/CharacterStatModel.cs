@@ -18,6 +18,7 @@ public struct CharacterData
     public CharacterSO characterSO;
     public WeaponSO weaponData;
     public ArmorSO armorData;
+    public PlayerMovement playerMovement;
 }
 
 public class CharacterStatModel
@@ -29,18 +30,26 @@ public class CharacterStatModel
     public Action OnStatChange;
     public Action OnPlayerDie;
 
-    public void AssignBaseStat(CharacterSO characterSO, ActiveCharacterSO activeCharacterSO)
+    public void SetUpHp(float _baseHp)
     {
+        baseHp = _baseHp;
+        currentHp = baseHp;
+    }
+
+    public void AssignBaseStat(CharacterSO characterSO, ActiveCharacterSO activeCharacterSO, GameObject spawndCha)
+    {
+        Debug.Log(activeCharacterSO.characterData.Count);
         CharacterData chaData = new CharacterData();
 
         chaData.chaIndex = characterData.Count;
-        chaData.chaModel = characterSO.chaModel;
+        chaData.chaModel = spawndCha;
         chaData.chaName = characterSO.chaName;
         chaData.chaDmg = characterSO.chaBaseDmg;
         chaData.chaDfs = characterSO.chaBaseDfs;
         chaData.characterSO = characterSO;
         chaData.weaponData = null;
         chaData.armorData = null;
+        chaData.playerMovement = chaData.chaModel.GetComponent<PlayerMovement>();
 
         characterData.Add(chaData);
         activeCharacterSO.characterData.Add(chaData);
@@ -68,16 +77,24 @@ public class CharacterStatModel
             dataInModel.chaDmg = newDmg;
 
             CharacterData dataInContainer = activeCha.characterData[activeCha.chaIndex];
-            dataInContainer.chaDmg = newDmg; 
+            dataInContainer.chaDmg = newDmg;
+
+            characterData[activeCha.chaIndex] = dataInModel;
+            activeCha.characterData[activeCha.chaIndex] = dataInContainer;
+
         }
         else 
         {
             CharacterData dataInModel = characterData[activeCha.chaIndex];
             float newDmg = dataInModel.chaDmg + volume;
             dataInModel.chaDmg = newDmg;
+            Debug.Log(characterData[activeCha.chaIndex].chaDmg);
 
             CharacterData dataInContainer = activeCha.characterData[activeCha.chaIndex];
             dataInContainer.chaDmg = newDmg;
+
+            characterData[activeCha.chaIndex] = dataInModel;
+            activeCha.characterData[activeCha.chaIndex] = dataInContainer;
         }
 
         OnStatChange?.Invoke();
@@ -93,6 +110,9 @@ public class CharacterStatModel
 
             CharacterData dataInContainer = activeCha.characterData[activeCha.chaIndex];
             dataInContainer.chaDfs = newDfs;
+
+            characterData[activeCha.chaIndex] = dataInModel;
+            activeCha.characterData[activeCha.chaIndex] = dataInContainer;
         }
 
         else 
@@ -103,6 +123,9 @@ public class CharacterStatModel
 
             CharacterData dataInContainer = activeCha.characterData[activeCha.chaIndex];
             dataInContainer.chaDfs = newDfs;
+
+            characterData[activeCha.chaIndex] = dataInModel;
+            activeCha.characterData[activeCha.chaIndex] = dataInContainer;
         }
         OnStatChange?.Invoke();
     }
@@ -114,6 +137,9 @@ public class CharacterStatModel
 
         CharacterData dataInContainer = activeCha.characterData[activeCha.chaIndex];
         dataInContainer.weaponData = weapon;
+
+        characterData[activeCha.chaIndex] = dataInModel;
+        activeCha.characterData[activeCha.chaIndex] = dataInContainer;
     }
 
     public void ArmorChange(ArmorSO armor, ActiveCharacterSO activeCha)
@@ -123,6 +149,9 @@ public class CharacterStatModel
 
         CharacterData dataInContainer = activeCha.characterData[activeCha.chaIndex];
         dataInContainer.armorData = armor;
+
+        characterData[activeCha.chaIndex] = dataInModel;
+        activeCha.characterData[activeCha.chaIndex] = dataInContainer;
     }
 
     //public void SkillChange(ChaSkill skill)
@@ -145,5 +174,14 @@ public class CharacterStatModel
     public CharacterData GetDataOfCurrentCharacter(ActiveCharacterSO activeCharacterSO)
     {
         return characterData[activeCharacterSO.chaIndex];
+    }
+
+    public void SetSelectedCharacter(int chaIndex)
+    {
+        for(int i = 0; i < characterData.Count; i++)
+        {
+            if (characterData[i].chaIndex == chaIndex) characterData[i].playerMovement.enabled = true;
+            else characterData[i].playerMovement.enabled = false;
+        }
     }
 }

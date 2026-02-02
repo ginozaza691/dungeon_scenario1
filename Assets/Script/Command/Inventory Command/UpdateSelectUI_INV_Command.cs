@@ -20,7 +20,10 @@ public class UpdateSelectUI_INV_Command : ICommand
         //1. Get Data from the model
         ItemData2 itemData = inventoryModel.itemData[slotIndex];
 
-        //2. Tell View to update
+        //2. Check if clicked slot has item
+        if (itemData.itemSO == null) return;
+
+        //3. Tell View to update
         inventoryView.UpdateUIWhenSelect(itemData);
     }
 }
