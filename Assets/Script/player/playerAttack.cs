@@ -6,22 +6,38 @@ public class playerAttack : MonoBehaviour
 {
     float timeUntilMelee;
     float ttime;
-    public PlayerStatus playerbasedamage;
+    [SerializeField] private Animator attkanimator;
+    [SerializeField] private float meleeSpeed;
+    public float playerbasedamage;
     public Collider2D swordCollider2D;
-    public PlayerMovement playerMovement;
+    public skilluse skilluse;
+    private isGrounded IsGrounded;
     private void Start() {
-        playerMovement = GetComponent<PlayerMovement>();
+        IsGrounded = GetComponent<isGrounded>();
     }
     void Update()
     {
        ttime = Time.deltaTime;
        timeUntilMelee -= this.ttime;
+               if (Input.GetKeyDown(KeyCode.J))
+        {
+        attack(this.attkanimator,this.meleeSpeed);
+        }
+        if (Input.GetKeyDown(KeyCode.K))
+        {
+            //skill
+            skilluse.useskill();
+        }
+        if (Input.GetKeyDown(KeyCode.L))
+        {
+            ultimate(attkanimator,0,buffType.atkBuff);
+        }
     }
     void OnTriggerEnter2D(Collider2D swordCollider2D)
     {
         if (swordCollider2D.TryGetComponent(out MonsterHealthBar monsterHealth))
         {
-            monsterHealth.takingDamage(playerbasedamage.damge);
+            monsterHealth.takingDamage(playerbasedamage);
             
         }
     }
@@ -29,7 +45,7 @@ public class playerAttack : MonoBehaviour
     {
         if (timeUntilMelee <= 0f)
         {
-            if (!playerMovement.IsGrounded())
+            if (!IsGrounded.IsGrounded)
             {
              ani.SetTrigger("jumpatk");   
             }

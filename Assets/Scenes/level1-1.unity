@@ -10660,6 +10660,11 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 987904632}
   m_CullTransparentMesh: 1
+--- !u!61 &995016115 stripped
+BoxCollider2D:
+  m_CorrespondingSourceObject: {fileID: 3778532117648670122, guid: 4c0ac16c3065803478deed436be5c13e, type: 3}
+  m_PrefabInstance: {fileID: 1459539447}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1037207671
 GameObject:
   m_ObjectHideFlags: 0
@@ -14737,6 +14742,11 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1355099200}
   m_CullTransparentMesh: 1
+--- !u!95 &1372726905 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 838358327065910262, guid: 4c0ac16c3065803478deed436be5c13e, type: 3}
+  m_PrefabInstance: {fileID: 1459539447}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1384632671
 GameObject:
   m_ObjectHideFlags: 0
@@ -15873,9 +15883,49 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 6062598607753420132, guid: 4c0ac16c3065803478deed436be5c13e, type: 3}
+      propertyPath: m_Size.x
+      value: 5.154521
+      objectReference: {fileID: 0}
+    - target: {fileID: 6062598607753420132, guid: 4c0ac16c3065803478deed436be5c13e, type: 3}
+      propertyPath: m_Size.y
+      value: 12.158725
+      objectReference: {fileID: 0}
+    - target: {fileID: 6062598607753420132, guid: 4c0ac16c3065803478deed436be5c13e, type: 3}
+      propertyPath: m_Offset.x
+      value: 0.3272462
+      objectReference: {fileID: 0}
+    - target: {fileID: 6062598607753420132, guid: 4c0ac16c3065803478deed436be5c13e, type: 3}
+      propertyPath: m_Offset.y
+      value: 0.19790888
+      objectReference: {fileID: 0}
     - target: {fileID: 7198818120117277115, guid: 4c0ac16c3065803478deed436be5c13e, type: 3}
       propertyPath: damge
       value: 500
+      objectReference: {fileID: 0}
+    - target: {fileID: 7589065889146267223, guid: 4c0ac16c3065803478deed436be5c13e, type: 3}
+      propertyPath: skilluse
+      value: 
+      objectReference: {fileID: 1048463660}
+    - target: {fileID: 7589065889146267223, guid: 4c0ac16c3065803478deed436be5c13e, type: 3}
+      propertyPath: meleeSpeed
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7589065889146267223, guid: 4c0ac16c3065803478deed436be5c13e, type: 3}
+      propertyPath: attkanimator
+      value: 
+      objectReference: {fileID: 1372726905}
+    - target: {fileID: 7589065889146267223, guid: 4c0ac16c3065803478deed436be5c13e, type: 3}
+      propertyPath: normalAttack
+      value: 
+      objectReference: {fileID: 1372726905}
+    - target: {fileID: 7589065889146267223, guid: 4c0ac16c3065803478deed436be5c13e, type: 3}
+      propertyPath: swordCollider2D
+      value: 
+      objectReference: {fileID: 995016115}
+    - target: {fileID: 7589065889146267223, guid: 4c0ac16c3065803478deed436be5c13e, type: 3}
+      propertyPath: playerbasedamage
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -15887,6 +15937,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 4727976574008506845, guid: 4c0ac16c3065803478deed436be5c13e, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1502176643}
+    - targetCorrespondingSourceObject: {fileID: 4727976574008506845, guid: 4c0ac16c3065803478deed436be5c13e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1502176649}
     - targetCorrespondingSourceObject: {fileID: 7337393555377869082, guid: 4c0ac16c3065803478deed436be5c13e, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1048463660}
@@ -15942,6 +15995,24 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &1502176649
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1502176634}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f6b0a89c0f6cd784397f93e8d51f1193, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  IsGrounded: 1
+  groundCheck: {fileID: 734413067}
+  groundLayer:
+    serializedVersion: 2
+    m_Bits: 960
+  radius: 0.2
 --- !u!1 &1511781572
 GameObject:
   m_ObjectHideFlags: 0

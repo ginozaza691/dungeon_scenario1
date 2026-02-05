@@ -10,11 +10,11 @@ public class skilluse : MonoBehaviour
     public float Xoffset;
     void Start()
     {
-        Yoffset = bulletPrefab.GetComponent<fireplace>().Yoffset;
-        Xoffset = bulletPrefab.GetComponent <fireplace>().Xoffset;
+        Yoffset = bulletPrefab.GetComponent<skillEffect>().Yoffset;
+        Xoffset = bulletPrefab.GetComponent <skillEffect>().Xoffset;
     }
     public void useskill()
     {
-            Instantiate(bulletPrefab,new Vector3(piwpiwShootingPoint.position.x+Xoffset,piwpiwShootingPoint.position.y+Yoffset,piwpiwShootingPoint.position.z), transform.rotation);
+    Instantiate(bulletPrefab,new Vector3(piwpiwShootingPoint.position.x+Xoffset,piwpiwShootingPoint.position.y+Yoffset,piwpiwShootingPoint.position.z), transform.rotation);
     }
-}
+    }

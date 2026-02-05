@@ -72,7 +72,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 10
   m_Sprite: {fileID: 21300000, guid: d00b78dd28c964b448154b201fbda928, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -96,7 +96,7 @@ GameObject:
   - component: {fileID: 6998901651754055978}
   - component: {fileID: 416313546691510563}
   - component: {fileID: 6939001646270223537}
-  - component: {fileID: 2334172258912115323}
+  - component: {fileID: 6102169186319956203}
   m_Layer: 0
   m_Name: fireplaceOnfloor
   m_TagString: Untagged
@@ -205,12 +205,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   speed: 0
-  animator: {fileID: 2334172258912115323}
+  animator: {fileID: 6102169186319956203}
   rocketTime: 2
   rocketDamage: 2
   Yoffset: 0
   Xoffset: 0
---- !u!95 &2334172258912115323
+--- !u!95 &6102169186319956203
 Animator:
   serializedVersion: 5
   m_ObjectHideFlags: 0
@@ -220,7 +220,7 @@ Animator:
   m_GameObject: {fileID: 8780426207411820951}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 387655704ebbe1b48a9f6faeb1fb3bb1, type: 2}
+  m_Controller: {fileID: 9100000, guid: d7381768452271f4f8fc234304a46eef, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0

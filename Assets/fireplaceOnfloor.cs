@@ -14,7 +14,7 @@ public class fireplaceOnfloor : MonoBehaviour
     void Start()
     {
         lastX = transform.position.x;
-        Yoffset = bulletPrefab.GetComponent<fireplace>().Yoffset;
+        Yoffset = bulletPrefab.GetComponent<skillEffect>().Yoffset;
     }
 
     void Update()
