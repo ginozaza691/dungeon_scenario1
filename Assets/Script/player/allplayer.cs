@@ -20,14 +20,14 @@ public TMP_Text DefenceText;
 [SerializeField] private Image preImage;
 
 private void Start() {
-
+/*
     player1 = GameObject.Find("player").GetComponent<PlayerStatus>();
     player2 = GameObject.Find("player1").GetComponent<PlayerStatus>();
     player3 = GameObject.Find("player2").GetComponent<PlayerStatus>();
     player4 = GameObject.Find("player3").GetComponent<PlayerStatus>();
 
 
-    UpdateEquipmentStatus();
+    UpdateEquipmentStatus();*/
 }
 
     public void UpdateEquipmentStatus()

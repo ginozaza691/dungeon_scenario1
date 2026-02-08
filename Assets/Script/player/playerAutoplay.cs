@@ -76,7 +76,6 @@ else if (IsGrounded())
 SetFacing(frame.faceRight);
 
     FlipCheckPoint(frame.faceRight ? 1 : -1);
-Debug.Log(IsGrounded());
 if (frame.isJumping && !lastLeaderJump && IsGrounded())
 {
     Jump(moveDir);
