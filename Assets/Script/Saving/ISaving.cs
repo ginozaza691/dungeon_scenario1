@@ -4,7 +4,7 @@ using UnityEngine;
 
 public interface ISaving
 {
-    public void Save<T>(T data, string path);
-    public T Load<T>(string path);
-    public void Clear(string path);
+    public void Save<T>(T data);
+    public T Load<T>();
+    public void Clear();
 }

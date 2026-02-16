@@ -6,7 +6,6 @@ using UnityEngine;
 
 public class InventoryPresenter : IDisposable
 {
-    [Header("Model and View")]
     public InventoryModel inventoryModel;
     [SerializeField] private InventoryView[] inventoryView;
 
@@ -107,6 +106,4 @@ public class InventoryPresenter : IDisposable
         if (itemData.itemSO == null) return;
         OnUseItemRequest?.Invoke(itemData, slotIndex, 1);        
     }
-
-   
 }

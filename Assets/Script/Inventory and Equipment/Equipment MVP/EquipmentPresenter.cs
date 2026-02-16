@@ -89,6 +89,4 @@ public class EquipmentPresenter : IDisposable
         ItemSO itemSO = equipmentModel.itemData[slotIndex].itemSO;
         OnUnuseItemRequest?.Invoke(itemSO, slotIndex,1);
     }
-
-   
 }

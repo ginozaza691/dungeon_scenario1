@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.IO;
 using UnityEngine;
 
 [Serializable]
@@ -11,18 +12,45 @@ public class GameProgressData
 
 public class GameProgressSave : ISaving
 {
-    public void Save<T>(T data, string path)
+    private string pathToSave;
+
+    public GameProgressSave(string pathToSave)
     {
-        throw new NotImplementedException();
+        this.pathToSave = pathToSave;
     }
 
-    public T Load<T>(string path)
+    public void Save<T>(T data)
     {
-        throw new NotImplementedException();
+        string dataToSave = data as string;
+
+        if(dataToSave != null)
+        {
+            GameProgressData dataContainer = new GameProgressData();
+            dataContainer.level = dataToSave;
+
+            string json = JsonUtility.ToJson(dataContainer, true);
+            File.WriteAllText(pathToSave, json);
+        }
     }
 
-    public void Clear(string path)
+    public T Load<T>()
     {
-        throw new NotImplementedException();
+        GameProgressData dataToLoad = new();
+
+        if (File.Exists(pathToSave))
+        {
+            string json = File.ReadAllText(pathToSave);
+            dataToLoad = JsonUtility.FromJson<GameProgressData>(json);
+        }
+
+        return (T)(object)dataToLoad.level;
+    }
+
+    public void Clear()
+    {
+        if (File.Exists(pathToSave))
+        {
+            File.Delete(pathToSave);
+        }
     }
 }

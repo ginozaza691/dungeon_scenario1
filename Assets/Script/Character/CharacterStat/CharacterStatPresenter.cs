@@ -8,7 +8,6 @@ public class CharacterStatPresenter : IDisposable
 {
     private CharacterStatModel characterStatModel; //Model
     private CharacterStatView characterStatView; //View
-    public Action OnStatChangeRequest;
     public Action<WeaponSO, ArmorSO> OnLoadEquipmentRequest;
 
     public CharacterStatPresenter(CharacterStatModel model, CharacterStatView view)

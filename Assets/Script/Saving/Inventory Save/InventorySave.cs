@@ -12,7 +12,14 @@ public class InventoryData
 
 public class InventorySave : MonoBehaviour, ISaving //Singleton
 {
-    public void Save<T>(T data, string path)
+    private string pathToSave;
+
+    public InventorySave(string pathToSave)
+    {
+        this.pathToSave = pathToSave;
+    }
+
+    public void Save<T>(T data)
     {
         ItemData2[] dataToSave = data as ItemData2[];
 
@@ -21,28 +28,28 @@ public class InventorySave : MonoBehaviour, ISaving //Singleton
             InventoryData dataContainer = new InventoryData();
             dataContainer.items = dataToSave;
             string json = JsonUtility.ToJson(dataToSave, true);
-            File.WriteAllText(path, json);
+            File.WriteAllText(pathToSave, json);
         }
     }
 
-    public T Load<T>(string path)
+    public T Load<T>()
     {
         InventoryData data = new();
 
-        if (File.Exists(path))
+        if (File.Exists(pathToSave))
         {
-            string json = File.ReadAllText(path);
+            string json = File.ReadAllText(pathToSave);
             data = JsonUtility.FromJson<InventoryData>(json);
         }
 
-        return (T)(object)data;
+        return (T)(object)data.items;
     }
 
-    public void Clear(string path)
+    public void Clear()
     {
-        if (File.Exists(path))
+        if (File.Exists(pathToSave))
         {
-            File.Delete(path);
+            File.Delete(pathToSave);
         }
     }
 }

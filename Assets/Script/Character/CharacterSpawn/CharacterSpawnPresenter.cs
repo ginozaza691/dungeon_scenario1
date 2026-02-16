@@ -10,6 +10,7 @@ public class CharacterSpawnPresenter : IDisposable
 
     public Action<CharacterSO, GameObject> OnCharacterStatAssignRequest;
     public Action OnSelectFirstCharacterRequest;
+    public Action OnLoadSaveCharacterDataRequest;
 
     public CharacterSpawnPresenter(CharacterSpawnModel model, CharacterSpawnView view)
     {

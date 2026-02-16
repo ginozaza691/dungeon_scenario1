@@ -12,8 +12,8 @@ public class EquipmentView : MonoBehaviour, IPointerClickHandler //Attach this s
     public int slotIndex; //Auto Assign
     [SerializeField] private TMP_Text itemNameText; //Manual Assign
     private Button itemSprite; //Auto Assign
-    [SerializeField] private TMP_Text itemDescText;//Munual Assign
-    [SerializeField] private Image itemDescSprite; //Munual Assign
+    [SerializeField] private TMP_Text itemDescText;//Manual Assign
+    [SerializeField] private Image itemDescSprite; //Manual Assign
 
     public Action<int> OnViewDetail;
     public Action<int> OnUnuseItem;

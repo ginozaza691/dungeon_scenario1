@@ -33,12 +33,14 @@ public class SelectCharacterFactory : MonoBehaviour
     {
         for(int i = 0; i < view.Length; i++)
         {
-
+            view[i].SetupView(allCharacter.characters[i].chaId);
         }
     }
 
     private void SetupPresenter()
     {
-
+        Presenter = new SelectCharacterPresenter(model, view);
+        Presenter.SetupEvent();
+        Presenter.LockCharacter();
     }
 }

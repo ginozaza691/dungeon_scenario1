@@ -50,6 +50,4 @@ public class CharacterSwitchPresenter : IDisposable
         characterSwitchModel.SwitchCharacter(chaIndex);
         OnCharacterSwitchRequest?.Invoke();
     }
-
-   
 }

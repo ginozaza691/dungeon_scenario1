@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.IO;
 using UnityEngine;
 
 [Serializable]
@@ -11,19 +12,46 @@ public class SelectedCharacterData
 
 public class SelectedCharacterSave : ISaving
 {
-    public void Save<T>(T data, string path)
+    private string pathToSave;
+
+    public SelectedCharacterSave(string pathToSave)
     {
-        throw new System.NotImplementedException();
+        this.pathToSave = pathToSave;
     }
 
-    public T Load<T>(string path)
+    public void Save<T>(T data)
     {
-        throw new System.NotImplementedException();
+        CharacterData[] dataToSave = data as CharacterData[];
+
+        if(dataToSave != null)
+        {
+            SelectedCharacterData dataContainer = new SelectedCharacterData();
+            dataContainer.selectedCharacters = dataToSave;
+
+            string json = JsonUtility.ToJson(dataContainer, true);
+            File.WriteAllText(pathToSave, json);
+        }
     }
 
-    public void Clear(string path)
+    public T Load<T>()
     {
-        throw new System.NotImplementedException();
+        SelectedCharacterData dataToLoad = new SelectedCharacterData();
+
+        if (File.Exists(pathToSave))
+        {
+            string json = File.ReadAllText(pathToSave);
+            dataToLoad = JsonUtility.FromJson<SelectedCharacterData>(json);
+        }
+
+        return (T)(object)dataToLoad.selectedCharacters;
+    }
+
+    public void Clear()
+    {
+        if (File.Exists(pathToSave))
+        {
+            File.Delete(pathToSave);
+        }
     }
 
     
