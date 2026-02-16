@@ -5,15 +5,19 @@ using UnityEngine;
 
 public class CharacterSwitchModel
 {
-    private int currentChaIndex;
+    private ActiveCharacterSO activeCharacterSO;
     public Action<Transform> OnCharacterStartSwitch;
 
-    public void SwitchCharacter(int chaIndex, ActiveCharacterSO activeCharacterSO)
+    public CharacterSwitchModel(ActiveCharacterSO activeCharacterSO)
+    {
+        this.activeCharacterSO = activeCharacterSO;
+    }
+
+    public void SwitchCharacter(int chaIndex)
     {
         if (chaIndex > activeCharacterSO.characterData.Count - 1) return;
 
-        currentChaIndex = chaIndex;
-        activeCharacterSO.chaIndex = currentChaIndex;
-        OnCharacterStartSwitch?.Invoke(activeCharacterSO.characterData[currentChaIndex].chaModel.transform);
+        activeCharacterSO.CurrentChaId = activeCharacterSO.characterData[chaIndex].chaId;
+        OnCharacterStartSwitch?.Invoke(activeCharacterSO.GetDataFromId(activeCharacterSO.CurrentChaId).chaModelInScene.transform);
     }
 }

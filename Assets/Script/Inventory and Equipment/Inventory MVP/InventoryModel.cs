@@ -8,6 +8,7 @@ public enum SlotType
     General, Weapon, Armor
 }
 
+[Serializable]
 public struct ItemData2
 {
     public int slotIndex; //Auto Assign
@@ -16,6 +17,7 @@ public struct ItemData2
     public ItemSO itemSO;
 }
 
+[Serializable]
 public class InventoryModel
 {
     public ItemData2[] itemData;

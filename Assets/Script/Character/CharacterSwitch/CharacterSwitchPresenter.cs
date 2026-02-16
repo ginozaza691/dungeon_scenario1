@@ -3,18 +3,21 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class CharacterSwitchPresenter : MonoBehaviour
+public class CharacterSwitchPresenter : IDisposable
 {
     private CharacterSwitchModel characterSwitchModel;
     [SerializeField] private CharacterSwitchView characterSwitchView;
-    [SerializeField] private ActiveCharacterSO activeCharacterSO;
 
-    public Action<int, WeaponSO, ArmorSO> OnCharacterSwitchRequest;
+    public Action OnCharacterSwitchRequest;
 
-    private void Awake()
+    public CharacterSwitchPresenter(CharacterSwitchModel model, CharacterSwitchView view)
     {
-        characterSwitchModel = new CharacterSwitchModel();
-         
+        characterSwitchModel = model;
+        characterSwitchView = view;
+    }
+
+    public void SetupEvent()
+    {
         //Model Event
         characterSwitchModel.OnCharacterStartSwitch += OnCharacterStartSwitchHandler;
 
@@ -22,7 +25,7 @@ public class CharacterSwitchPresenter : MonoBehaviour
         characterSwitchView.OnCharacterSwitch += OnCharacterSwitchHandler;
     }
 
-    private void OnDestroy()
+    public void Dispose()
     {
         //Model Event
         characterSwitchModel.OnCharacterStartSwitch -= OnCharacterStartSwitchHandler;
@@ -33,29 +36,20 @@ public class CharacterSwitchPresenter : MonoBehaviour
 
     public void SwitchToFirstCharacterWhenStartGame()
     {
-        ICommand switchCamWhenStartCommand = new SwitchCamWhenGameStartCommand(characterSwitchModel, activeCharacterSO);
-        switchCamWhenStartCommand.Execute();
-
-        ICommand characterSwitchCommand = new CharacterSwitchCommand(characterSwitchModel,
-                                                                     this,
-                                                                     activeCharacterSO,
-                                                                     0);
-        characterSwitchCommand.Execute();
+        characterSwitchModel.SwitchCharacter(0);
+        OnCharacterSwitchRequest?.Invoke();
     }
-  
+
     public void OnCharacterStartSwitchHandler(Transform chaTransform)
     {
-        ICommand characterStartSwitchCommand = new CharacterStartSwitchCommand(characterSwitchView,
-                                                                               chaTransform);
-        characterStartSwitchCommand.Execute();
+        characterSwitchView.PanCameraToCharacter(chaTransform);
     }
 
     public void OnCharacterSwitchHandler(int chaIndex)
     {
-        ICommand characterSwitchCommand = new CharacterSwitchCommand(characterSwitchModel,
-                                                                     this,
-                                                                     activeCharacterSO,
-                                                                     chaIndex);
-        characterSwitchCommand.Execute();
+        characterSwitchModel.SwitchCharacter(chaIndex);
+        OnCharacterSwitchRequest?.Invoke();
     }
+
+   
 }

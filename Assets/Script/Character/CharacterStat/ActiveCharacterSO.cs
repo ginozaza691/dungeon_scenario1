@@ -6,13 +6,28 @@ using UnityEngine;
 [CreateAssetMenu(menuName = "ActiveCharacterSO/ActiveCharacterSO")]
 public class ActiveCharacterSO : ScriptableObject
 {
-    [HideInInspector] public int chaIndex;
+    [HideInInspector] public string CurrentChaId { get; set; }
     [HideInInspector] public List<CharacterData> characterData = new();
 
     private void OnEnable()
     {
         if (characterData.Count == 0) return;
-        chaIndex = 0;
+        CurrentChaId = null;
         characterData.Clear();
+    }
+
+    public CharacterData GetDataFromId(string characterId)
+    {
+        CharacterData data = new();
+        foreach (CharacterData character in characterData)
+        {
+            if(character.chaId == characterId)
+            {
+                data = character;
+                break;
+            }
+        }
+
+        return data;
     }
 }

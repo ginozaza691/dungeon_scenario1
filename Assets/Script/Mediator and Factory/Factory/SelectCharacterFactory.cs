@@ -1,0 +1,44 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Globalization;
+using UnityEngine;
+
+public class SelectCharacterFactory : MonoBehaviour
+{
+    private SelectCharacterModel model;
+    [SerializeField] private SelectCharacterView[] view;
+    public SelectCharacterPresenter Presenter { get; private set; }
+    [SerializeField] private CharacterDatabase allCharacter;
+    [SerializeField] private ActiveCharacterSO activeCharacterSO;
+    [SerializeField] private UnlockCharacterDatabase unlockCharacterDatabase;
+
+    public Func<string> OnGetLevelProgressionRequest;
+
+    private void Start()
+    {
+        SetupModel();
+        SetupView();
+        SetupPresenter();
+    }
+
+    private void SetupModel()
+    {
+        string levelProgress = OnGetLevelProgressionRequest?.Invoke();
+
+        model = new SelectCharacterModel(allCharacter, unlockCharacterDatabase, activeCharacterSO, levelProgress);
+    }
+
+    private void SetupView()
+    {
+        for(int i = 0; i < view.Length; i++)
+        {
+
+        }
+    }
+
+    private void SetupPresenter()
+    {
+
+    }
+}

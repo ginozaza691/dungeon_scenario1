@@ -18,8 +18,9 @@ public class EquipmentView : MonoBehaviour, IPointerClickHandler //Attach this s
     public Action<int> OnViewDetail;
     public Action<int> OnUnuseItem;
 
-    private void Awake()
+    public void SetupView(int slotQty)
     {
+        slotIndex = slotQty;
         itemSprite = GetComponent<Button>();
     }
 
@@ -46,8 +47,6 @@ public class EquipmentView : MonoBehaviour, IPointerClickHandler //Attach this s
 
     public void UpdateUIWhenSelect(ItemData2 itemData)
     {
-        if (itemData.itemSO == null) return;
-
         itemNameText.text = itemData.itemSO.itemName;
         itemDescText.text = itemData.itemSO.itemDesc;
         itemDescSprite.sprite = itemData.itemSO.itemSprite;

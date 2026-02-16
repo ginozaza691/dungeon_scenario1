@@ -3,32 +3,31 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class CharacterSpawnPresenter : MonoBehaviour
+public class CharacterSpawnPresenter : IDisposable
 {
-    [SerializeField] private CharacterSO[] characters;
-    [SerializeField] private Transform spawnPoint;
     private CharacterSpawnModel characterSpawnModel;
     [SerializeField] private CharacterSpawnView characterSpawnView;
 
     public Action<CharacterSO, GameObject> OnCharacterStatAssignRequest;
     public Action OnSelectFirstCharacterRequest;
 
-    private void Start()
+    public CharacterSpawnPresenter(CharacterSpawnModel model, CharacterSpawnView view)
     {
-        characterSpawnModel = new CharacterSpawnModel(characters);
+        characterSpawnModel = model;
+        characterSpawnView = view;
+    }
 
+    public void SetupEvent()
+    {
         //Model Event
         characterSpawnModel.OnCharacterSpawn += OnCharacterSpawnHandler;
         characterSpawnModel.OnAllFinishSpawn += OnAllFinishSpawnHandler;
 
         //View Event
         characterSpawnView.OnNewCharacterSpawn += OnNewCharacterSpawnHandler;
-
-        //Tell Model to start spawn character
-        characterSpawnModel.StartSpawnCharacter(spawnPoint);
     }
 
-    private void OnDestroy()
+    public void Dispose()
     {
         //Model Event
         characterSpawnModel.OnCharacterSpawn -= OnCharacterSpawnHandler;
@@ -36,6 +35,11 @@ public class CharacterSpawnPresenter : MonoBehaviour
 
         //View Event
         characterSpawnView.OnNewCharacterSpawn -= OnNewCharacterSpawnHandler;
+    }
+
+    public void StartSpawnCharacter()
+    {
+        characterSpawnModel.StartSpawnCharacter();
     }
 
     public void OnCharacterSpawnHandler(CharacterSO character, Vector2 positionToSpawn)
@@ -54,4 +58,6 @@ public class CharacterSpawnPresenter : MonoBehaviour
     {
         OnCharacterStatAssignRequest?.Invoke(character, spawnedCha);
     }
+
+   
 }

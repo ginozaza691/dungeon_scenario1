@@ -3,7 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class CharacterSwitchView : MonoBehaviour, IChaSwitchByKey
+public class CharacterSwitchView : MonoBehaviour, ICharacterSwitchInput
 {
     [SerializeField] private Cinemachine.CinemachineVirtualCameraBase cinemachine;
     public Action<int> OnCharacterSwitch;

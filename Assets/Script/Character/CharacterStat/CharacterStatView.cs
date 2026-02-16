@@ -24,7 +24,7 @@ public class CharacterStatView : MonoBehaviour
 
     public void UpdateUI(CharacterData characterData, float hp)
     {
-        chaNameText.text = characterData.chaName;
+        chaNameText.text = characterData.characterSO.chaName;
         chaHpText.text = hp.ToString();
         chaDmgText.text = characterData.chaDmg.ToString();
         chaDfsText.text = characterData.chaDfs.ToString();

@@ -1,26 +1,35 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.TextCore.Text;
 
-public class CharacterStatPresenter : MonoBehaviour
+public class CharacterStatPresenter : IDisposable
 {
-    [SerializeField] private float baseHp;
     private CharacterStatModel characterStatModel; //Model
-    [SerializeField] private CharacterStatView characterStatView; //View
-    [SerializeField] private ActiveCharacterSO activeCharacterSO;
+    private CharacterStatView characterStatView; //View
+    public Action OnStatChangeRequest;
+    public Action<WeaponSO, ArmorSO> OnLoadEquipmentRequest;
 
-    private void Awake()
+    public CharacterStatPresenter(CharacterStatModel model, CharacterStatView view)
     {
-        characterStatModel = new();
+        characterStatModel = model;
+        characterStatView = view;
+    }
 
+    public void SetupEvent()
+    {
         //Model Event
         characterStatModel.OnStatChange += OnStatChangeHandler;
         characterStatModel.OnPlayerDie += OnPlayerDieHandler;
-
-        //Set Value of Hp Slider in View and Model
-        characterStatModel.SetUpHp(baseHp);
-        characterStatView.SetSliderHpValue(baseHp);
     }
+
+    public void Dispose()
+    {
+        //Model Event
+        characterStatModel.OnStatChange -= OnStatChangeHandler;
+        characterStatModel.OnPlayerDie -= OnPlayerDieHandler;
+    }   
 
     private void Update()
     {
@@ -30,62 +39,34 @@ public class CharacterStatPresenter : MonoBehaviour
         }   
     }
 
-    private void OnDestroy()
-    {
-        //Model Event
-        characterStatModel.OnStatChange -= OnStatChangeHandler;
-        characterStatModel.OnPlayerDie -= OnPlayerDieHandler;
-    }
-
     public void AssignBaseStat(CharacterSO character, GameObject spawnedModel)
     {
-        Debug.Log("Start Assign Stat");
-
-        ICommand assignBStatCommand = new AssignBaseStatCommand(characterStatModel, activeCharacterSO, character, spawnedModel);
-        assignBStatCommand.Execute();
-    }
-
-    public void SetSelectedCharacter(int chaIndex)
-    {
-        characterStatModel.SetSelectedCharacter(chaIndex);
+        characterStatModel.AssignBaseStat(character, spawnedModel);
     }
 
     public void HpChange(float volume, bool isDecrease)
     {
-        ICommand hpChangeCommand = new HpChangeCommand(characterStatModel, volume, isDecrease);
-        hpChangeCommand.Execute();
+        characterStatModel.HpChange(volume, isDecrease);
+        characterStatModel.IsPlayerDie();
     }
     public void DamageChange(float volume, bool isDecrease)
     {
-        ICommand damageChangeCommand = new DamageChangeCommand(characterStatModel,
-                                                               activeCharacterSO,
-                                                               volume,
-                                                               isDecrease);
-        damageChangeCommand.Execute();
+        characterStatModel.HpChange(volume, isDecrease);
+        characterStatModel.IsPlayerDie();
     }
     public void DefenseChange(float volume, bool isDecrease)
     {
-        ICommand defenseChangeCommand = new DefenseChangeCommand(characterStatModel,
-                                                                 activeCharacterSO,
-                                                                 volume,
-                                                                 isDecrease);
-        defenseChangeCommand.Execute();
+        characterStatModel.DefenseChange(volume, isDecrease);
     }
 
     public void WeaponChange(WeaponSO weapon)
     {
-        ICommand weaponChangeCommand = new WeaponChangeCommand(characterStatModel,
-                                                               activeCharacterSO,
-                                                               weapon);
-        weaponChangeCommand.Execute();
+        characterStatModel.WeaponChange(weapon);
     }
 
     public void ArmorChange(ArmorSO armor)
     {
-        ICommand armorChangeCommand = new ArmorChangeCommand(characterStatModel,
-                                                             activeCharacterSO,
-                                                             armor);
-        armorChangeCommand.Execute();
+        characterStatModel.ArmorChange(armor);
     }
 
     //public void SkillChange(ChaSkill skill)
@@ -93,22 +74,37 @@ public class CharacterStatPresenter : MonoBehaviour
 
     //}
 
-    public void LoadNewCharacterData()
+    public void LoadCharacterDataFromSave()
     {
-        ICommand loadNewDataCommand = new LoadNewCharacterDataCommand(characterStatModel,
-                                                                      characterStatView,
-                                                                      activeCharacterSO);
-        loadNewDataCommand.Execute();
+        characterStatModel.LoadCharacterDataFromSave();
     }
+
+    public void ShowSelectCharacterStat(string characterId)
+    {
+        characterStatView.UpdateUI(characterStatModel.GetDataOfSelectCharacter(characterId), characterStatModel.CurrentHp);
+    }
+
+    public void SetSelectedCharacter()
+    {
+        characterStatModel.SetSelectedCharacter();
+    }
+
 
     private void OnStatChangeHandler()
     {
-        characterStatView.UpdateUI(characterStatModel.GetDataOfCurrentCharacter(activeCharacterSO),
-                                   characterStatModel.currentHp);
+        characterStatView.UpdateUI(characterStatModel.GetDataOfCurrentCharacter(),
+                                   characterStatModel.CurrentHp);
     }
 
     private void OnPlayerDieHandler()
     {
         //Do something when player is dead (hp <= 0)
     }
+
+    private void OnLoadEquipmentHandler(WeaponSO weapon, ArmorSO armor)
+    {
+        OnLoadEquipmentRequest?.Invoke(weapon, armor);
+    }
+
+    
 }

@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
 
-public class InventoryPresenter : MonoBehaviour
+public class InventoryPresenter : IDisposable
 {
     [Header("Model and View")]
     public InventoryModel inventoryModel;
@@ -16,20 +16,16 @@ public class InventoryPresenter : MonoBehaviour
     public ItemSO itemSO;
     /// 
 
-    private void Awake()
+    public InventoryPresenter(InventoryModel model, InventoryView[] view)
     {
-        //1. Assign the size of itemData[] in InventoryModel by send a parameter to constructor
-        //The size is from the length of array inventoryView (Slots)
-        inventoryModel = new(inventoryView.Length);
+        inventoryModel = model;
+        inventoryView = view;
+    }
 
-        //2. Assign the slot index of each slots for view and model
-        AssignSlotIndex();
-
-        //3. Bind Event and method
-        //3.1 Inventory Change Event //Model
+    public void SetupEvent()
+    {
         inventoryModel.OnInventoryChange += OnInventorySlotChangeHandler;
 
-        //3.2 Inventory View Detail, Use and Unuse Item Event //View
         for (int i = 0; i < inventoryView.Length; i++)
         {
             inventoryView[i].OnViewDetail += OnViewDetailHandler;
@@ -37,9 +33,17 @@ public class InventoryPresenter : MonoBehaviour
         }
     }
 
-    /// <summary>
-    /// Test Method
-    /// </summary>
+    public void Dispose()
+    {
+        inventoryModel.OnInventoryChange -= OnInventorySlotChangeHandler;
+
+        for (int i = 0; i < inventoryView.Length; i++)
+        {
+            inventoryView[i].OnViewDetail -= OnViewDetailHandler;
+            inventoryView[i].OnUseItem -= OnUseItemHandler;
+        }
+    }
+
     private void Update()
     {
         if (Input.GetKeyDown(KeyCode.W))
@@ -48,28 +52,6 @@ public class InventoryPresenter : MonoBehaviour
         }
     }
 
-    private void OnDestroy() //Unsubscribe Event
-    {
-        //Model Event
-        inventoryModel.OnInventoryChange -= OnInventorySlotChangeHandler;
-
-        //View Event
-        for (int i = 0; i < inventoryView.Length; i++)
-        {
-            inventoryView[i].OnViewDetail -= OnViewDetailHandler;
-            inventoryView[i].OnUseItem -= OnUseItemHandler;
-        }
-    }
-
-    private void AssignSlotIndex()
-    {
-        for(int i = 0; i < inventoryView.Length; i++)
-        {
-            inventoryView[i].SlotIndex = i;
-            inventoryModel.itemData[i].slotIndex = i;
-            inventoryModel.itemData[i].slotItemType = SlotType.General;
-        }
-    }
 
     public void AddItemIntoInventory(ItemSO itemSO, int itemQty)
     {
@@ -83,15 +65,41 @@ public class InventoryPresenter : MonoBehaviour
         removeItemCommand.Execute();
     }
 
+    public ItemData2[] StartSaveInventoryData()
+    {
+        ItemData2[] data;
+
+        data = inventoryModel.itemData;
+        
+        return data;
+    }
+
+    public int IsSlotFree(ItemSO itemSO)
+    {
+        int freeSlot = -1;
+        freeSlot = inventoryModel.FindFreeInventorySlot(itemSO);
+        return freeSlot;
+    }
+
     public void OnInventorySlotChangeHandler(int slotIndex)
     {
-        ICommand updateUICommand = new UpdateUI_INV_Command(inventoryModel, inventoryView[slotIndex], slotIndex);
-        updateUICommand.Execute();
+        //1.Get Item Data from the changed slot
+        ItemData2 itemData = inventoryModel.itemData[slotIndex];
+
+        //2.Tell View to update
+        inventoryView[slotIndex].UpdateUI(itemData);
     }
+
     public void OnViewDetailHandler(int slotIndex)
     {
-        ICommand updateSelectUICommand = new UpdateSelectUI_INV_Command(inventoryModel, inventoryView[slotIndex], slotIndex);
-        updateSelectUICommand.Execute();
+        //1. Get Data from the model
+        ItemData2 itemData = inventoryModel.itemData[slotIndex];
+
+        //2. Check if clicked slot has item
+        if (itemData.itemSO == null) return;
+
+        //3. Tell View to update
+        inventoryView[slotIndex].UpdateUIWhenSelect(itemData);
     }
     public void OnUseItemHandler(int slotIndex)
     {
@@ -99,4 +107,6 @@ public class InventoryPresenter : MonoBehaviour
         if (itemData.itemSO == null) return;
         OnUseItemRequest?.Invoke(itemData, slotIndex, 1);        
     }
+
+   
 }

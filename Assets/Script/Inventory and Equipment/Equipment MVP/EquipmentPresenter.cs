@@ -3,50 +3,41 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class EquipmentPresenter : MonoBehaviour
+public class EquipmentPresenter : IDisposable
 {
     public EquipmentModel equipmentModel;
     [SerializeField] private EquipmentView[] equipmentViews;
 
     public Action<ItemSO, int, int> OnUnuseItemRequest;
     public Action<float, bool> OnDamageChangeRequest;
-    public Action<float, bool> OnDefenseChangeRqquest;
+    public Action<float, bool> OnDefenseChangeRequest;
     public Action<Enum> OnSkillChange;
 
-    private void Awake()
+    public EquipmentPresenter(EquipmentModel model, EquipmentView[] view)
     {
-        //1. Define the size of equipment slot
-        equipmentModel = new EquipmentModel(equipmentViews.Length);
+        equipmentModel = model;
+        equipmentViews = view;
+    }
 
-        //2. Start to assign slot index and slot type in view and model (slot type only assign in model because in view we manual assign)
-        AssignSlotIndex();
-
-        //3. Bind Event and Method
+    public void SetupEvent()
+    {
         equipmentModel.OnEquipmentChange += OnEquipmentChangeHandler;
-        for(int i = 0; i < equipmentViews.Length; i++)
+
+        for (int i = 0; i < equipmentViews.Length; i++)
         {
             equipmentViews[i].OnViewDetail += OnViewDetailHandler;
             equipmentViews[i].OnUnuseItem += OnUnuseItemHandler;
         }
     }
 
-    private void OnDestroy()
+    public void Dispose()
     {
         equipmentModel.OnEquipmentChange -= OnEquipmentChangeHandler;
+
         for (int i = 0; i < equipmentViews.Length; i++)
         {
             equipmentViews[i].OnViewDetail -= OnViewDetailHandler;
             equipmentViews[i].OnUnuseItem -= OnUnuseItemHandler;
-        }
-    }
-
-    private void AssignSlotIndex()
-    {
-        for(int i = 0; i < equipmentViews.Length; i++)
-        {
-            equipmentModel.itemData[i].slotIndex = i; //Assign slot index in model
-            equipmentModel.itemData[i].slotItemType = equipmentViews[i].slotType; //Assign slot type in model
-            equipmentViews[i].slotIndex = i; //Assign slot index in view
         }
     }
 
@@ -62,23 +53,35 @@ public class EquipmentPresenter : MonoBehaviour
         unuseItemCommand.Execute();
     }
 
-    public void LoadNewCharacterEquipment(WeaponSO weapon, ArmorSO armor)
+    public void LoadNewEquipment(WeaponSO weapon, ArmorSO armor)
     {
-        //Use command to update model
-        ICommand loadNewEquipmentCommand = new LoadNewEquipmentCommand(equipmentModel, weapon, armor);
-        loadNewEquipmentCommand.Execute();
+        AddItemEquipment(weapon);
+        AddItemEquipment(armor);
+    }
+
+    public int IsSlotFree(ItemSO itemSO)
+    {
+        int freeSlot = -1;
+        freeSlot = equipmentModel.FindFreeEquipmentSlot(itemSO);
+        return freeSlot;
     }
 
     public void OnEquipmentChangeHandler(int slotIndex)
     {
-        ICommand updateUICommand = new UpdateUI_Eqp_Command(equipmentViews[slotIndex], equipmentModel.itemData[slotIndex]);
-        updateUICommand.Execute();
+        ItemData2 itemData = equipmentModel.EquipmentSlotDetail(slotIndex);
+
+        if (itemData.itemSO == null) return;
+
+        equipmentViews[slotIndex].UpdateUISlot(itemData);
     }   
 
     public void OnViewDetailHandler(int slotIndex)
     {
-        ICommand updateSelectUICommand = new UpdateSelectUI_Eqp_Command(equipmentViews[slotIndex], equipmentModel.itemData[slotIndex]);
-        updateSelectUICommand.Execute();
+        ItemData2 itemData = equipmentModel.EquipmentSlotDetail(slotIndex);
+
+        if (itemData.itemSO == null) return;
+
+        equipmentViews[slotIndex].UpdateUIWhenSelect(itemData);
     }
 
     public void OnUnuseItemHandler(int slotIndex)
@@ -86,4 +89,6 @@ public class EquipmentPresenter : MonoBehaviour
         ItemSO itemSO = equipmentModel.itemData[slotIndex].itemSO;
         OnUnuseItemRequest?.Invoke(itemSO, slotIndex,1);
     }
+
+   
 }

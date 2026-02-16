@@ -21,11 +21,11 @@ public class InventoryView : MonoBehaviour, IPointerClickHandler
     public event Action<int> OnViewDetail;
     public event Action<int> OnUseItem;
 
-
-    private void Awake()
+    public void SetupView( int slotIndex)
     {
         itemQtyText = transform.GetChild(0).GetComponent<TMP_Text>();
         itemSprite = GetComponent<Button>();
+        SlotIndex = slotIndex;
     }
 
     public void UpdateUI(ItemData2 itemData) //Update only Qty and item icon
