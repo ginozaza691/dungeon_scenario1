@@ -56,7 +56,8 @@ public class CharacterMediator : MonoBehaviour
     #region Character Stat Handle Logic
     private CharacterData[] HandleRetrieveSaveCharacterDataRequest()
     {
-        CharacterData[] data = null;
+        SelectedCharacterData selectedCharacterData = SaveManager.Instance.LoadManagement<SelectedCharacterData>("SelectedCharacterLoad");
+        CharacterData[] data = selectedCharacterData.selectedCharacters;
         return data;
     }
     #endregion
@@ -64,24 +65,37 @@ public class CharacterMediator : MonoBehaviour
     #region Character Spawn Handle Logic
     private void HandleCharacterStatAssignRequest(CharacterSO characterSO, GameObject spawnModel)
     {
+        if (characterStatFactory == null) return;
 
+        //Tell CharacterStatPresenter save the spawned character
+        characterStatFactory.Presenter.AssignBaseStat(characterSO, spawnModel);
     }
 
     private void HandleSelectFirstCharacterRequest()
     {
+        if (characterSwitchFactory == null) return;
 
+        //Tell CharacterSwitchPresenter switch camera to the first character
+        characterSwitchFactory.Presenter.SwitchToFirstCharacterWhenStartGame();
     }
 
     private void HandleLoadSaveCharacterDataRequest()
     {
-
+        SelectedCharacterData selectedCharacterData = SaveManager.Instance.LoadManagement<SelectedCharacterData>("SelectedCharacterLoad");
+        CharacterSO[] allCharacter = null;
+        for(int i = 0; i < selectedCharacterData.selectedCharacters.Length; i++)
+        {
+            allCharacter[i] = selectedCharacterData.selectedCharacters[i].characterSO;
+        }
+        characterSpawnFactory.AllCharacterToSpawn = allCharacter;
     }
     #endregion
 
     #region Character Switch Handle Logic
     private void HandleCharacterSwitchRequest()
     {
-
+        if (characterStatFactory == null) return;
+        characterStatFactory.Presenter.SetSelectedCharacter();
     }
 
     #endregion
@@ -89,12 +103,15 @@ public class CharacterMediator : MonoBehaviour
     #region Select Character Handle Logic
     private string HandleGetLevelProgressionRequest()
     {
-        return null;
+        GameProgressData gameProgressData = SaveManager.Instance.LoadManagement<GameProgressData>("GameProgressLoad");
+        string data = gameProgressData.level;
+        return data;
     }
 
     private void HandleOnShowCharacterStatRequest(string characterId)
     {
-
+        if(characterStatFactory == null) return;
+        characterStatFactory.Presenter.ShowSelectCharacterStat(characterId);
     }
     #endregion
 }

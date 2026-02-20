@@ -43,7 +43,7 @@ public class GameProgressSave : ISaving
             dataToLoad = JsonUtility.FromJson<GameProgressData>(json);
         }
 
-        return (T)(object)dataToLoad.level;
+        return (T)(object)dataToLoad;
     }
 
     public void Clear()

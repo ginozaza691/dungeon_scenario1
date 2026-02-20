@@ -30,6 +30,7 @@ public class InventoryFactory : MonoBehaviour
     {
         Presenter = new InventoryPresenter(model, view);
         Presenter.SetupEvent();
+        Presenter.OnLoadInventory();
     }
 
 }

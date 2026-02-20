@@ -10,6 +10,7 @@ public class InventoryPresenter : IDisposable
     [SerializeField] private InventoryView[] inventoryView;
 
     public Action<ItemData2, int, int> OnUseItemRequest;
+    public Action OnLoadInventoryRequest;
 
     /// <test field>
     public ItemSO itemSO;
@@ -80,6 +81,15 @@ public class InventoryPresenter : IDisposable
         return freeSlot;
     }
 
+    public void LoadInventoryFromSave(ItemData2[] itemData)
+    {
+        foreach(ItemData2 item in itemData)
+        {
+            ICommand addItemCommand = new AddItem_INV_Command(inventoryModel, item.itemSO, item.itemQty);
+            addItemCommand.Execute();
+        }
+    }
+
     public void OnInventorySlotChangeHandler(int slotIndex)
     {
         //1.Get Item Data from the changed slot
@@ -105,5 +115,10 @@ public class InventoryPresenter : IDisposable
         ItemData2 itemData = inventoryModel.itemData[slotIndex];
         if (itemData.itemSO == null) return;
         OnUseItemRequest?.Invoke(itemData, slotIndex, 1);        
+    }
+
+    public void OnLoadInventory()
+    {
+        OnLoadInventoryRequest?.Invoke();
     }
 }

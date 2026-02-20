@@ -42,7 +42,7 @@ public class InventorySave : MonoBehaviour, ISaving //Singleton
             data = JsonUtility.FromJson<InventoryData>(json);
         }
 
-        return (T)(object)data.items;
+        return (T)(object)data;
     }
 
     public void Clear()

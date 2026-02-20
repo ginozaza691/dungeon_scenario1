@@ -43,7 +43,7 @@ public class SelectedCharacterSave : ISaving
             dataToLoad = JsonUtility.FromJson<SelectedCharacterData>(json);
         }
 
-        return (T)(object)dataToLoad.selectedCharacters;
+        return (T)(object)dataToLoad;
     }
 
     public void Clear()

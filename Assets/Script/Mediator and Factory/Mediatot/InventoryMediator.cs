@@ -13,6 +13,7 @@ public class InventoryMediator : MonoBehaviour
     {
         #region Inventory Event
         inventoryFactory.Presenter.OnUseItemRequest += HandleUseItemRequest;
+        inventoryFactory.Presenter.OnLoadInventoryRequest += HandleLoadInventoryRequest;
         #endregion
 
         #region Equipment Event
@@ -30,6 +31,8 @@ public class InventoryMediator : MonoBehaviour
     {
         #region Inventory Event
         inventoryFactory.Presenter.OnUseItemRequest -= HandleUseItemRequest;
+        inventoryFactory.Presenter.OnLoadInventoryRequest -= HandleLoadInventoryRequest;
+
         #endregion
 
         #region Equipment Event
@@ -85,6 +88,12 @@ public class InventoryMediator : MonoBehaviour
             //
             //}
         }
+    }
+
+    private void HandleLoadInventoryRequest()
+    {
+        InventoryData inventoryData = SaveManager.Instance.LoadManagement<InventoryData>("InventoryLoad");
+        inventoryFactory.Presenter.LoadInventoryFromSave(inventoryData.items);
     }
     #endregion
 

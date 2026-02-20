@@ -52,7 +52,7 @@ public class SaveManager : MonoBehaviour
         {
             case "InventoryLoad":
                 InventorySave inventorySave = new InventorySave(pathInventorySave);
-                return (T)(object)inventorySave.Load<ItemData[]>();
+                return (T)(object)inventorySave.Load<InventoryData>();
 
             case "GameProgressLoad":
                 GameProgressSave gameProgressSave = new GameProgressSave(pathGameProgressionSave);

@@ -8,7 +8,7 @@ public class CharacterSpawnFactory : MonoBehaviour
     [SerializeField] private CharacterSpawnView view;
     public CharacterSpawnPresenter Presenter { get; private set;}
 
-    [HideInInspector] public CharacterSO[] AllCharacterToSpawn { private get; set; }
+    [HideInInspector] public CharacterSO[] AllCharacterToSpawn { get; set; }
     [SerializeField] private CharacterSO defaultCharacter;
     [SerializeField] private CharacterDatabase characterDatabase;
     [SerializeField] private Transform spawnPoint;
@@ -36,8 +36,7 @@ public class CharacterSpawnFactory : MonoBehaviour
     {
         Presenter = new CharacterSpawnPresenter(model, view);
         Presenter.SetupEvent();
+        Presenter.OnLoadSaveCharacter();
         Presenter.StartSpawnCharacter();
     }
-    
-
 }

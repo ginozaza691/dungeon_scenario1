@@ -22,17 +22,50 @@ public class GameStateManager : MonoBehaviour
 
     private void Awake()
     {
-        
+        Instance = this;
+    }
+
+    private void Start()
+    {
+        SetState(GameState.Start);
     }
 
     public void SetState(GameState newState)
     {
-
+        currentState = newState;
+        HandleStateLogic(currentState);
     }
 
     public void HandleStateLogic(GameState gameState)
     {
+        switch (gameState)
+        {
+            case GameState.Start:
+                OnGameStartRequest?.Invoke(isThisHQ);
+                break;
 
+            case GameState.Playing:
+                break;
+
+            case GameState.Victory:
+                OnGameVictoryRequest.Invoke();
+                break;
+
+            case GameState.GameOver:
+                OnGameOverRequest?.Invoke();
+                break;
+
+            case GameState.Pause:
+                OnGamePauseRequest?.Invoke();
+                break;
+
+            case GameState.ExitFromHQ:
+                OnGameExitFromHQRequest?.Invoke();
+                break;
+
+            default:
+                Debug.Log($"No Match Game State, state : {gameState}");
+                break;
+        }
     }
-
 }

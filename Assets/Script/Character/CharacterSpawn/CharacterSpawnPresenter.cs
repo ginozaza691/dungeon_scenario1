@@ -60,5 +60,8 @@ public class CharacterSpawnPresenter : IDisposable
         OnCharacterStatAssignRequest?.Invoke(character, spawnedCha);
     }
 
-   
+    public void OnLoadSaveCharacter()
+    {
+        OnLoadSaveCharacterDataRequest?.Invoke();
+    }
 }
