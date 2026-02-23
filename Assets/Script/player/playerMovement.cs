@@ -41,10 +41,10 @@ public class PlayerMovement : MonoBehaviour
         if (Input.GetButtonDown("Jump") == true && IsGrounded.IsGrounded)
         {
             
-            playerMoveentAnimation.SetBool("jump", !IsGrounded.IsGrounded);
+            playerMoveentAnimation.SetBool("jump", IsGrounded.IsGrounded);
             rb.velocity = new Vector2(rb.velocity.x, jumpPower);
         }
-        else{playerMoveentAnimation.SetBool("jump", !IsGrounded.IsGrounded);}
+       else{playerMoveentAnimation.SetBool("jump", !IsGrounded.IsGrounded);}
 
     }
 

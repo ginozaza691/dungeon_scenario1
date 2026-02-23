@@ -30,12 +30,12 @@ public float jumpPower;
 void Start()
     {
         rb.freezeRotation = true;
-        target = playerSwich.Target;
+        target = playerSwich.cameraTarget;
     }
 
     void FixedUpdate()
     {
-        target = playerSwich.Target;
+        target = playerSwich.cameraTarget;
         if (target == null) return;
 
 

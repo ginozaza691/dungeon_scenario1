@@ -4,17 +4,17 @@ using UnityEngine;
 
 public class isGrounded : MonoBehaviour
 {
-    public bool IsGrounded = true;
-    [SerializeField]private Transform groundCheck;
+    public bool IsGrounded;
+    [SerializeField]private GameObject groundCheck;
     [SerializeField]private LayerMask groundLayer;
     [SerializeField] private float radius;
-    void Update()
+    void FixedUpdate()
     {
         IsGroundedCheck();
     }
     public void IsGroundedCheck()
     {
-        if (Physics2D.OverlapCircle(groundCheck.position, radius, groundLayer))
+        if (Physics2D.OverlapCircle(groundCheck.transform.position, radius, groundLayer) != null)
         {
             IsGrounded = true;
         }
@@ -22,5 +22,10 @@ public class isGrounded : MonoBehaviour
         {
             IsGrounded = false;
         }
+    }
+    void OnDrawGizmosSelected()
+    {
+         Gizmos.color = new Color(0.75f, 0.0f, 0.0f, 0.75f);
+         Gizmos.DrawSphere(groundCheck.transform.position, radius);
     }
 }

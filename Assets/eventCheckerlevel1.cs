@@ -1,3 +1,4 @@
+using System.Runtime.CompilerServices;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -8,16 +9,16 @@ public class eventCheckerlevel1 : MonoBehaviour
 {
 public TMP_Text levelName;
 public TMP_Text levelState;
+public float howLong;
+public bool ondTimeUse;
 public OpenCloseWindow openCloseWindow;
 private void Start() {
-    
+    StartCoroutine(startUI());
 }
-    void Update()
+IEnumerator startUI()
     {
-        if (Input.GetKeyDown(KeyCode.B))
-        {
-            Debug.Log("dadad");
-            openCloseWindow.ToggleOpenClose();
-        }
+        openCloseWindow.ToggleOpenClose();
+        yield return new WaitForSeconds(howLong);
+        openCloseWindow.ToggleOpenClose();
     }
 }

@@ -1,9 +1,13 @@
+using System.Reflection.Emit;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Animations;
+using Pathfinding;
 
 public class playerAutoplay : MonoBehaviour
 {
+[SerializeField] BotPlayerState State;
 public Animator animator;
 public int followIndex = 10;
 LeaderPositionHistory leaderHistory;
@@ -24,20 +28,20 @@ public GameObject bulletParent;
 public playerSwich playerSwich;
 public float jumpPower;
 public float forwardJumpBoost;
-[SerializeField] private float groundAheadDistance;
 [SerializeField] private Transform groundCheck;
 [SerializeField] private Transform groundAheadCheck;
 [SerializeField] private LayerMask groundLayer;
 [SerializeField] float offsetX = 0.6f;
 [SerializeField]float stopDistance = 0.1f;
+[SerializeField] AIPath aIPath;
 
 void Start()
+
 {
+    aIPath.maxSpeed = speed;
     rb.freezeRotation = true;
 }
-
-
-void FixedUpdate()
+    void FixedUpdate()
 {
 
     if (isLeader) return;
@@ -82,27 +86,18 @@ if (frame.isJumping && !lastLeaderJump && IsGrounded())
     animator.SetBool("jump",!IsGrounded());
 }
 else
-        {
-            animator.SetBool("jump",!IsGrounded());
-        }
+{
+    animator.SetBool("jump",!IsGrounded());
+}
 if(rb.velocity.x != 0 )
-        {
-            animator.SetBool("walking",true);
-        }
-        else
-        {
-            animator.SetBool("walking",false);
-        }
-
-
+{
+    animator.SetBool("walking",true);
+}
+else
+{
+    animator.SetBool("walking",false);
+}
 lastLeaderJump = frame.isJumping;
-
-        // ----- FIRE -----
-        if(bullet != null && bulletParent != null){
-        if (dist <= shootingRange && Time.time > nextFireTime && dist < lineofsite)
-        {
-            Fire();
-        }}
     }
 
     // ===================== JUMP =====================
@@ -114,15 +109,6 @@ lastLeaderJump = frame.isJumping;
         rb.AddForce(Vector2.right * dir * forwardJumpBoost, ForceMode2D.Impulse);
     }
 
-    // ===================== FIRE =====================
-    void Fire()
-    {
-        GameObject _bullet = Instantiate(bullet, bulletParent.transform.position, Quaternion.identity);
-        BulletScript __bullet = _bullet.GetComponent<BulletScript>();
-        __bullet.Target = target;
-        __bullet.StartGoing();
-        nextFireTime = Time.time + fireRate;
-    }
 
     // ===================== GROUND =====================
     bool IsGrounded()
@@ -131,18 +117,6 @@ lastLeaderJump = frame.isJumping;
         return true;
         else
         return false;
-    }
-
-    bool IsLedgeAhead()
-    {
-        RaycastHit2D hit = Physics2D.Raycast(
-            groundAheadCheck.position,
-            Vector2.down,
-            groundAheadDistance,
-            groundLayer
-        );
-
-        return !hit;
     }
     void SetFacing(bool faceRight)
 {
@@ -158,10 +132,7 @@ lastLeaderJump = frame.isJumping;
         if (groundAheadCheck != null)
         {
             Gizmos.color = Color.red;
-            Gizmos.DrawLine(
-                groundAheadCheck.position,
-                groundAheadCheck.position + Vector3.down * groundAheadDistance
-            );
+            Gizmos.DrawLine(groundAheadCheck.position,groundAheadCheck.position);
         }
     }
 
@@ -172,6 +143,6 @@ lastLeaderJump = frame.isJumping;
     void FlipCheckPoint(float dir) 
     { 
         Vector3 pos = groundAheadCheck.localPosition; pos.x = Mathf.Abs(offsetX) * Mathf.Sign(dir); groundAheadCheck.localPosition = pos; 
-        }
+    }
 
 }

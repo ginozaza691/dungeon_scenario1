@@ -1,14 +1,20 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+public enum Stateplayer
+{
+    Idle,
+    moving,
+    attacking
+}
 
 public class playerSwich : MonoBehaviour
 {
     public allplayer allplayer;
-    public List<Transform> partyMembers;
-    public Transform CurrentLeader => partyMembers[leaderIndex];
+    public List<GameObject> partyMembers;
+    public Transform CurrentLeader => partyMembers[leaderIndex].transform;
     public int leaderIndex;
-    public Transform Target;
+    public Transform cameraTarget;
     public Cinemachine.CinemachineVirtualCamera Target1;
     public GameObject player;
     public GameObject player1;
@@ -18,20 +24,11 @@ public class playerSwich : MonoBehaviour
     public PlayerMovement playerMovement1;
     public PlayerMovement playerMovement2;
     public PlayerMovement playerMovement3;
-    public PlayerStatus playerStatus;
-    public PlayerStatus playerStatus1;
-    public PlayerStatus playerStatus2;
-    public PlayerStatus playerStatus3;
+    public playerAttack playerAttack, playerAttack1, playerAttack2, playerAttack3;
     public Transform playerTranform,playerTranform1,playerTranform2,playerTranform3;
+    public playerAutoplay autoplay,autoplay1,autoplay2,autoplay3;
     public EnemyFollowPlayer enemyFollowPlayer;
-    BoxCollider2D playercollider;
-    BoxCollider2D playercollider1;
-    BoxCollider2D playercollider2;
-    BoxCollider2D playercollider3;
-    EnemyFollowPlayer playerBot;
-    EnemyFollowPlayer playerBot1;
-    EnemyFollowPlayer playerBot2;
-    EnemyFollowPlayer playerBot3;
+    private Stateplayer state;
 
     public bool playerActive = true;
     public bool player1Active = false;
@@ -39,31 +36,26 @@ public class playerSwich : MonoBehaviour
     public bool player3Active = false;
 
 void Start() {
-    
-    player = GameObject.Find("player");
-    player1 = GameObject.Find("player1");
-    player2 = GameObject.Find("player2");
-    player3 = GameObject.Find("player3");
+    player = partyMembers[0];
+    player1 = partyMembers[1];
+    player2 = partyMembers[2];
+    player3 = partyMembers[3];
     playerMovement = player.GetComponent<PlayerMovement>();
     playerMovement1 = player1.GetComponent<PlayerMovement>();
     playerMovement2 = player2.GetComponent<PlayerMovement>();
     playerMovement3 = player3.GetComponent<PlayerMovement>();
-    playerStatus = player.GetComponent<PlayerStatus>();
-    playerStatus1 = player1.GetComponent<PlayerStatus>();
-    playerStatus2 = player2.GetComponent<PlayerStatus>();  
-    playerStatus3 = player3.GetComponent<PlayerStatus>();
+    playerAttack = player.GetComponent<playerAttack>();
+    playerAttack1 = player1.GetComponent<playerAttack>();
+    playerAttack2 = player2.GetComponent<playerAttack>();
+    playerAttack3 = player3.GetComponent<playerAttack>();
     playerTranform = player.GetComponent<Transform>();
     playerTranform1 = player1.GetComponent<Transform>();
     playerTranform2 = player2.GetComponent<Transform>();
     playerTranform3 = player3.GetComponent<Transform>();
-    playercollider = player.GetComponent<BoxCollider2D>();
-    playercollider1 = player1.GetComponent<BoxCollider2D>();
-    playercollider2 = player2.GetComponent<BoxCollider2D>();
-    playercollider3 = player3.GetComponent<BoxCollider2D>();
-    playerBot = player.GetComponent<EnemyFollowPlayer>();
-    playerBot1 = player1.GetComponent<EnemyFollowPlayer>();
-    playerBot2 = player2.GetComponent<EnemyFollowPlayer>();
-    playerBot3 = player3.GetComponent<EnemyFollowPlayer>();
+    autoplay = player.GetComponent<playerAutoplay>();
+    autoplay1 = player1.GetComponent<playerAutoplay>();
+    autoplay2 = player2.GetComponent<playerAutoplay>();
+    autoplay3 = player3.GetComponent<playerAutoplay>();
             playerMovement.enabled = true;
             playerMovement1.enabled = false;
             playerMovement2.enabled = false;
@@ -76,37 +68,20 @@ void Start() {
             player1.layer = 8;
             player2.layer = 8;
             player3.layer = 8;
-            Target = playerTranform.transform;
-            Target1.Follow = Target;
+            cameraTarget = playerTranform.transform;
+            Target1.Follow = cameraTarget;
             SetLeader(CurrentLeader); 
             
     }
     void Update()
-    {
-        if (Input.GetKeyDown(KeyCode.Alpha1))
-        {
-            playerSwicth();
-            SwitchLeader(0);
-            allplayer.UpdateEquipmentStatus();
-        }
-        else if (Input.GetKeyDown(KeyCode.Alpha2))
-        {
-            player1Swicth();
-            SwitchLeader(1);
-            allplayer.UpdateEquipmentStatus();
-        }
-        else if (Input.GetKeyDown(KeyCode.Alpha3))
-        {
-            player2Swicth();
-            SwitchLeader(2);
-            allplayer.UpdateEquipmentStatus();
-        }
-        else if (Input.GetKeyDown(KeyCode.Alpha4))
-        {
-            player3Swicth();
-            SwitchLeader(3);
-            allplayer.UpdateEquipmentStatus();
-        }
+    {switch (state)
+    {   default:
+        case (Stateplayer.Idle):
+
+        break;
+        
+    }
+keboradcheck();
     }
     public void playerSwicth()
     {
@@ -132,9 +107,14 @@ void Start() {
             player1.layer = 8;
             player2.layer = 8;
             player3.layer = 8;
+
+            autoplay.enabled = false;
+            autoplay1.enabled = true;
+            autoplay2.enabled = true;
+            autoplay3.enabled = true;
             
-            Target = playerTranform.transform;
-            Target1.Follow = Target;
+            cameraTarget = playerTranform.transform;
+            Target1.Follow = cameraTarget;
             
         }
     }
@@ -163,8 +143,13 @@ void Start() {
             player2.layer = 8;
             player3.layer = 8;
 
-Target = playerTranform1.transform;
-            Target1.Follow = Target;
+            autoplay.enabled = true;
+            autoplay1.enabled = false;
+            autoplay2.enabled = true;
+            autoplay3.enabled = true;
+
+cameraTarget = playerTranform1.transform;
+            Target1.Follow = cameraTarget;
             
         }
     }
@@ -193,8 +178,13 @@ Target = playerTranform1.transform;
             player2.layer = 9;
             player3.layer = 8;
 
-            Target = playerTranform2.transform;
-            Target1.Follow = Target;
+            autoplay.enabled = true;
+            autoplay1.enabled = true;
+            autoplay2.enabled = false;
+            autoplay3.enabled = true;
+
+            cameraTarget = playerTranform2.transform;
+            Target1.Follow = cameraTarget;
             
     }
     }
@@ -223,8 +213,13 @@ Target = playerTranform1.transform;
             player2.layer = 8;
             player3.layer = 9;
 
-            Target = playerTranform3.transform;
-            Target1.Follow = Target;
+            autoplay.enabled = true;
+            autoplay1.enabled = true;
+            autoplay2.enabled = true;
+            autoplay3.enabled = false;
+
+            cameraTarget = playerTranform3.transform;
+            Target1.Follow = cameraTarget;
             
         }
     }    
@@ -258,5 +253,32 @@ Target = playerTranform1.transform;
         var leaderAuto = newLeader.GetComponent<playerAutoplay>();
         if (leaderAuto != null)
             leaderAuto.isLeader = true;
+    }
+    private void keboradcheck()
+    {
+               if (Input.GetKeyDown(KeyCode.Alpha1))
+        {
+            playerSwicth();
+            SwitchLeader(0);
+        
+        }
+        else if (Input.GetKeyDown(KeyCode.Alpha2))
+        {
+            player1Swicth();
+            SwitchLeader(1);
+            
+        }
+        else if (Input.GetKeyDown(KeyCode.Alpha3))
+        {
+            player2Swicth();
+            SwitchLeader(2);
+            
+        }
+        else if (Input.GetKeyDown(KeyCode.Alpha4))
+        {
+            player3Swicth();
+            SwitchLeader(3);
+            
+        }
     }
 }
