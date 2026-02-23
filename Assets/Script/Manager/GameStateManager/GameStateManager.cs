@@ -11,7 +11,7 @@ public enum GameState
 public class GameStateManager : MonoBehaviour
 {
     public static GameStateManager Instance { get; private set; }
-    private bool isThisHQ;
+    public bool isThisHQ;
     private GameState currentState;
 
     public Action<bool> OnGameStartRequest;
@@ -23,11 +23,12 @@ public class GameStateManager : MonoBehaviour
     private void Awake()
     {
         Instance = this;
+        SetState(GameState.Start);
     }
 
     private void Start()
     {
-        SetState(GameState.Start);
+        
     }
 
     public void SetState(GameState newState)

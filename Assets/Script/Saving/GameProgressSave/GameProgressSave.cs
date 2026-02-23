@@ -16,7 +16,7 @@ public class GameProgressSave : ISaving
 
     public GameProgressSave(string pathToSave)
     {
-        this.pathToSave = pathToSave;
+        this.pathToSave = Application.persistentDataPath + pathToSave;
     }
 
     public void Save<T>(T data)

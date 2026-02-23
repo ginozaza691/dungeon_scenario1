@@ -15,7 +15,7 @@ public class CharacterSwitchModel
 
     public void SwitchCharacter(int chaIndex)
     {
-        if (chaIndex > activeCharacterSO.characterData.Count - 1) return;
+        if (chaIndex > activeCharacterSO.characterData.Count - 1 && activeCharacterSO.characterData.Count != 1) return;
 
         activeCharacterSO.CurrentChaId = activeCharacterSO.characterData[chaIndex].chaId;
         OnCharacterStartSwitch?.Invoke(activeCharacterSO.GetDataFromId(activeCharacterSO.CurrentChaId).chaModelInScene.transform);

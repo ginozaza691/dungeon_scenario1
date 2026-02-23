@@ -75,6 +75,7 @@ public class CharacterSpawnModel
                 OnCharacterSpawn?.Invoke(characterDatabase.characters[i], dummySpawnPosition);
             }
 
+            
             OnAllFinishSpawn?.Invoke();
         }
     }

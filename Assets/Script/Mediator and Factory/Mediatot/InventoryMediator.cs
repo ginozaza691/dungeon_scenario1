@@ -49,7 +49,7 @@ public class InventoryMediator : MonoBehaviour
     #region Inventory Handle Request
     private void HandleUseItemRequest(ItemData2 itemData, int slotIndex, int qty)
     {
-        if (equipmentFactory == null) return;
+        if (equipmentFactory == null || itemData.itemSO == null) return;
 
         int isSlotFree = equipmentFactory.Presenter.IsSlotFree(itemData.itemSO);
 
@@ -100,7 +100,7 @@ public class InventoryMediator : MonoBehaviour
     #region Equipment Handle Request
     private void HandleUnuseItemRequest(ItemSO itemSO, int slotIndex, int qty)
     {
-        if (inventoryFactory == null) return;
+        if (inventoryFactory == null || itemSO == null) return;
 
         int freeSlot = inventoryFactory.Presenter.IsSlotFree(itemSO);
 

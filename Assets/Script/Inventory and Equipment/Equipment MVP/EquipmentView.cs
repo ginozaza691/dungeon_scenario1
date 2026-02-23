@@ -9,9 +9,9 @@ using UnityEngine.UI;
 public class EquipmentView : MonoBehaviour, IPointerClickHandler //Attach this script into equipment slot ui
 {
     public SlotType slotType; //Manual Assign Set to Weapon or Armor, General is not allow
-    public int slotIndex; //Auto Assign
+    [HideInInspector] public int slotIndex; //Auto Assign
     [SerializeField] private TMP_Text itemNameText; //Manual Assign
-    private Button itemSprite; //Auto Assign
+    [SerializeField] private Image itemIcon; //Auto Assign
     [SerializeField] private TMP_Text itemDescText;//Manual Assign
     [SerializeField] private Image itemDescSprite; //Manual Assign
 
@@ -21,13 +21,10 @@ public class EquipmentView : MonoBehaviour, IPointerClickHandler //Attach this s
     public void SetupView(int slotQty)
     {
         slotIndex = slotQty;
-        itemSprite = GetComponent<Button>();
     }
 
     public void UpdateUISlot(ItemData2 itemData)
     {
-        Image itemIcon = itemSprite.GetComponent<Image>();
-
         if(itemData.itemSO == null)
         {
             itemNameText.text = null;

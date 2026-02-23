@@ -10,7 +10,7 @@ public class CharacterSwitchFactory : MonoBehaviour
 
     [SerializeField] private ActiveCharacterSO activeCharacterSO;
 
-    private void Start()
+    private void Awake()
     {
         SetupModel();
         SetupPresenter();

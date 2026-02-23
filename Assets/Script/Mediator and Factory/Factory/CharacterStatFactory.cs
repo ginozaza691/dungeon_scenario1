@@ -30,7 +30,7 @@ public class CharacterStatFactory : MonoBehaviour
     private void SetupModel()
     {
         //Load Save Data
-        saveCharacterData = OnRetrieveSaveCharacterFromJsonRequest.Invoke();
+        saveCharacterData = OnRetrieveSaveCharacterFromJsonRequest?.Invoke();
 
         model = new CharacterStatModel(baseHp, activeCharacterSO, saveCharacterData);
     }

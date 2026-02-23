@@ -16,7 +16,7 @@ public class SelectedCharacterSave : ISaving
 
     public SelectedCharacterSave(string pathToSave)
     {
-        this.pathToSave = pathToSave;
+        this.pathToSave = Application.persistentDataPath + pathToSave;
     }
 
     public void Save<T>(T data)

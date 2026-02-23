@@ -36,13 +36,13 @@ public class SelectCharacterModel
 
     public void LockCharacter()
     {
-        UnlockCharacterSO unlockData = unlockedCharacter.GetDataFromId(levelProgression);
-        for(int i = 0; i < allCharacter.characters.Count; i++)
-        {
-            if (unlockData.GetDataFromId(allCharacter.characters[i].chaId) == null)
-            {
-                OnLockCharacter?.Invoke(allCharacter.characters[i].chaId);
-            }
-        }
+        //UnlockCharacterSO unlockData = unlockedCharacter.GetDataFromId(levelProgression);
+        //for(int i = 0; i < allCharacter.characters.Count; i++)
+        //{
+        //    if (unlockData.GetDataFromId(allCharacter.characters[i].chaId) == null)
+        //    {
+        //        OnLockCharacter?.Invoke(allCharacter.characters[i].chaId);
+        //    }
+        //}
     }
 }

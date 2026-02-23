@@ -21,6 +21,7 @@ public class CharacterStatPresenter : IDisposable
         //Model Event
         characterStatModel.OnStatChange += OnStatChangeHandler;
         characterStatModel.OnPlayerDie += OnPlayerDieHandler;
+        characterStatModel.OnLoadEquipment += OnLoadEquipmentHandler;
     }
 
     public void Dispose()
@@ -28,14 +29,7 @@ public class CharacterStatPresenter : IDisposable
         //Model Event
         characterStatModel.OnStatChange -= OnStatChangeHandler;
         characterStatModel.OnPlayerDie -= OnPlayerDieHandler;
-    }   
-
-    private void Update()
-    {
-        if (Input.GetKeyDown(KeyCode.E))
-        {
-            HpChange(1, true);
-        }   
+        characterStatModel.OnLoadEquipment -= OnLoadEquipmentHandler;
     }
 
     public void AssignBaseStat(CharacterSO character, GameObject spawnedModel)
@@ -50,8 +44,7 @@ public class CharacterStatPresenter : IDisposable
     }
     public void DamageChange(float volume, bool isDecrease)
     {
-        characterStatModel.HpChange(volume, isDecrease);
-        characterStatModel.IsPlayerDie();
+        characterStatModel.DamageChange(volume, isDecrease);
     }
     public void DefenseChange(float volume, bool isDecrease)
     {
@@ -104,6 +97,4 @@ public class CharacterStatPresenter : IDisposable
     {
         OnLoadEquipmentRequest?.Invoke(weapon, armor);
     }
-
-    
 }

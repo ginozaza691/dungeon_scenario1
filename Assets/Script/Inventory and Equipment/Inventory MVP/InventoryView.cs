@@ -14,7 +14,7 @@ public class InventoryView : MonoBehaviour, IPointerClickHandler
     [Header("UI")]
     [SerializeField] private TMP_Text itemNameText;//Manual Assign
     [SerializeField] private TMP_Text itemQtyText;//Auto Assign
-    [SerializeField] private Button itemSprite; //Auto Assign
+    [SerializeField] private Image itemIcon; //Auto Assign
     [SerializeField] private TMP_Text itemDescText;// Manual Assign
     [SerializeField] private Image itemDescSprite; // Manual Assign
 
@@ -23,15 +23,11 @@ public class InventoryView : MonoBehaviour, IPointerClickHandler
 
     public void SetupView( int slotIndex)
     {
-        itemQtyText = transform.GetChild(0).GetComponent<TMP_Text>();
-        itemSprite = GetComponent<Button>();
         SlotIndex = slotIndex;
     }
 
     public void UpdateUI(ItemData2 itemData) //Update only Qty and item icon
     {
-        Image itemIcon = itemSprite.GetComponent<Image>();
-
         itemQtyText.text = itemData.itemQty.ToString();
 
         if (itemData.itemSO == null) itemIcon.sprite = null;

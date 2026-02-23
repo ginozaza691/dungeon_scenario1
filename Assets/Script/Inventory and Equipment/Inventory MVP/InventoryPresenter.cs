@@ -12,10 +12,6 @@ public class InventoryPresenter : IDisposable
     public Action<ItemData2, int, int> OnUseItemRequest;
     public Action OnLoadInventoryRequest;
 
-    /// <test field>
-    public ItemSO itemSO;
-    /// 
-
     public InventoryPresenter(InventoryModel model, InventoryView[] view)
     {
         inventoryModel = model;
@@ -44,15 +40,6 @@ public class InventoryPresenter : IDisposable
         }
     }
 
-    private void Update()
-    {
-        if (Input.GetKeyDown(KeyCode.W))
-        {
-            AddItemIntoInventory(itemSO, 1);
-        }
-    }
-
-
     public void AddItemIntoInventory(ItemSO itemSO, int itemQty)
     {
         ICommand addItemCommand = new AddItem_INV_Command(inventoryModel, itemSO, itemQty);
@@ -76,8 +63,7 @@ public class InventoryPresenter : IDisposable
 
     public int IsSlotFree(ItemSO itemSO)
     {
-        int freeSlot = -1;
-        freeSlot = inventoryModel.FindFreeInventorySlot(itemSO);
+        int freeSlot = inventoryModel.FindFreeInventorySlot(itemSO);
         return freeSlot;
     }
 

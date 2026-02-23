@@ -14,13 +14,21 @@ public class CharacterSpawnFactory : MonoBehaviour
     [SerializeField] private Transform spawnPoint;
     [SerializeField] private Transform dummySpawnPoint;
 
+    private void Start()
+    {
+        SetupModel();
+        SetupPresenter();
+    }
+
     private void OnDestroy()
     {
         Presenter?.Dispose();
     }
 
-    public void SetupModel(bool isThisHQ)
+    public void SetupModel(/*bool isThisHQ*/)
     {
+        bool isThisHQ = GameStateManager.Instance.isThisHQ;
+
         if(isThisHQ == true)
         {
             model = new CharacterSpawnModel(characterDatabase, defaultCharacter, spawnPoint, dummySpawnPoint, isThisHQ); 
@@ -37,6 +45,6 @@ public class CharacterSpawnFactory : MonoBehaviour
         Presenter = new CharacterSpawnPresenter(model, view);
         Presenter.SetupEvent();
         Presenter.OnLoadSaveCharacter();
-        Presenter.StartSpawnCharacter();
+        //Presenter.StartSpawnCharacter();
     }
 }

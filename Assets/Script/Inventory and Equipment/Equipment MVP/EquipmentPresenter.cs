@@ -55,23 +55,22 @@ public class EquipmentPresenter : IDisposable
 
     public void LoadNewEquipment(WeaponSO weapon, ArmorSO armor)
     {
+        RemoveItemEquipment(0);
+        RemoveItemEquipment(1);
+
         AddItemEquipment(weapon);
         AddItemEquipment(armor);
     }
 
     public int IsSlotFree(ItemSO itemSO)
     {
-        int freeSlot = -1;
-        freeSlot = equipmentModel.FindFreeEquipmentSlot(itemSO);
+        int freeSlot = equipmentModel.FindFreeEquipmentSlot(itemSO);
         return freeSlot;
     }
 
     public void OnEquipmentChangeHandler(int slotIndex)
     {
         ItemData2 itemData = equipmentModel.EquipmentSlotDetail(slotIndex);
-
-        if (itemData.itemSO == null) return;
-
         equipmentViews[slotIndex].UpdateUISlot(itemData);
     }   
 

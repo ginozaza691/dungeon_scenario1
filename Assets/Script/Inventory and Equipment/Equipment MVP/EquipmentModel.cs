@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Analytics;
 
 public class EquipmentModel
 {
@@ -12,11 +13,14 @@ public class EquipmentModel
     public EquipmentModel(int slotQty)
     {
         itemData = new ItemData2[slotQty];
+        itemData[0].slotType = SlotType.Weapon;
+        itemData[1].slotType = SlotType.Armor;
     }
 
     public void AddItem(ItemSO itemSO, int slotIndex)
     {
         itemData[slotIndex].itemSO = itemSO;
+        itemData[slotIndex].itemQty = 1;
         OnEquipmentChange?.Invoke(slotIndex);
     }
 
@@ -24,6 +28,7 @@ public class EquipmentModel
     {
         
         itemData[slotIndex].itemSO = null;
+        itemData[slotIndex].itemQty = 0;
         OnEquipmentChange?.Invoke(slotIndex);
     }
 
@@ -36,15 +41,19 @@ public class EquipmentModel
     {
         int freeSlotIndex = -1;
 
-        foreach(var item in itemData)
-        {
-            if(item.itemSO == null 
-               && item.slotItemType == itemSO.slotType)
+        if (itemSO != null)
+        { 
+            for (int i = 0; i < itemData.Length; i++)
             {
-                freeSlotIndex = item.slotIndex;
+                if (itemData[i].slotType == itemSO.slotType
+                    && itemData[i].itemSO == null)
+                {
+                    freeSlotIndex = i;
+                    break;
+                }
             }
         }
-
+            
         return freeSlotIndex;
     }
 }

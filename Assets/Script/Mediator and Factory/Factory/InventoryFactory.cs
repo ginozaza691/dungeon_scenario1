@@ -8,9 +8,28 @@ public class InventoryFactory : MonoBehaviour
     [SerializeField] private InventoryView[] view;
     public InventoryPresenter Presenter { get; private set; }
 
+    //Test Field
+    public ItemSO testItem;
+
+
+    private void Start()
+    {
+        SetupModel();
+        SetupView();
+        SetupPresenter();
+    }
+
     private void OnDestroy()
     {
         Presenter?.Dispose();
+    }
+
+    private void Update()
+    {
+        if (Input.GetKeyDown(KeyCode.R))
+        {
+            Presenter?.AddItemIntoInventory(testItem, 1);
+        }
     }
 
     public void SetupModel()

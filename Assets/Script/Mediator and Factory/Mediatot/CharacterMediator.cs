@@ -1,9 +1,11 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class CharacterMediator : MonoBehaviour
 {
+    [SerializeField] private EquipmentFactory equipmentFactory;
     [SerializeField] private CharacterStatFactory characterStatFactory;
     [SerializeField] private CharacterSpawnFactory characterSpawnFactory;
     [SerializeField] private CharacterSwitchFactory characterSwitchFactory;
@@ -13,12 +15,14 @@ public class CharacterMediator : MonoBehaviour
     {
         #region Character Stat Event
         characterStatFactory.OnRetrieveSaveCharacterFromJsonRequest += HandleRetrieveSaveCharacterDataRequest;
+        characterStatFactory.Presenter.OnLoadEquipmentRequest += HandleLoadEquipmentRequest;
         #endregion
 
         #region Character Spawn Event
         characterSpawnFactory.Presenter.OnCharacterStatAssignRequest += HandleCharacterStatAssignRequest;
         characterSpawnFactory.Presenter.OnSelectFirstCharacterRequest += HandleSelectFirstCharacterRequest;
         characterSpawnFactory.Presenter.OnLoadSaveCharacterDataRequest += HandleLoadSaveCharacterDataRequest;
+        characterSpawnFactory.Presenter.StartSpawnCharacter();
         #endregion
 
         #region Character Switch Event
@@ -30,6 +34,8 @@ public class CharacterMediator : MonoBehaviour
         selectCharacterFactory.Presenter.OnShowCharacterStatRequest += HandleOnShowCharacterStatRequest;
         #endregion
     }
+
+    
 
     private void OnDestroy()
     {
@@ -60,6 +66,12 @@ public class CharacterMediator : MonoBehaviour
         CharacterData[] data = selectedCharacterData.selectedCharacters;
         return data;
     }
+
+    private void HandleLoadEquipmentRequest(WeaponSO weapon, ArmorSO armor)
+    {
+        if (equipmentFactory == null) return;
+        equipmentFactory.Presenter.LoadNewEquipment(weapon, armor);
+    }
     #endregion
 
     #region Character Spawn Handle Logic
@@ -74,9 +86,10 @@ public class CharacterMediator : MonoBehaviour
     private void HandleSelectFirstCharacterRequest()
     {
         if (characterSwitchFactory == null) return;
-
+        
         //Tell CharacterSwitchPresenter switch camera to the first character
         characterSwitchFactory.Presenter.SwitchToFirstCharacterWhenStartGame();
+        characterStatFactory.Presenter.SetSelectedCharacter();
     }
 
     private void HandleLoadSaveCharacterDataRequest()

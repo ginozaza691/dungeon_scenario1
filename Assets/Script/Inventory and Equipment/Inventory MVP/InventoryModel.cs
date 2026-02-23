@@ -11,9 +11,8 @@ public enum SlotType
 [Serializable]
 public struct ItemData2
 {
-    public int slotIndex; //Auto Assign
     public int itemQty;
-    public SlotType slotItemType; //Assign one time at start
+    public SlotType slotType; //Only for equipment slot
     public ItemSO itemSO;
 }
 
@@ -58,23 +57,18 @@ public class InventoryModel
     {
         int freeSlot = -1; //if free slot = -1 means there is no empty inventory slot
         
-        //1. Search for each slot
-        foreach(var item in  itemData)
+        for(int i = 0; i < itemData.Length; i++)
         {
-
-            //2. if while searching it found empty slot, the free slot will be this
-            if(item.itemSO == null)
+            if (itemData[i].itemSO == null)
             {
-                freeSlot = item.slotIndex;
+                freeSlot = i;
                 break;
             }
 
-            //3. if while searching, the slot is not empty but it has the same item and
-            //the slot have no item qty exceed the max capacity, the free slot will be this 
-            else if (item.itemQty < item.itemSO.itemMax
-                    && item.itemSO == itemSO)
+            else if (itemData[i].itemQty < itemSO.itemMax 
+                    && itemData[i].itemSO == itemSO)
             {
-                freeSlot = item.slotIndex;
+                freeSlot = i;
                 break;
             }
         }

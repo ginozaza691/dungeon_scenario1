@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class GameStatMediator : MonoBehaviour
+public class GameStateMediator : MonoBehaviour
 {
     [SerializeField] private InventoryFactory inventoryFactory;
     [SerializeField] private CharacterSpawnFactory characterSpawnFactory;
@@ -31,14 +31,9 @@ public class GameStatMediator : MonoBehaviour
     {
         if (inventoryFactory == null) return;
 
-        //Instantiate Inventory
-        inventoryFactory.SetupModel();
-        inventoryFactory.SetupView();
-        inventoryFactory.SetupPresenter();
-
-        //Instantiate Character Spawn
-        characterSpawnFactory.SetupModel(isThisHQ);
-        characterSpawnFactory.SetupPresenter();
+        ////Instantiate Character Spawn
+        //characterSpawnFactory.SetupModel(isThisHQ);
+        //characterSpawnFactory.SetupPresenter();
     }
 
     private void HandleGameVictoryRequest()
