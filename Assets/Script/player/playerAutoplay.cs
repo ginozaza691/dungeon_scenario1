@@ -4,10 +4,12 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Animations;
 using Pathfinding;
+using System;
 
 public class playerAutoplay : MonoBehaviour
 {
-[SerializeField] BotPlayerState State;
+playerAttack PlayerAttack;
+[SerializeField]private CurrentState State;
 public Animator animator;
 public int followIndex = 10;
 LeaderPositionHistory leaderHistory;
@@ -22,12 +24,13 @@ public SpriteRenderer srd;
 [SerializeField] public Rigidbody2D rb;
 public float lineofsite;
 public bool isLeader;
-public float shootingRange;
+public float AttackRange;
 public GameObject bullet;
 public GameObject bulletParent;
 public playerSwich playerSwich;
 public float jumpPower;
 public float forwardJumpBoost;
+
 [SerializeField] private Transform groundCheck;
 [SerializeField] private Transform groundAheadCheck;
 [SerializeField] private LayerMask groundLayer;
@@ -38,66 +41,56 @@ public float forwardJumpBoost;
 void Start()
 
 {
+    PlayerAttack = GetComponent<playerAttack>();
+    aIPath = GetComponentInChildren<AIPath>();
+    State = GetComponent<CurrentState>();
     aIPath.maxSpeed = speed;
-    rb.freezeRotation = true;
+   rb.freezeRotation = true;
 }
     void FixedUpdate()
 {
+    if (isLeader)
+        {
+            State.ChangeState(BotPlayerState.playingcharecter);
+        }
+    switch (State.botPlayerState)
+    {
+        case BotPlayerState.Idle:
+            IdleState();
+            break;
 
-    if (isLeader) return;
-    if (playerSwich == null) return;
+        case BotPlayerState.ready:
+            //ReadyState();
+            break;
 
-    Transform leader = playerSwich.CurrentLeader;
-    if (leader == null) return;
+        case BotPlayerState.moving:
+            MovingState();
+            break;
 
-    leaderHistory = leader.GetComponent<LeaderPositionHistory>();
-    if (leaderHistory == null) return;
+        case BotPlayerState.attacking:
+            AttackingState();
+            break;
 
-    if (leaderHistory.frames.Count <= followIndex)
-        return;
+        case BotPlayerState.playingcharecter:
+            PlayingCharacterState();
+            break;
+    }
+    }
 
-LeaderFrame frame = leaderHistory.frames[followIndex];
-Vector2 followPos = frame.position;
+    private void PlayingCharacterState()
+    {
+        aIPath.enabled = false;
+    }
 
-    float dir = followPos.x - rb.position.x;
-    float moveDir = Mathf.Sign(dir);
-    float dist = Mathf.Abs(dir);
+    private void AttackingState()
+    {
+        aIPath.enabled = true;
+        PlayerAttack.attack(PlayerAttack.attkanimator, PlayerAttack.meleeSpeed);
+    }
 
-// walk
-if (dist > stopDistance && IsGrounded())
-{
-    rb.velocity = new Vector2(moveDir * speed, rb.velocity.y);
-    
-}
-// stand still
-else if (IsGrounded())
-{
-   rb.velocity = new Vector2(0, rb.velocity.y);
-   
-}
-
-    // FLIP
-SetFacing(frame.faceRight);
-
-    FlipCheckPoint(frame.faceRight ? 1 : -1);
-if (frame.isJumping && !lastLeaderJump && IsGrounded())
-{
-    Jump(moveDir);
-    animator.SetBool("jump",!IsGrounded());
-}
-else
-{
-    animator.SetBool("jump",!IsGrounded());
-}
-if(rb.velocity.x != 0 )
-{
-    animator.SetBool("walking",true);
-}
-else
-{
-    animator.SetBool("walking",false);
-}
-lastLeaderJump = frame.isJumping;
+    private void MovingState()
+    {
+        aIPath.enabled = true;
     }
 
     // ===================== JUMP =====================
@@ -131,18 +124,65 @@ lastLeaderJump = frame.isJumping;
     {
         if (groundAheadCheck != null)
         {
-            Gizmos.color = Color.red;
+            Gizmos.color = Color.green;
             Gizmos.DrawLine(groundAheadCheck.position,groundAheadCheck.position);
+
+            
         }
+        Gizmos.color = Color.red;
+        Gizmos.DrawWireSphere(this.transform.position,AttackRange);
     }
 
-    void OnDrawGizmosSelected()
-    {
-        Gizmos.color = Color.green;
-    }
+    
     void FlipCheckPoint(float dir) 
     { 
-        Vector3 pos = groundAheadCheck.localPosition; pos.x = Mathf.Abs(offsetX) * Mathf.Sign(dir); groundAheadCheck.localPosition = pos; 
+        Vector3 pos = groundAheadCheck.localPosition; pos.x = Mathf.Abs(offsetX) * Mathf.Sign(dir); 
+        groundAheadCheck.localPosition = pos; 
+    }
+void IdleState()
+{
+    aIPath.enabled = false;
+    if (isLeader) return;
+    if (playerSwich == null) return;
+
+    Transform leader = playerSwich.CurrentLeader;
+    if (leader == null) return;
+
+    leaderHistory = leader.GetComponent<LeaderPositionHistory>();
+    if (leaderHistory == null) return;
+
+    if (leaderHistory.frames.Count <= followIndex)
+        return;
+
+    LeaderFrame frame = leaderHistory.frames[followIndex];
+    Vector2 followPos = frame.position;
+
+    float dir = followPos.x - rb.position.x;
+    float moveDir = Mathf.Sign(dir);
+    float dist = Mathf.Abs(dir);
+
+    // walk
+    if (dist > stopDistance && IsGrounded())
+    {
+        rb.velocity = new Vector2(moveDir * speed, rb.velocity.y);
+    }
+    // stand still
+    else if (IsGrounded())
+    {
+        rb.velocity = new Vector2(0, rb.velocity.y);
     }
 
+    SetFacing(frame.faceRight);
+    FlipCheckPoint(frame.faceRight ? 1 : -1);
+
+    if (frame.isJumping && !lastLeaderJump && IsGrounded())
+    {
+        Jump(moveDir);
+    }
+
+    animator.SetBool("jump", !IsGrounded());
+    animator.SetBool("walking", rb.velocity.x != 0);
+
+    lastLeaderJump = frame.isJumping;
+}
 }

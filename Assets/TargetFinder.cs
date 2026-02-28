@@ -5,27 +5,38 @@ using UnityEngine;
 
 public class TargetFinder : MonoBehaviour
 {
-    Transform position;
     public GameObject Target;
     public float radius;
     [SerializeField]LayerMask entityLayer;
-    AIDestinationSetter aIPath;
-        playerAutoplay playerAutoplay;
-    private void Start() {
+    public Transform gfx;
+    playerAutoplay playerAutoplay;
+    AIDestinationSetter aIDestinationSetter;
+
+        private void Start() 
+    {
+        gfx = GetComponent<Transform>();
         playerAutoplay = GetComponent<playerAutoplay>();
         radius = playerAutoplay.lineofsite;
-        position = GetComponent<Transform>();
-        aIPath = GetComponent<AIDestinationSetter>();
+        aIDestinationSetter = GetComponent<AIDestinationSetter>();
+        
     }
-
-       void Update()
-    {
-Collider2D hit = Physics2D.OverlapCircle(position.position,radius,entityLayer);
+    void Update()
+    {Collider2D hit = Physics2D.OverlapCircle(gfx.position,radius,entityLayer);
 if (hit != null && hit.CompareTag("Enemy"))
 {
- Target = hit.gameObject;
- aIPath.target = Target.transform;
-
+    Target = hit.gameObject;
+    aIDestinationSetter.target = Target.transform;
+}
+else if(hit == null)
+{
+    Target = null;
+    aIDestinationSetter.target = null;
 }
     }
+    void OnDrawGizmosSelected()
+    {
+        Gizmos.color = Color.green;
+        Gizmos.DrawWireSphere(gfx.position,radius);
+    }
+
 }

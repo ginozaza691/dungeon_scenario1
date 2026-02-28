@@ -73,7 +73,8 @@ MonoBehaviour:
   speed: 3
   animator: {fileID: 7209003443717357063}
   rocketTime: 2
-  rocketDamage: 2
+  rocketDamage: 50
+  skillRange: 0
   Yoffset: 0
   Xoffset: 0
 --- !u!50 &-5585855589591277872
@@ -132,7 +133,7 @@ BoxCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_UsedByEffector: 0
   m_UsedByComposite: 0
   m_Offset: {x: 1.629673, y: -0.26191175}

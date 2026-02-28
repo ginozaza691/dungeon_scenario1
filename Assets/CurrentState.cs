@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using Pathfinding;
 using UnityEngine;
 
 public enum BotPlayerState
@@ -7,37 +8,51 @@ public enum BotPlayerState
     Idle,
     ready,
     moving,
-    attacking
+    attacking,
+    playingcharecter
 }
 
 public class CurrentState : MonoBehaviour
 {
-    [SerializeField] BotPlayerState botPlayerState;
+   [SerializeField] AIPath aIPath;
+   [SerializeField] playerAutoplay playerAutoplay;
+   [SerializeField] PlayerMovement playerMovement;
+    ABPath ai;
+    [SerializeField] public BotPlayerState botPlayerState;
     public GameObject Target;
-    CurrentState currentState;
-    void Start()
-    {
-        currentState = GetComponent<CurrentState>();
-    }
+    [SerializeField] TargetFinder TargetFinder;
     void Update()
     {
-        Target = currentState.Target;
-        if (Target)
+        Target = TargetFinder.Target;
+        if (Target && playerAutoplay.AttackRange > Target.transform.position.x - playerAutoplay.rb.position.x)
         {
-            botPlayerState = BotPlayerState.ready;
+            botPlayerState = BotPlayerState.moving;
         }
+        else if(playerAutoplay.AttackRange <= Target.transform.position.x - playerAutoplay.rb.position.x)
+        {
+            botPlayerState = BotPlayerState.attacking;
+        }
+        else
+        {
+            botPlayerState = BotPlayerState.Idle;
+        }
+        
         switch (botPlayerState)
         { 
             default:
             case BotPlayerState.Idle:
             break;
-            case BotPlayerState.ready:
-            break;
-            case BotPlayerState.moving: 
+            case BotPlayerState.moving:
             break;
             case BotPlayerState.attacking:
+            break;
+            case BotPlayerState.playingcharecter:
             break;
            
         }
     }
+    public void ChangeState(BotPlayerState newState)
+{
+    botPlayerState = newState;
+}
 }

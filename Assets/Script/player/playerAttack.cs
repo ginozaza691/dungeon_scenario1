@@ -4,31 +4,33 @@ using UnityEngine;
 
 public class playerAttack : MonoBehaviour
 {
+    CurrentState currentState;
     float timeUntilMelee;
     float ttime;
-    [SerializeField] private Animator attkanimator;
-    [SerializeField] private float meleeSpeed;
+    [SerializeField] public Animator attkanimator;
+     public float meleeSpeed;
     public float playerbasedamage;
     public Collider2D swordCollider2D;
     public skilluse skilluse;
     private isGrounded IsGrounded;
     private void Start() {
         IsGrounded = GetComponent<isGrounded>();
+        currentState = GetComponent<CurrentState>();
     }
     void Update()
     {
        ttime = Time.deltaTime;
        timeUntilMelee -= this.ttime;
-               if (Input.GetKeyDown(KeyCode.J))
+        if (Input.GetKeyDown(KeyCode.J) && currentState.botPlayerState == BotPlayerState.playingcharecter)
         {
         attack(this.attkanimator,this.meleeSpeed);
         }
-        if (Input.GetKeyDown(KeyCode.K))
+        if (Input.GetKeyDown(KeyCode.K) && currentState.botPlayerState == BotPlayerState.playingcharecter)
         {
             //skill
             skilluse.useskill();
         }
-        if (Input.GetKeyDown(KeyCode.L))
+        if (Input.GetKeyDown(KeyCode.L) && currentState.botPlayerState == BotPlayerState.playingcharecter)
         {
             ultimate(attkanimator,0,buffType.atkBuff);
         }
@@ -38,7 +40,6 @@ public class playerAttack : MonoBehaviour
         if (swordCollider2D.TryGetComponent(out MonsterHealthBar monsterHealth))
         {
             monsterHealth.takingDamage(playerbasedamage);
-            
         }
     }
     public void attack(Animator ani,float meleeSpeed)
@@ -47,7 +48,7 @@ public class playerAttack : MonoBehaviour
         {
             if (!IsGrounded.IsGrounded)
             {
-             ani.SetTrigger("jumpatk");   
+                ani.SetTrigger("jumpatk");   
             }
             else
             {

@@ -9,6 +9,7 @@ public class skillEffect : MonoBehaviour
 public Animator animator;
     public float rocketTime;
     public float rocketDamage;
+    public float skillRange;
     public float Yoffset;
     public float Xoffset;
     // private GameObject greenParticles;
@@ -27,14 +28,11 @@ public Animator animator;
                 if (collision.TryGetComponent(out MonsterHealthBar monsterHealth))
         {
             monsterHealth.takingDamage(rocketDamage);
-            
         }
     }
-
-
-    // Update is called once per frame
-    void Update()
+    void OnDrawGizmos()
     {
-        
+        Gizmos.color = Color.yellow;
+        Gizmos.DrawWireSphere(this.transform.position, skillRange);
     }
 }

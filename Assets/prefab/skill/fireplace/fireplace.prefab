@@ -51,7 +51,8 @@ MonoBehaviour:
   speed: 0.1
   animator: {fileID: 5236568636839738845}
   rocketTime: 2
-  rocketDamage: 1
+  rocketDamage: 50
+  skillRange: 6
   Yoffset: -0.657
   Xoffset: -2
 --- !u!114 &3691086709503692172
@@ -99,7 +100,7 @@ BoxCollider2D:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8780426207411820951}
-  m_Enabled: 1
+  m_Enabled: 0
   m_Density: 1
   m_Material: {fileID: 0}
   m_IncludeLayers:

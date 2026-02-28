@@ -26,7 +26,6 @@ public class playerSwich : MonoBehaviour
     public PlayerMovement playerMovement3;
     public playerAttack playerAttack, playerAttack1, playerAttack2, playerAttack3;
     public Transform playerTranform,playerTranform1,playerTranform2,playerTranform3;
-    public playerAutoplay autoplay,autoplay1,autoplay2,autoplay3;
     public EnemyFollowPlayer enemyFollowPlayer;
     private Stateplayer state;
 
@@ -52,35 +51,17 @@ void Start() {
     playerTranform1 = player1.GetComponent<Transform>();
     playerTranform2 = player2.GetComponent<Transform>();
     playerTranform3 = player3.GetComponent<Transform>();
-    autoplay = player.GetComponent<playerAutoplay>();
-    autoplay1 = player1.GetComponent<playerAutoplay>();
-    autoplay2 = player2.GetComponent<playerAutoplay>();
-    autoplay3 = player3.GetComponent<playerAutoplay>();
             playerMovement.enabled = true;
             playerMovement1.enabled = false;
             playerMovement2.enabled = false;
             playerMovement3.enabled = false;
-            player.tag = "Player";
-            player1.tag = "notTarget";
-            player2.tag = "notTarget";
-            player3.tag = "notTarget";
-            player.layer = 9;
-            player1.layer = 8;
-            player2.layer = 8;
-            player3.layer = 8;
             cameraTarget = playerTranform.transform;
             Target1.Follow = cameraTarget;
             SetLeader(CurrentLeader); 
             
     }
     void Update()
-    {switch (state)
-    {   default:
-        case (Stateplayer.Idle):
-
-        break;
-        
-    }
+    {
 keboradcheck();
     }
     public void playerSwicth()
@@ -98,20 +79,8 @@ keboradcheck();
             player2Active = false;
             player3Active = false;
             
-            player.tag = "Player";
-            player1.tag = "notTarget";
-            player2.tag = "notTarget";
-            player3.tag = "notTarget";
-            
-            player.layer = 9;
-            player1.layer = 8;
-            player2.layer = 8;
-            player3.layer = 8;
 
-            autoplay.enabled = false;
-            autoplay1.enabled = true;
-            autoplay2.enabled = true;
-            autoplay3.enabled = true;
+          
             
             cameraTarget = playerTranform.transform;
             Target1.Follow = cameraTarget;
@@ -133,20 +102,7 @@ keboradcheck();
             player2Active = false;
             player3Active = false;
 
-            player1.tag = "Player";
-            player.tag = "notTarget";
-            player2.tag = "notTarget";
-            player3.tag = "notTarget";
-
-            player.layer = 8;
-            player1.layer = 9;
-            player2.layer = 8;
-            player3.layer = 8;
-
-            autoplay.enabled = true;
-            autoplay1.enabled = false;
-            autoplay2.enabled = true;
-            autoplay3.enabled = true;
+           
 
 cameraTarget = playerTranform1.transform;
             Target1.Follow = cameraTarget;
@@ -168,20 +124,7 @@ cameraTarget = playerTranform1.transform;
             player2Active = true;
             player3Active = false;
 
-            player2.tag = "Player";
-            player.tag = "notTarget";
-            player1.tag = "notTarget";
-            player3.tag = "notTarget";
 
-            player.layer = 8;
-            player1.layer = 8;
-            player2.layer = 9;
-            player3.layer = 8;
-
-            autoplay.enabled = true;
-            autoplay1.enabled = true;
-            autoplay2.enabled = false;
-            autoplay3.enabled = true;
 
             cameraTarget = playerTranform2.transform;
             Target1.Follow = cameraTarget;
@@ -203,20 +146,7 @@ cameraTarget = playerTranform1.transform;
             player2Active = false;
             player3Active = true;
 
-            player3.tag = "Player";
-            player.tag = "notTarget";
-            player2.tag = "notTarget";
-            player1.tag = "notTarget";
 
-            player.layer = 8;
-            player1.layer = 8;
-            player2.layer = 8;
-            player3.layer = 9;
-
-            autoplay.enabled = true;
-            autoplay1.enabled = true;
-            autoplay2.enabled = true;
-            autoplay3.enabled = false;
 
             cameraTarget = playerTranform3.transform;
             Target1.Follow = cameraTarget;

@@ -5,6 +5,7 @@ using UnityEngine.InputSystem;
 
 public class PlayerMovement : MonoBehaviour
 {
+    CurrentState currentState;
     private float horizontal;
     [SerializeField] public float speed = 8f;
     public float jumpPower = 15f;
