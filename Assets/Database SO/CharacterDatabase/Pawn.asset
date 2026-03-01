@@ -16,4 +16,3 @@ MonoBehaviour:
   chaModel: {fileID: 1262613986308913679, guid: bf9d3a381c7dde6418833a6a826e954a, type: 3}
   chaName: Pawn
   chaBaseDmg: 2
-  chaBaseDfs: 0

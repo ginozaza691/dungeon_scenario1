@@ -8,19 +8,18 @@ public class PlayerMovement : MonoBehaviour
     //private playerAttack playerAttack;
     private float horizontal;
     [SerializeField] public float speed = 8f;
-    private float jumpPower = 22f;
+    public float jumpPower = 15f;
     private bool isFacingRight = true;
 
-
+    private isGrounded IsGrounded;
     private InputActionReference jump;
 
     [SerializeField] private Rigidbody2D rb;
     [SerializeField] private Transform groundCheck;
     [SerializeField] private LayerMask groundLayer;
     [SerializeField] private LayerMask entityLayer;
-    [SerializeField] private Animator normalAttack;
-    [SerializeField] private float meleeSpeed;
-    [SerializeField] private Animator playerMoveentAnimation;
+    public Animator playerMoveentAnimation;
+    
     void Start()
     {
         //playerAttack = GetComponent<playerAttack>();
@@ -40,9 +39,10 @@ public class PlayerMovement : MonoBehaviour
         }
         Flip();
 
-        if (Input.GetButtonDown("Jump") == true && IsGrounded())
+        if (Input.GetButtonDown("Jump") == true && IsGrounded.IsGrounded)
         {
-            playerMoveentAnimation.SetBool("jump", true);
+            
+            playerMoveentAnimation.SetBool("jump", IsGrounded.IsGrounded);
             rb.velocity = new Vector2(rb.velocity.x, jumpPower);
         }
         else{playerMoveentAnimation.SetBool("jump", false);}
@@ -65,19 +65,6 @@ public class PlayerMovement : MonoBehaviour
     {
         rb.velocity = new Vector2(horizontal * speed, rb.velocity.y);
     }
-
-    private bool IsGrounded()
-    {
-        if (Physics2D.OverlapCircle(groundCheck.position, 0.2f, groundLayer) || Physics2D.OverlapCircle(groundCheck.position, 0.2f, entityLayer))
-        {
-            return true;
-        }
-        else
-        {
-            return false;
-        }
-    }
-
     private void Flip()
     {
         if (isFacingRight && horizontal < 0f || !isFacingRight && horizontal > 0f)

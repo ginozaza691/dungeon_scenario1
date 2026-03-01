@@ -4,32 +4,57 @@ using UnityEngine;
 
 public class playerAttack : MonoBehaviour
 {
+    CurrentState currentState;
     float timeUntilMelee;
     float ttime;
-    public PlayerStatus playerbasedamage;
+    [SerializeField] public Animator attkanimator;
+     public float meleeSpeed;
+    public float playerbasedamage;
     public Collider2D swordCollider2D;
-    public PlayerMovement playerMovement;
+    public skilluse skilluse;
+    private isGrounded IsGrounded;
     private void Start() {
-        playerMovement = GetComponent<PlayerMovement>();
+        IsGrounded = GetComponent<isGrounded>();
+        currentState = GetComponent<CurrentState>();
     }
     void Update()
     {
        ttime = Time.deltaTime;
        timeUntilMelee -= this.ttime;
+        if (Input.GetKeyDown(KeyCode.J) && currentState.botPlayerState == BotPlayerState.playingcharecter)
+        {
+        attack(this.attkanimator,this.meleeSpeed);
+        }
+        if (Input.GetKeyDown(KeyCode.K) && currentState.botPlayerState == BotPlayerState.playingcharecter)
+        {
+            //skill
+            skilluse.useskill();
+        }
+        if (Input.GetKeyDown(KeyCode.L) && currentState.botPlayerState == BotPlayerState.playingcharecter)
+        {
+            ultimate(attkanimator,0,buffType.atkBuff);
+        }
     }
     void OnTriggerEnter2D(Collider2D swordCollider2D)
     {
         if (swordCollider2D.TryGetComponent(out MonsterHealthBar monsterHealth))
         {
-            monsterHealth.takingDamage(playerbasedamage.damge);
-            
+            monsterHealth.takingDamage(playerbasedamage);
         }
     }
     public void attack(Animator ani,float meleeSpeed)
     {
         if (timeUntilMelee <= 0f)
         {
-            ani.SetTrigger("attack");
+            if (!IsGrounded.IsGrounded)
+            {
+                ani.SetTrigger("jumpatk");   
+            }
+            else
+            {
+                ani.SetTrigger("attack"); 
+            }
+            
             timeUntilMelee = meleeSpeed;
         }
 

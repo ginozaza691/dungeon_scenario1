@@ -5,6 +5,7 @@ using UnityEngine;
 
 public class EnemyFollowPlayer : MonoBehaviour
 {
+  public  Animator animator;
 public float speed;
 public float maxDistance;
 public float minDistance;
@@ -29,17 +30,19 @@ public float jumpPower;
 void Start()
     {
         rb.freezeRotation = true;
-        target = playerSwich.Target;
+        target = playerSwich.cameraTarget;
     }
 
     void FixedUpdate()
     {
-        target = playerSwich.Target;
-        if (target != playerSwich.Target) return;
+        target = playerSwich.cameraTarget;
+        if (target == null) return;
+
 
         float dir = target.position.x - rb.position.x;
-        float dist = Mathf.Abs(dir);
         float moveDir = Mathf.Sign(dir);
+        float dist = Mathf.Abs(dir);
+        
 
         // ----- MOVE -----
         if (dist > maxDistance && dist < lineofsite)
@@ -88,6 +91,7 @@ void FlipCheckPoint(float dir)
         if(bullet != null && bulletParent != null){
         if (dist <= shootingRange && Time.time > nextFireTime && dist < lineofsite)
         {
+            
             Fire();
         }}
     }
@@ -104,6 +108,7 @@ void FlipCheckPoint(float dir)
     // ===================== FIRE =====================
     void Fire()
     {
+        animator.SetTrigger("atk");
         GameObject _bullet = Instantiate(bullet, bulletParent.transform.position, Quaternion.identity);
         BulletScript __bullet = _bullet.GetComponent<BulletScript>();
         __bullet.Target = target;
@@ -114,7 +119,7 @@ void FlipCheckPoint(float dir)
     // ===================== GROUND =====================
     bool IsGrounded()
     {
-        return Physics2D.OverlapCircle(groundCheck.position, 0.2f, groundLayer);
+        return !Physics2D.OverlapCircle(groundCheck.position, 0.2f, groundLayer);
     }
 
     bool IsLedgeAhead()
@@ -149,5 +154,10 @@ void FlipCheckPoint(float dir)
         Gizmos.DrawWireSphere(transform.position, maxDistance);
         Gizmos.DrawWireSphere(transform.position, minDistance);
         Gizmos.DrawWireSphere(transform.position, lineofsite);
+            if (groundCheck == null) return;
+
+    Gizmos.color = Color.red;
+    Gizmos.DrawWireSphere(groundCheck.position, 0.2f);
     }
+
 }
