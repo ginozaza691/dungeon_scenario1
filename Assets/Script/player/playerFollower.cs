@@ -18,11 +18,11 @@ public playerSwich playerSwich;
 
 void Start() 
 {
-    PlayerMovement playerMovement = GetComponent<PlayerMovement>();
+    //PlayerMovement playerMovement = GetComponent<PlayerMovement>();
     rb = GetComponent<Rigidbody2D>();
     srd = GetComponent<SpriteRenderer>();
     rb.freezeRotation = true;
-    speed = playerMovement.speed;
+    //speed = playerMovement.speed;
 }
 private void FixedUpdate() 
     {/*

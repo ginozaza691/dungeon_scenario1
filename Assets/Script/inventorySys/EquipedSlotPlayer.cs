@@ -41,8 +41,8 @@ public void equipGear(Sprite itemSprite, string itemName, string itemDescription
         {
             uneqiupedGear();
         }
-      this.itemSprite = itemSprite;
-      slotImage.sprite = this.itemSprite;
+      this.itemIcon = itemIcon;
+      slotImage.sprite = this.itemIcon;
       //slotName.enabled = false;
 
       this.itemName = itemName;
@@ -67,7 +67,7 @@ public void equipGear(Sprite itemSprite, string itemName, string itemDescription
                 } 
         } }
       slotInUse = true;  
-      swordChange.setGFX(itemSprite);*/
+      swordChange.setGFX(itemIcon);*/
     }
 
     public void OnPointerClick(PointerEventData eventData)
@@ -104,8 +104,8 @@ public void equipGear(Sprite itemSprite, string itemName, string itemDescription
     private void uneqiupedGear()
     {/*
       inventoryManager.deSelected();
-      inventoryManager.appItem(itemName,0,itemSprite,itemDescription,itemtype);
-        this.itemSprite = enptysprite;
+      inventoryManager.appItem(itemName,0,itemIcon,itemDescription,itemtype);
+        this.itemIcon = enptysprite;
         slotImage.sprite = this.enptysprite;
         slotInUse = false;
         if (itemtype != Itemtype.armor){
