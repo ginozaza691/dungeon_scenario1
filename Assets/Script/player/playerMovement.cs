@@ -5,7 +5,7 @@ using UnityEngine.InputSystem;
 
 public class PlayerMovement : MonoBehaviour
 {
-    CurrentState currentState;
+    //private playerAttack playerAttack;
     private float horizontal;
     [SerializeField] public float speed = 8f;
     public float jumpPower = 15f;
@@ -22,7 +22,7 @@ public class PlayerMovement : MonoBehaviour
     
     void Start()
     {
-        IsGrounded = GetComponent<isGrounded>();
+        //playerAttack = GetComponent<playerAttack>();
     }
     void Update()
     {
@@ -45,8 +45,20 @@ public class PlayerMovement : MonoBehaviour
             playerMoveentAnimation.SetBool("jump", IsGrounded.IsGrounded);
             rb.velocity = new Vector2(rb.velocity.x, jumpPower);
         }
-       else{playerMoveentAnimation.SetBool("jump", !IsGrounded.IsGrounded);}
-
+        else{playerMoveentAnimation.SetBool("jump", false);}
+        if (Input.GetKeyDown(KeyCode.J))
+        {
+            //normal Attack
+            //playerAttack.attack(this.normalAttack,this.meleeSpeed);
+        }
+        if (Input.GetKeyDown(KeyCode.K))
+        {
+            //skill
+        }
+        if (Input.GetKeyDown(KeyCode.L))
+        {
+            //playerAttack.ultimate(this.playerMoveentAnimation,0,buffType.atkBuff);
+        }
     }
 
     void FixedUpdate()
