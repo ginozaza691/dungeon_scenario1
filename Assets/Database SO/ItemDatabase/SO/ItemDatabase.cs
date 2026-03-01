@@ -38,6 +38,7 @@ public class ItemSO : ScriptableObject
     public string itemDesc;
     public Sprite itemSprite;
     public Itemtype itemType;
+    public SlotType slotType;
 }
 
 [CreateAssetMenu(menuName = "ItemSO/WeaponDataSO")]

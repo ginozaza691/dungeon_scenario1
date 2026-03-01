@@ -12,7 +12,7 @@ public Sprite armoritemSprite;
 public string armoritemDescription;
 public Itemtype armoritemtype;
     //
-[SerializeField] public swordChange swordChange;
+//[SerializeField] public swordChange swordChange;
 [SerializeField] public bool weaponslotInUse;
 [SerializeField] public string weaponitemname;
 public Sprite weaponitemSprite;
@@ -28,7 +28,7 @@ public Itemtype weaponitemtype;
 [SerializeField] public float meleeSpeed;
 
 public inventoryManager inventoryManager;
-public EquipmentSolibray equipmentSolibray;
+//public EquipmentSolibray equipmentSolibray;
 public void weaponplayerEquipment(Sprite itemSprite, string itemName, string itemDescription,Itemtype itemtype)
     {
     weaponitemname = itemName;

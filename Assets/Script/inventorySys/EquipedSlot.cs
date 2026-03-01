@@ -6,13 +6,13 @@ using TMPro;
 using UnityEngine.EventSystems;
 using System;
 
-public class EquipedSlot : MonoBehaviour,IPointerClickHandler
+public class EquipedSlot : MonoBehaviour
 {
-[SerializeField] public swordChange swordChange;
+//[SerializeField] public swordChange swordChange;
 [SerializeField] private Image slotImage;
 private TMP_Text slotName;
 
-[SerializeField] private Itemtype itemtype = new Itemtype();
+[SerializeField] private Itemtype itemtype;
 private Sprite itemSprite;
 private string itemName;
 private string itemDescription;
@@ -23,12 +23,13 @@ private string itemDescription;
 public inventoryManager inventoryManager;
 public playerSwich playerSwich;
 
-public EquipmentSolibray equipmentSolibray;
+//public EquipmentSolibray equipmentSolibray;
 public PlayerStatus player,player1,player2,player3;
+
 private void Start() 
 {
   inventoryManager = GameObject.Find("inventory").GetComponent<inventoryManager>();
-  equipmentSolibray = GameObject.Find("inventory").GetComponent<EquipmentSolibray>();
+  //equipmentSolibray = GameObject.Find("inventory").GetComponent<EquipmentSolibray>();
   playerSwich = GameObject.Find("playerSwitcher").GetComponent<playerSwich>();
     player = GameObject.Find("player").GetComponent<PlayerStatus>();
     player1 = GameObject.Find("player1").GetComponent<PlayerStatus>();
@@ -43,12 +44,12 @@ public void setZero()
 
 public void equipGear(Sprite itemSprite, string itemName, string itemDescription,Itemtype itemtype)
     {
-        if (slotInUse && thisitemisselected)
+        /*if (slotInUse && thisitemisselected)
         {
             uneqiupedGear();
         }
-      this.itemSprite = itemSprite;
-      slotImage.sprite = this.itemSprite;
+      this.itemIcon = itemIcon;
+      slotImage.sprite = this.itemIcon;
       //slotName.enabled = false;
       this.itemName = itemName;
       this.itemDescription = itemDescription;
@@ -60,19 +61,19 @@ public void equipGear(Sprite itemSprite, string itemName, string itemDescription
                 {equipmentSolibray.equipmentSOWeapon[i].EquipItem();
                     if(playerSwich.playerActive == true)
                 {
-                    player.weaponplayerEquipment(itemSprite,itemName,itemDescription,itemtype);
+                    player.weaponplayerEquipment(itemIcon,itemName,itemDescription,itemtype);
                 }
                 else if(playerSwich.player1Active == true)
                 {
-                    player1.weaponplayerEquipment(itemSprite,itemName,itemDescription,itemtype);
+                    player1.weaponplayerEquipment(itemIcon,itemName,itemDescription,itemtype);
                 }
                 else if(playerSwich.player2Active == true)
                 {
-                    player2.weaponplayerEquipment(itemSprite,itemName,itemDescription,itemtype);
+                    player2.weaponplayerEquipment(itemIcon,itemName,itemDescription,itemtype);
                 }
                 else if(playerSwich.player3Active == true)
                 {
-                    player3.weaponplayerEquipment(itemSprite,itemName,itemDescription,itemtype);
+                    player3.weaponplayerEquipment(itemIcon,itemName,itemDescription,itemtype);
                 }
                 } 
             }
@@ -87,25 +88,25 @@ public void equipGear(Sprite itemSprite, string itemName, string itemDescription
                     equipmentSolibray.equipmentSOArmor[i].EquipItem();
                 if(playerSwich.playerActive == true)
                     {
-                        player.armorplayerEquipment(itemSprite,itemName,itemDescription,itemtype);
+                        player.armorplayerEquipment(itemIcon,itemName,itemDescription,itemtype);
                     }
                 else if(playerSwich.player1Active == true)
                     {
-                        player1.armorplayerEquipment(itemSprite,itemName,itemDescription,itemtype);
+                        player1.armorplayerEquipment(itemIcon,itemName,itemDescription,itemtype);
                     }
                 else if(playerSwich.player2Active == true)
                     {
-                        player2.armorplayerEquipment(itemSprite,itemName,itemDescription,itemtype);
+                        player2.armorplayerEquipment(itemIcon,itemName,itemDescription,itemtype);
                     }
                 else if(playerSwich.player3Active == true)
                     {
-                        player3.armorplayerEquipment(itemSprite,itemName,itemDescription,itemtype);
+                        player3.armorplayerEquipment(itemIcon,itemName,itemDescription,itemtype);
                     }
                 } 
                 
         } }
       slotInUse = true;  
-      swordChange.setGFX(itemSprite);
+      swordChange.setGFX(itemIcon);*/
     }
 
     public void OnPointerClick(PointerEventData eventData)
@@ -142,10 +143,10 @@ public void equipGear(Sprite itemSprite, string itemName, string itemDescription
     private void uneqiupedGear()
     {
       inventoryManager.deSelected();
-      inventoryManager.appItem(itemName,1,itemSprite,itemDescription,itemtype);
- /*       this.itemSprite = enptysprite;
+      inventoryManager.appItem(itemName,1,itemSprite,itemDescription,Itemtype.Collectible);
+ /*       this.itemIcon = enptysprite;
         slotImage.sprite = this.enptysprite;
-        slotInUse = false;*/
+        slotInUse = false;
         clearEquipedSlot();
         if (itemtype != Itemtype.armor){
         for (int i = 0;i < equipmentSolibray.equipmentSOWeapon.Length;i++)
@@ -201,7 +202,7 @@ public void equipGear(Sprite itemSprite, string itemName, string itemDescription
                     }
                 }
                 }
-        } 
+        } */
         }
     
     public void clearEquipedSlot()

@@ -1,83 +1,53 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.TextCore.Text;
 
-public class CharacterStatPresenter : MonoBehaviour
+public class CharacterStatPresenter : IDisposable
 {
-    public static CharacterStatPresenter Instance;
-    [SerializeField] private float baseHp;
     private CharacterStatModel characterStatModel; //Model
-    [SerializeField] private CharacterStatView characterStatView; //View
+    private CharacterStatView characterStatView; //View
+    public Action<WeaponSO, ArmorSO> OnLoadEquipmentRequest;
 
-    [SerializeField] private CharacterSO[] characters;
-    [SerializeField] private Transform centerSpawnPoint;
-
-    private void Start()
+    public CharacterStatPresenter(CharacterStatModel model, CharacterStatView view)
     {
-        Instance = this;
-
-        //Define the number of character and its base hp
-        characterStatModel = new(baseHp, characters);
-
-        BindEventAndMethod();
-
-        //Spawn Chatacter
-        characterStatModel.SpawnPlayer(centerSpawnPoint.position);
-
-        //Pan Camera to the main character
-        OnChaSwitchHandler(characterStatModel.currentCha);
-
-        //Set Value of Hp Slider in View
-        characterStatView.SetSliderHpValue(characterStatModel.baseHp);
+        characterStatModel = model;
+        characterStatView = view;
     }
 
-    private void OnDestroy()
+    public void SetupEvent()
     {
         //Model Event
-        characterStatModel.OnCharacterSpawn -= OnCharacterSpawnHandler;
-        characterStatModel.OnStatChange -= OnStatChangeHandler;
-        characterStatModel.OnPlayerDie -= OnPlayerDieHandler;
-
-        //View Event
-        characterStatView.OnChaSwitch -= OnChaSwitchHandler;
-        characterStatView.OnNewChaInstantiate -= OnNewChaInstantiateHandler;
-    }
-
-    private void BindEventAndMethod()
-    {
-        //Model Event
-        characterStatModel.OnCharacterSpawn += OnCharacterSpawnHandler;
         characterStatModel.OnStatChange += OnStatChangeHandler;
         characterStatModel.OnPlayerDie += OnPlayerDieHandler;
+        characterStatModel.OnLoadEquipment += OnLoadEquipmentHandler;
+    }
 
-        //View Event
-        characterStatView.OnChaSwitch += OnChaSwitchHandler;
-        characterStatView.OnNewChaInstantiate += OnNewChaInstantiateHandler;
+    public void Dispose()
+    {
+        //Model Event
+        characterStatModel.OnStatChange -= OnStatChangeHandler;
+        characterStatModel.OnPlayerDie -= OnPlayerDieHandler;
+        characterStatModel.OnLoadEquipment -= OnLoadEquipmentHandler;
+    }
+
+    public void AssignBaseStat(CharacterSO character, GameObject spawnedModel)
+    {
+        characterStatModel.AssignBaseStat(character, spawnedModel);
     }
 
     public void HpChange(float volume, bool isDecrease)
     {
-        //Check if the hp of player below than zero
-        if (characterStatModel.IsPlayerDie() == true) return;
-
-        //Tell Model to change the hp
         characterStatModel.HpChange(volume, isDecrease);
-
+        characterStatModel.IsPlayerDie();
     }
     public void DamageChange(float volume, bool isDecrease)
     {
-        //Check if the hp of player below than zero
-        if (characterStatModel.IsPlayerDie() == true) return;
-
-        //Tell the model to change damage
         characterStatModel.DamageChange(volume, isDecrease);
     }
     public void DefenseChange(float volume, bool isDecrease)
     {
-        //Check if the hp of player below than zero
-        if (characterStatModel.IsPlayerDie() == true) return;
-
-        //Tell The Model to change defense
         characterStatModel.DefenseChange(volume, isDecrease);
     }
 
@@ -96,10 +66,26 @@ public class CharacterStatPresenter : MonoBehaviour
 
     //}
 
+    public void LoadCharacterDataFromSave()
+    {
+        characterStatModel.LoadCharacterDataFromSave();
+    }
+
+    public void ShowSelectCharacterStat(string characterId)
+    {
+        characterStatView.UpdateUI(characterStatModel.GetDataOfSelectCharacter(characterId), characterStatModel.CurrentHp);
+    }
+
+    public void SetSelectedCharacter()
+    {
+        characterStatModel.SetSelectedCharacter();
+    }
+
+
     private void OnStatChangeHandler()
     {
         characterStatView.UpdateUI(characterStatModel.GetDataOfCurrentCharacter(),
-                                   characterStatModel.currentHp);
+                                   characterStatModel.CurrentHp);
     }
 
     private void OnPlayerDieHandler()
@@ -107,34 +93,8 @@ public class CharacterStatPresenter : MonoBehaviour
         //Do something when player is dead (hp <= 0)
     }
 
-    private void OnChaSwitchHandler(int characterId)
+    private void OnLoadEquipmentHandler(WeaponSO weapon, ArmorSO armor)
     {
-        //New Camera Position
-        Transform newCamPos = characterStatModel.SwitchCharacter(characterId);
-        characterStatView.PanCamToCharacter(newCamPos);
-
-        //Load Equipment 
-        InventoryPresenter.Instance.LoadEquipment();
+        OnLoadEquipmentRequest?.Invoke(weapon, armor);
     }
-
-    private void OnCharacterSpawnHandler(GameObject character, Vector2 positionToSpawn, int chaId)
-    {
-        characterStatView.SpawnCharacterModel(character, positionToSpawn, chaId);
-    }
-
-    private void OnNewChaInstantiateHandler(GameObject character, int chaId)
-    {
-        //Tell the model to add new character instantiate
-        characterStatModel.AssignNewChaInstantiate(character, chaId);
-    }
-
-    public ItemSO[] GetEquipmentData()
-    {
-        //return WeaponSO and ArmorSO (both can be null)
-        ItemSO[] item = new ItemSO[2];
-        item[0] = characterStatModel.GetDataOfCurrentCharacter().weaponData;
-        item[1] = characterStatModel.GetDataOfCurrentCharacter().armorData;
-        return item;
-    }
-
 }

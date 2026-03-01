@@ -5,7 +5,7 @@ using UnityEngine.InputSystem;
 
 public class PlayerMovement : MonoBehaviour
 {
-    private playerAttack playerAttack;
+    //private playerAttack playerAttack;
     private float horizontal;
     [SerializeField] public float speed = 8f;
     private float jumpPower = 22f;
@@ -23,7 +23,7 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private Animator playerMoveentAnimation;
     void Start()
     {
-        playerAttack = GetComponent<playerAttack>();
+        //playerAttack = GetComponent<playerAttack>();
     }
     void Update()
     {
@@ -49,7 +49,7 @@ public class PlayerMovement : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.J))
         {
             //normal Attack
-            playerAttack.attack(this.normalAttack,this.meleeSpeed);
+            //playerAttack.attack(this.normalAttack,this.meleeSpeed);
         }
         if (Input.GetKeyDown(KeyCode.K))
         {
@@ -57,7 +57,7 @@ public class PlayerMovement : MonoBehaviour
         }
         if (Input.GetKeyDown(KeyCode.L))
         {
-            playerAttack.ultimate(this.playerMoveentAnimation,0,buffType.atkBuff);
+            //playerAttack.ultimate(this.playerMoveentAnimation,0,buffType.atkBuff);
         }
     }
 

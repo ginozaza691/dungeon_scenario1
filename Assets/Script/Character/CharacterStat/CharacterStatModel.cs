@@ -2,14 +2,16 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Xml.Schema;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.TextCore.Text;
 
+[Serializable]
 public struct CharacterData
 {
-    public GameObject chaModel;
-    public string chaName;
+    public string chaId;
+    public GameObject chaModelInScene;
     public float chaDmg;
     public float chaDfs;
     //public ChaSkill chaSkill;
@@ -18,72 +20,143 @@ public struct CharacterData
     public ArmorSO armorData;
 }
 
+[Serializable]
 public class CharacterStatModel
 {
-    private CharacterData[] characterData; //all character data in the scene
-    public int currentCha; //current playing character (id of character)
-    public float currentHp; //Shared Hp
-    public float baseHp;
+    private List<CharacterData> characterData = new(); //all character dataInModel in the scene
+    public float CurrentHp { get; private set; } //Shared Hp
+    private float baseHp;
+    private ActiveCharacterSO activeCharacterSO;
+    private CharacterData[] saveData;
 
     public Action OnStatChange;
     public Action OnPlayerDie;
-    public Action<GameObject, Vector2, int> OnCharacterSpawn;
+    public Action<WeaponSO, ArmorSO> OnLoadEquipment;
 
-    public CharacterStatModel(float _baseHp, CharacterSO[] characters)
+    public CharacterStatModel(float baseHp, ActiveCharacterSO activeCharacterSO, CharacterData[] saveData)
     {
-        characterData = new CharacterData[characters.Length];
-        currentHp = _baseHp;
-        baseHp = _baseHp;
+        CurrentHp = baseHp;
+        this.baseHp = baseHp;
+        this.activeCharacterSO = activeCharacterSO;
+        this.saveData = saveData;
+    }
 
-        //Assign Data to the character
-        for (int i = 0; i < characterData.Length; i++)
-        {
-            characterData[i].characterSO = characters[i];
-            characterData[i].chaName = characterData[i].characterSO.chaName;
-            characterData[i].chaDmg = characterData[i].characterSO.chaBaseDmg;
-            characterData[i].chaDfs = characterData[i].characterSO.chaBaseDfs;
-            //characterData[i].chaSkill = characterData[i].characterSO.chaSkill;
-            characterData[i].chaModel = characterData[i].characterSO.chaModel;
-            characterData[i].weaponData = null;
-            characterData[i].armorData = null;
+    public void AssignBaseStat(CharacterSO characterSO, GameObject spawnedCha )
+    {
+        CharacterData chaData = new CharacterData();
 
-            //Select the first character to play
-            if (characterData[i].characterSO.chaId == ChaId.King) currentCha = i; 
-        }
+        chaData.chaId = characterData.Count.ToString();
+        chaData.chaModelInScene = spawnedCha;
+        chaData.chaDmg = characterSO.chaBaseDmg;
+        chaData.chaDfs = characterSO.chaBaseDfs;
+        chaData.characterSO = characterSO;
+        chaData.weaponData = null;
+        chaData.armorData = null;
 
-        OnStatChange?.Invoke();
+        characterData.Add(chaData);
+        activeCharacterSO.characterData.Add(chaData);
     }
 
     public void HpChange(float volume, bool isDecrease)
     {
-        if (isDecrease == true) currentHp -= volume;
-        else currentHp += volume;
+        if (IsPlayerDie() == true) return;
 
-        if (currentHp > baseHp) currentHp = baseHp;
+        if (isDecrease == true) CurrentHp -= volume;
+        else CurrentHp += volume;
+
+        if (CurrentHp > baseHp) CurrentHp = baseHp;
         OnStatChange?.Invoke();
     }
+
     public void DamageChange(float volume, bool isDecrease)
     {
-        if(isDecrease == true) characterData[currentCha].chaDmg -= volume;
-        else characterData[currentCha].chaDmg += volume;
+        //Update value in both model and ActiveCharacterSO
+
+        int indexDataInModel = characterData.IndexOf(activeCharacterSO.GetDataFromId(activeCharacterSO.CurrentChaId));
+        int indexDataInContainer = activeCharacterSO.characterData.IndexOf(activeCharacterSO.GetDataFromId(activeCharacterSO.CurrentChaId));
+
+        CharacterData dataInModel = characterData[indexDataInModel];
+        CharacterData dataInContainer = activeCharacterSO.GetDataFromId(activeCharacterSO.CurrentChaId);
+
+        if (isDecrease == true)
+        {
+            float newDmg = dataInModel.chaDmg - volume;
+            dataInModel.chaDmg = newDmg;
+            dataInContainer.chaDmg = newDmg;
+        }
+        else 
+        {
+            float newDmg = dataInModel.chaDmg + volume;
+            dataInModel.chaDmg = newDmg;
+            dataInContainer.chaDmg = newDmg;
+        }
+
+        characterData[indexDataInModel] = dataInModel;
+        activeCharacterSO.characterData[indexDataInContainer] = dataInContainer;
+
         OnStatChange?.Invoke();
     }
 
     public void DefenseChange( float volume, bool isDecrease)
     {
-        if (isDecrease == true) characterData[currentCha].chaDfs -= volume;
-        else characterData[currentCha].chaDfs += volume;
+        int indexDataInModel = characterData.IndexOf(activeCharacterSO.GetDataFromId(activeCharacterSO.CurrentChaId));
+        int indexDataInContainer = activeCharacterSO.characterData.IndexOf(activeCharacterSO.GetDataFromId(activeCharacterSO.CurrentChaId));
+
+        CharacterData dataInModel = characterData[indexDataInModel];
+        CharacterData dataInContainer = activeCharacterSO.GetDataFromId(activeCharacterSO.CurrentChaId);
+
+        if (isDecrease == true)
+        {
+            float newDfs = dataInModel.chaDfs - volume;
+            dataInModel.chaDfs = newDfs;
+            dataInContainer.chaDfs = newDfs;
+        }
+
+        else 
+        {
+            float newDfs = dataInModel.chaDfs + volume;
+            dataInModel.chaDfs = newDfs;
+            dataInContainer.chaDfs = newDfs;
+        }
+
+        characterData[indexDataInModel] = dataInModel;
+        activeCharacterSO.characterData[indexDataInContainer] = dataInContainer;
+
         OnStatChange?.Invoke();
     }
 
     public void WeaponChange(WeaponSO weapon)
     {
-        characterData[currentCha].weaponData = weapon;
+        int indexDataInModel = characterData.IndexOf(activeCharacterSO.GetDataFromId(activeCharacterSO.CurrentChaId));
+        int indexDataInContainer = activeCharacterSO.characterData.IndexOf(activeCharacterSO.GetDataFromId(activeCharacterSO.CurrentChaId));
+
+        CharacterData dataInModel = characterData[indexDataInModel];
+        CharacterData dataInContainer = activeCharacterSO.GetDataFromId(activeCharacterSO.CurrentChaId);
+
+        dataInModel.weaponData = weapon;
+        dataInContainer.weaponData = weapon;
+
+        characterData[indexDataInModel] = dataInModel;
+        activeCharacterSO.characterData[indexDataInContainer] = dataInContainer;
+
+        OnStatChange?.Invoke();
     }
 
     public void ArmorChange(ArmorSO armor)
     {
-        characterData[currentCha].armorData = armor;
+        int indexDataInModel = characterData.IndexOf(activeCharacterSO.GetDataFromId(activeCharacterSO.CurrentChaId));
+        int indexDataInContainer = activeCharacterSO.characterData.IndexOf(activeCharacterSO.GetDataFromId(activeCharacterSO.CurrentChaId));
+
+        CharacterData dataInModel = characterData[indexDataInModel];
+        CharacterData dataInContainer = activeCharacterSO.GetDataFromId(activeCharacterSO.CurrentChaId);
+
+        dataInModel.armorData = armor;
+        dataInContainer.armorData = armor;
+
+        characterData[indexDataInModel] = dataInModel;
+        activeCharacterSO.characterData[indexDataInContainer] = dataInContainer;
+
+        OnStatChange?.Invoke();
     }
 
     //public void SkillChange(ChaSkill skill)
@@ -91,49 +164,11 @@ public class CharacterStatModel
 
     //}
 
-    public Transform SwitchCharacter(int characterId)
-    {
-        Transform camPos = characterData[currentCha].chaModel.transform;
-
-        //if try to select the unavailable character
-        if (characterId > characterData.Length - 1) return camPos; // camera position = same character position
-        else
-        {
-            //New Selected Character
-            currentCha = characterId;
-
-            //Find the new Position for camera
-            //new camera position = character position
-            camPos = characterData[characterId].chaModel.transform;
-
-            //Make the stat ui update
-            OnStatChange?.Invoke();
-        }
-
-        return camPos; //return the new position of camera
-    }
-
-    public void SpawnPlayer(Vector2 center)
-    {
-        Vector2 originPos = center;
-
-        //Spawn left to right
-        for(int i = 0; i < characterData.Length; i++)
-        {
-            originPos.x += i;
-            OnCharacterSpawn?.Invoke(characterData[i].chaModel, originPos, i);
-        }
-    }
-
-    public void AssignNewChaInstantiate(GameObject character , int chaId)
-    {
-        characterData[chaId].chaModel = character;
-    }
 
     public bool IsPlayerDie()
     {
         bool isDie = false;
-        if (currentHp <= 0)
+        if (CurrentHp <= 0)
         {
             isDie = true;
             OnPlayerDie?.Invoke();
@@ -143,6 +178,50 @@ public class CharacterStatModel
 
     public CharacterData GetDataOfCurrentCharacter()
     {
-        return characterData[currentCha];
+        return activeCharacterSO.GetDataFromId(activeCharacterSO.CurrentChaId);
+    }
+
+    public CharacterData GetDataOfSelectCharacter(string characterId)
+    {
+        return activeCharacterSO.GetDataFromId(characterId);
+    }
+
+    public void SetSelectedCharacter()
+    {
+        for(int i = 0; i < characterData.Count; i++)
+        {
+            if (characterData[i].chaId == activeCharacterSO.CurrentChaId) characterData[i].chaModelInScene.GetComponentInChildren<PlayerMovement>().enabled = true;
+            else characterData[i].chaModelInScene.GetComponentInChildren<PlayerMovement>().enabled = false;
+        }
+
+        //Load Equipment of the switching character
+        CharacterData currentCharacter = activeCharacterSO.GetDataFromId(activeCharacterSO.CurrentChaId);
+        OnLoadEquipment?.Invoke(currentCharacter.weaponData, currentCharacter.armorData);
+
+        //Update UI
+        OnStatChange?.Invoke();
+    }
+
+    public void LoadCharacterDataFromSave()
+    {
+        for (int i = 0; i < saveData.Length; ++i)
+        {
+            string idToSearch = saveData[i].chaId;
+            if(characterData.Find(data => data.chaId == idToSearch).chaId == idToSearch)
+            {
+                CharacterData dataInModel = characterData[i];
+                dataInModel.weaponData = saveData[i].weaponData;
+                dataInModel.armorData = saveData[i].armorData;
+
+                characterData[i] = dataInModel;            
+            }
+
+            //Make Save Equipment show in UI of current character
+            CharacterData currentCharacter = activeCharacterSO.GetDataFromId(activeCharacterSO.CurrentChaId);
+            OnLoadEquipment?.Invoke(currentCharacter.weaponData, currentCharacter.armorData);
+
+            //Update UI
+            OnStatChange?.Invoke();
+        }
     }
 }
