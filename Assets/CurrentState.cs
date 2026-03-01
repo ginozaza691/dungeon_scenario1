@@ -24,11 +24,11 @@ public class CurrentState : MonoBehaviour
     void Update()
     {
         Target = TargetFinder.Target;
-        if (Target && playerAutoplay.AttackRange > Target.transform.position.x - playerAutoplay.rb.position.x)
+        if (Target && playerAutoplay.AttackRange < Target.transform.position.x - playerAutoplay.rb.position.x)
         {
             botPlayerState = BotPlayerState.moving;
         }
-        else if(playerAutoplay.AttackRange <= Target.transform.position.x - playerAutoplay.rb.position.x)
+        else if(Target&&playerAutoplay.AttackRange >= Target.transform.position.x - playerAutoplay.rb.position.x)
         {
             botPlayerState = BotPlayerState.attacking;
         }
