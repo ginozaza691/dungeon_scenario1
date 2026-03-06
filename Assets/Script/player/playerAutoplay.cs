@@ -20,7 +20,7 @@ bool lastLeaderJump;
 public float fireRate;
 public float nextFireTime;
 public Transform target;
-public SpriteRenderer srd;
+public GameObject srd;
 [SerializeField] public Rigidbody2D rb;
 public float lineofsite;
 public bool isLeader;
@@ -30,17 +30,19 @@ public GameObject bulletParent;
 public playerSwich playerSwich;
 public float jumpPower;
 public float forwardJumpBoost;
-
+float baseScaleX; 
+public bool IsFacingRight => visualRoot.localScale.x > 0;
 [SerializeField] private Transform groundCheck;
 [SerializeField] private Transform groundAheadCheck;
 [SerializeField] private LayerMask groundLayer;
 [SerializeField] float offsetX = 0.6f;
-[SerializeField]float stopDistance = 0.1f;
+[SerializeField] float stopDistance = 0.1f;
 [SerializeField] AIPath aIPath;
-
+public Transform GetVisualRoot() => visualRoot;
 void Start()
 
 {
+    baseScaleX = Mathf.Abs(visualRoot.localScale.x);
     PlayerAttack = GetComponent<playerAttack>();
     aIPath = GetComponentInChildren<AIPath>();
     State = GetComponent<CurrentState>();
@@ -49,10 +51,7 @@ void Start()
 }
     void FixedUpdate()
 {
-    if (isLeader)
-        {
-            State.ChangeState(BotPlayerState.playingcharecter);
-        }
+
     switch (State.botPlayerState)
     {
         case BotPlayerState.Idle:
@@ -83,10 +82,24 @@ void Start()
     }
 
     private void AttackingState()
+{
+    aIPath.enabled = true;
+    LookAtTarget(); 
+    if (PlayerAttack != null)
     {
-        aIPath.enabled = true;
         PlayerAttack.attack(PlayerAttack.attkanimator, PlayerAttack.meleeSpeed);
+        if(PlayerAttack.skilluse.CanUseSkill())
+       {
+       PlayerAttack.skill(PlayerAttack.attkanimator,buffType.normalAttack);
+       PlayerAttack.skilluse.useskill();
+       }
+        if (PlayerAttack.canuseUltimate())
+        {
+        Debug.Log(name+"ultimata");
+        PlayerAttack.ultimate(PlayerAttack.attkanimator,PlayerAttack.ultimatedmg,buffType.normalAttack);
+        }
     }
+}
 
     private void MovingState()
     {
@@ -111,11 +124,14 @@ void Start()
         else
         return false;
     }
-    void SetFacing(bool faceRight)
+public void SetFacing(bool faceRight)
 {
-    Vector3 scale = visualRoot.localScale;
-    scale.x = Mathf.Abs(scale.x) * (faceRight ? 1 : -1);
-    visualRoot.localScale = scale;
+
+    visualRoot.localScale = new Vector3(
+        faceRight ? baseScaleX : -baseScaleX,
+        visualRoot.localScale.y,
+        visualRoot.localScale.z
+    );
 }
 
 
@@ -172,8 +188,20 @@ void IdleState()
         rb.velocity = new Vector2(0, rb.velocity.y);
     }
 
-    SetFacing(frame.faceRight);
-    FlipCheckPoint(frame.faceRight ? 1 : -1);
+    bool faceRight;
+if (State.Target != null)
+{
+    float dirToTarget = State.Target.transform.position.x - rb.position.x;
+    faceRight = dirToTarget > 0;
+}
+else
+{
+    faceRight = frame.faceRight;
+}
+
+SetFacing(faceRight);
+FlipCheckPoint(faceRight ? 1 : -1);
+
 
     if (frame.isJumping && !lastLeaderJump && IsGrounded())
     {
@@ -184,5 +212,11 @@ void IdleState()
     animator.SetBool("walking", rb.velocity.x != 0);
 
     lastLeaderJump = frame.isJumping;
+}
+private void LookAtTarget()
+{
+    if (target == null) return;
+    bool targetIsRight = target.position.x > transform.position.x;
+    SetFacing(targetIsRight);
 }
 }

@@ -6,11 +6,13 @@ using UnityEngine;
 public class EnemyFollowPlayer : MonoBehaviour
 {
   public  Animator animator;
+public bool getTargeted;
 public float speed;
 public float maxDistance;
 public float minDistance;
 public float fireRate;
 public float nextFireTime;
+public float AttackRange;
 public Transform target;
 public SpriteRenderer srd;
 [SerializeField] public Rigidbody2D rb;
@@ -18,7 +20,7 @@ public float lineofsite;
 public float shootingRange;
 public GameObject bullet;
 public GameObject bulletParent;
-public playerSwich playerSwich;
+public MonsterTargetFinder targetFinder;
 public float jumpPower;
     public float forwardJumpBoost;
     [SerializeField] private float groundAheadDistance;
@@ -30,12 +32,13 @@ public float jumpPower;
 void Start()
     {
         rb.freezeRotation = true;
-        target = playerSwich.cameraTarget;
+        targetFinder = gameObject.GetComponent<MonsterTargetFinder>();
     }
 
     void FixedUpdate()
     {
-        target = playerSwich.cameraTarget;
+        if(targetFinder.Target == null) return;
+        target = targetFinder.Target.transform;
         if (target == null) return;
 
 
@@ -119,7 +122,7 @@ void FlipCheckPoint(float dir)
     // ===================== GROUND =====================
     bool IsGrounded()
     {
-        return !Physics2D.OverlapCircle(groundCheck.position, 0.2f, groundLayer);
+        return Physics2D.OverlapCircle(groundCheck.position, 0.2f, groundLayer);
     }
 
     bool IsLedgeAhead()
@@ -144,6 +147,8 @@ void FlipCheckPoint(float dir)
                 groundAheadCheck.position,
                 groundAheadCheck.position + Vector3.down * groundAheadDistance
             );
+            Gizmos.color = Color.red;
+            Gizmos.DrawWireSphere(transform.position,AttackRange);
         }
     }
 
@@ -151,6 +156,7 @@ void FlipCheckPoint(float dir)
     {
         Gizmos.color = Color.green;
         Gizmos.DrawWireSphere(transform.position, shootingRange);
+        Gizmos.color = Color.yellow;
         Gizmos.DrawWireSphere(transform.position, maxDistance);
         Gizmos.DrawWireSphere(transform.position, minDistance);
         Gizmos.DrawWireSphere(transform.position, lineofsite);

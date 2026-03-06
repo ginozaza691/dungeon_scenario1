@@ -12,6 +12,9 @@ public class playerAttack : MonoBehaviour
     public float playerbasedamage;
     public Collider2D swordCollider2D;
     public skilluse skilluse;
+    public float ultimatedmg;
+    private float ultimatelastSkillTime;
+    public float ultimateCoolDown;
     private isGrounded IsGrounded;
     private void Start() {
         IsGrounded = GetComponent<isGrounded>();
@@ -19,15 +22,15 @@ public class playerAttack : MonoBehaviour
     }
     void Update()
     {
-       ttime = Time.deltaTime;
-       timeUntilMelee -= this.ttime;
+       if (timeUntilMelee > 0f)
+        timeUntilMelee -= Time.deltaTime;
         if (Input.GetKeyDown(KeyCode.J) && currentState.botPlayerState == BotPlayerState.playingcharecter)
         {
         attack(this.attkanimator,this.meleeSpeed);
         }
         if (Input.GetKeyDown(KeyCode.K) && currentState.botPlayerState == BotPlayerState.playingcharecter)
         {
-            //skill
+            skill(this.attkanimator,buffType.normalAttack);
             skilluse.useskill();
         }
         if (Input.GetKeyDown(KeyCode.L) && currentState.botPlayerState == BotPlayerState.playingcharecter)
@@ -59,7 +62,7 @@ public class playerAttack : MonoBehaviour
         }
 
     }
-    public void skill(Animator ani,float dmg,buffType buffType)
+    public void skill(Animator ani,buffType buffType)
     {
         ani.SetTrigger("skill");
     }
@@ -67,7 +70,11 @@ public class playerAttack : MonoBehaviour
     {
 
     ani.SetTrigger("ultimate");
-
+    ultimatelastSkillTime = Time.time;
+    }
+    public bool canuseUltimate()
+    {
+        return Time.time >= ultimatelastSkillTime + ultimateCoolDown;
     }
 
 }

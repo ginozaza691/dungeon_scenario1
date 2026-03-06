@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -10,23 +11,55 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] public float speed = 8f;
     public float jumpPower = 15f;
     private bool isFacingRight = true;
-
-    private isGrounded IsGrounded;
-    private InputActionReference jump;
+    [SerializeField] private Transform visualRoot;
+    public bool IsFacingRight => isFacingRight;
+      
+    [SerializeField]private isGrounded IsGrounded;
+    [SerializeField]private CurrentState State;
 
     [SerializeField] private Rigidbody2D rb;
     [SerializeField] private Transform groundCheck;
     [SerializeField] private LayerMask groundLayer;
     [SerializeField] private LayerMask entityLayer;
     public Animator playerMoveentAnimation;
-    
+    float baseScaleX;
+    public Transform GetVisualRoot() => visualRoot;
     void Start()
     {
-        //playerAttack = GetComponent<playerAttack>();
+        IsGrounded= GetComponent<isGrounded>();
+        baseScaleX = Mathf.Abs(visualRoot.localScale.x);
+        State = GetComponent<CurrentState>();
     }
     void Update()
     {
-        if (Input.GetAxis("Horizontal") != 0)
+        switch (State.botPlayerState)
+    {
+        case BotPlayerState.Idle:
+//            IdleState();
+            break;
+
+        case BotPlayerState.ready:
+            //ReadyState();
+            break;
+
+        case BotPlayerState.moving:
+         //   MovingState();
+            break;
+
+        case BotPlayerState.attacking:
+          //  AttackingState();
+            break;
+
+        case BotPlayerState.playingcharecter:
+            PlayingCharacterState();
+            break;
+    }
+      
+    }
+
+    private void PlayingCharacterState()
+    {
+          if (Input.GetAxis("Horizontal") != 0)
         {
             playerMoveentAnimation.SetBool("walking", true);
             horizontal = Input.GetAxis("Horizontal");
@@ -39,7 +72,7 @@ public class PlayerMovement : MonoBehaviour
         }
         Flip();
 
-        if (Input.GetButtonDown("Jump") == true && IsGrounded.IsGrounded)
+        if (Input.GetKeyDown(KeyCode.Space) == true && IsGrounded.IsGrounded)
         {
             
             playerMoveentAnimation.SetBool("jump", IsGrounded.IsGrounded);
@@ -61,18 +94,38 @@ public class PlayerMovement : MonoBehaviour
         }
     }
 
+    private void AttackingState()
+    {
+        throw new NotImplementedException();
+    }
+
+    private void MovingState()
+    {
+        throw new NotImplementedException();
+    }
+
+    private void IdleState()
+    {
+        throw new NotImplementedException();
+    }
+
     void FixedUpdate()
     {
-        rb.velocity = new Vector2(horizontal * speed, rb.velocity.y);
+        switch (this.State.botPlayerState){
+        case BotPlayerState.playingcharecter:
+           rb.velocity = new Vector2(horizontal * speed, rb.velocity.y);
+            break;
+        }
+        
     }
     private void Flip()
+{
+    if (isFacingRight && horizontal < 0f || !isFacingRight && horizontal > 0f)
     {
-        if (isFacingRight && horizontal < 0f || !isFacingRight && horizontal > 0f)
-        {
-            isFacingRight = !isFacingRight;
-            Vector3 localScale = transform.localScale;
-            localScale.x *= -1f;
-            transform.localScale = localScale;
-        }
+        isFacingRight = !isFacingRight;
+        Vector3 scale = visualRoot.localScale;
+        scale.x = Mathf.Abs(scale.x) * (isFacingRight ? 1 : -1);
+        visualRoot.localScale = scale;
     }
+}
 }

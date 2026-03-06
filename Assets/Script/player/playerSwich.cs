@@ -20,10 +20,6 @@ public class playerSwich : MonoBehaviour
     public GameObject player1;
     public GameObject player2;
     public GameObject player3;
-    public PlayerMovement playerMovement;
-    public PlayerMovement playerMovement1;
-    public PlayerMovement playerMovement2;
-    public PlayerMovement playerMovement3;
     public playerAttack playerAttack, playerAttack1, playerAttack2, playerAttack3;
     public Transform playerTranform,playerTranform1,playerTranform2,playerTranform3;
     public EnemyFollowPlayer enemyFollowPlayer;
@@ -39,10 +35,6 @@ void Start() {
     player1 = partyMembers[1];
     player2 = partyMembers[2];
     player3 = partyMembers[3];
-    playerMovement = player.GetComponent<PlayerMovement>();
-    playerMovement1 = player1.GetComponent<PlayerMovement>();
-    playerMovement2 = player2.GetComponent<PlayerMovement>();
-    playerMovement3 = player3.GetComponent<PlayerMovement>();
     playerAttack = player.GetComponent<playerAttack>();
     playerAttack1 = player1.GetComponent<playerAttack>();
     playerAttack2 = player2.GetComponent<playerAttack>();
@@ -51,10 +43,6 @@ void Start() {
     playerTranform1 = player1.GetComponent<Transform>();
     playerTranform2 = player2.GetComponent<Transform>();
     playerTranform3 = player3.GetComponent<Transform>();
-            playerMovement.enabled = true;
-            playerMovement1.enabled = false;
-            playerMovement2.enabled = false;
-            playerMovement3.enabled = false;
             cameraTarget = playerTranform.transform;
             Target1.Follow = cameraTarget;
             SetLeader(CurrentLeader); 
@@ -69,10 +57,6 @@ keboradcheck();
 
         if (playerActive == false)
         {
-            playerMovement.enabled = true;
-            playerMovement1.enabled = false;
-            playerMovement2.enabled = false;
-            playerMovement3.enabled = false;
 
             playerActive = true;
             player1Active = false;
@@ -92,10 +76,6 @@ keboradcheck();
         if (player1Active == false)
         {
 
-            playerMovement.enabled = false;
-            playerMovement1.enabled = true;
-            playerMovement2.enabled = false;
-            playerMovement3.enabled = false;
 
             playerActive = false;
             player1Active = true;
@@ -114,10 +94,7 @@ cameraTarget = playerTranform1.transform;
         if (player2Active == false)
         {
             
-            playerMovement.enabled = false;
-            playerMovement1.enabled = false;
-            playerMovement2.enabled = true;
-            playerMovement3.enabled = false;
+ 
 
             playerActive = false;
             player1Active = false;
@@ -136,10 +113,7 @@ cameraTarget = playerTranform1.transform;
         if (player3Active == false)
         {
 
-            playerMovement.enabled = false;
-            playerMovement1.enabled = false;
-            playerMovement2.enabled = false;
-            playerMovement3.enabled = true;
+
 
             playerActive = false;
             player1Active = false;
@@ -153,14 +127,19 @@ cameraTarget = playerTranform1.transform;
             
         }
     }    
- public void SwitchLeader(int newIndex)
-    {
-        if (newIndex < 0 || newIndex >= partyMembers.Count)
-            return;
+public void SwitchLeader(int newIndex)
+{
+    if (newIndex < 0 || newIndex >= partyMembers.Count)
+        return;
 
-        leaderIndex = newIndex;
-        SetLeader(CurrentLeader);
-    }
+    Transform oldLeader = CurrentLeader;
+
+    leaderIndex = newIndex;
+
+    Transform newLeader = CurrentLeader;
+
+    SetLeader(newLeader);
+}
         void SetLeader(Transform newLeader)
     {
         // delet all old history 

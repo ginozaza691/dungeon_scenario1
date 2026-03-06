@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using Pathfinding;
@@ -5,12 +6,14 @@ using UnityEngine;
 
 public class TargetFinder : MonoBehaviour
 {
+    public bool Callback;
     public GameObject Target;
     public float radius;
     [SerializeField]LayerMask entityLayer;
     public Transform gfx;
+    public String Tag = "Enemy";
     playerAutoplay playerAutoplay;
-    AIDestinationSetter aIDestinationSetter;
+    [SerializeField]AIDestinationSetter aIDestinationSetter;
 
         private void Start() 
     {
@@ -21,22 +24,71 @@ public class TargetFinder : MonoBehaviour
         
     }
     void Update()
-    {Collider2D hit = Physics2D.OverlapCircle(gfx.position,radius,entityLayer);
-if (hit != null && hit.CompareTag("Enemy"))
 {
-    Target = hit.gameObject;
-    aIDestinationSetter.target = Target.transform;
-}
-else if(hit == null)
-{
-    Target = null;
-    aIDestinationSetter.target = null;
-}
-    }
-    void OnDrawGizmosSelected()
+
+    if (Input.GetKeyDown(KeyCode.F))
     {
-        Gizmos.color = Color.green;
-        Gizmos.DrawWireSphere(gfx.position,radius);
+        Callback = !Callback;
+
+        if (Callback)
+        {
+            ClearCurrentTarget();
+        }
     }
 
+
+    if (Callback || playerAutoplay.isLeader)
+    {
+        return; 
+    }
+
+
+    if (Target == null)
+    {
+        FindNewTarget();
+    }
 }
+
+
+private void ClearCurrentTarget()
+{
+    if (Target != null)
+    {
+
+        if (Target.TryGetComponent(out EnemyFollowPlayer enemy))
+        {
+            enemy.getTargeted = false;
+        }
+    }
+
+    Target = null;
+    if (aIDestinationSetter != null)
+    {
+        aIDestinationSetter.target = null;
+    }
+}
+
+
+private void FindNewTarget()
+{
+    Collider2D[] hits = Physics2D.OverlapCircleAll(gfx.position, radius, entityLayer);
+
+    foreach (var hit in hits)
+    {
+        if (!hit.CompareTag(Tag)) continue;
+
+        if (hit.TryGetComponent(out EnemyFollowPlayer enemy))
+        {
+       
+            if (!enemy.getTargeted)
+            {
+                Target = hit.gameObject;
+                aIDestinationSetter.target = Target.transform;
+                enemy.getTargeted = true;
+                break; 
+            }
+        }
+    }
+}
+}
+

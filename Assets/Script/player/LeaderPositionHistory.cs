@@ -18,15 +18,23 @@ public class LeaderPositionHistory : MonoBehaviour
     [SerializeField] Transform visualRoot;
 
     void Awake()
-    {
-        rb = GetComponent<Rigidbody2D>();
+{
+    rb = GetComponent<Rigidbody2D>();
 
-        if (visualRoot == null)
-            visualRoot = transform;
+    if (visualRoot == null)
+    {
+        var move = GetComponent<PlayerMovement>();
+        var auto = GetComponent<playerAutoplay>();
+
+        if (move != null) visualRoot = move.GetVisualRoot();
+        else if (auto != null) visualRoot = auto.GetVisualRoot();
+        else visualRoot = transform;
     }
+}
 
     void FixedUpdate()
     {
+        
         if (rb == null) return;
 
         LeaderFrame frame = new LeaderFrame

@@ -12,6 +12,7 @@ public Animator animator;
     public float skillRange;
     public float Yoffset;
     public float Xoffset;
+    public float rotation;
     // private GameObject greenParticles;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -25,7 +26,7 @@ public Animator animator;
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-                if (collision.TryGetComponent(out MonsterHealthBar monsterHealth))
+        if (collision.TryGetComponent(out MonsterHealthBar monsterHealth))
         {
             monsterHealth.takingDamage(rocketDamage);
         }
@@ -34,5 +35,9 @@ public Animator animator;
     {
         Gizmos.color = Color.yellow;
         Gizmos.DrawWireSphere(this.transform.position, skillRange);
+    }
+    void onAnimationEnd()
+    {
+        Destroy(gameObject);
     }
 }
