@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using Cainos.PixelArtPlatformer_VillageProps;
 using JetBrains.Annotations;
 using UnityEngine;
 
@@ -27,26 +28,48 @@ public float jumpPower;
 [SerializeField] private Transform groundCheck;
 [SerializeField] private Transform groundAheadCheck;
 [SerializeField] private LayerMask groundLayer;
+MonsterCurrentState monsterCurrentState;
 [SerializeField] float offsetX = 0.6f;
 
 void Start()
     {
+        monsterCurrentState = GetComponent<MonsterCurrentState>();
         rb.freezeRotation = true;
         targetFinder = gameObject.GetComponent<MonsterTargetFinder>();
     }
 
-    void FixedUpdate()
+void FixedUpdate()
     {
+
+switch (monsterCurrentState.monsterBotPlayerState)
+        { 
+            default:
+            case MonsterBotPlayerState.Idle:
+            idle();
+            break;
+            case MonsterBotPlayerState.moving:
+            moving();
+            break;
+            case MonsterBotPlayerState.attacking:
+            attacking();
+            break;
+            
+        }
+        
+    }
+    void idle()
+    {
+        
+    }
+    void moving()
+    {
+        
         if(targetFinder.Target == null) return;
         target = targetFinder.Target.transform;
-        if (target == null) return;
-
-
-        float dir = target.position.x - rb.position.x;
+        float dir = target.transform.position.x - rb.position.x;
         float moveDir = Mathf.Sign(dir);
         float dist = Mathf.Abs(dir);
-        
-
+        if (target == null) return;
         // ----- MOVE -----
         if (dist > maxDistance && dist < lineofsite)
         {
@@ -90,13 +113,22 @@ void FlipCheckPoint(float dir)
             Jump(moveDir);
         }
 
+    }
+    void attacking()
+    {
+        float dir = target.position.x - rb.position.x;
+        float dist = Mathf.Abs(dir);
+        // norattack
+        
+        // skill attck
+        //ultimateattack
         // ----- FIRE -----
         if(bullet != null && bulletParent != null){
         if (dist <= shootingRange && Time.time > nextFireTime && dist < lineofsite)
         {
-            
             Fire();
-        }}
+        }
+        }
     }
 
     // ===================== JUMP =====================

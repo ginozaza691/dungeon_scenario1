@@ -10,7 +10,7 @@ public string sannem;
     void Start()
     {
         Scene scene = SceneManager.GetActiveScene();
-        if(scene.name == "level1-1")
+        if(scene.name == sannem)
         {
             ui.SetActive(true);
         }

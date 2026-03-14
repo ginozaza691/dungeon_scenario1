@@ -13,20 +13,26 @@ public enum MonsterBotPlayerState
 
 public class MonsterCurrentState : MonoBehaviour
 {
-   [SerializeField] AIPath aIPath;
-   [SerializeField] EnemyFollowPlayer playerAutoplay;
+   //[SerializeField] AIPath aIPath;
+   [SerializeField] EnemyFollowPlayer enemyFollowPlayer;
     ABPath ai;
     [SerializeField] public MonsterBotPlayerState monsterBotPlayerState;
     public GameObject Target;
     [SerializeField] MonsterTargetFinder TargetFinder;
+    void Start()
+    {
+        TargetFinder = GetComponent<MonsterTargetFinder>();
+        enemyFollowPlayer = GetComponent<EnemyFollowPlayer>();
+    }
     void Update()
     {
         Target = TargetFinder.Target;
+        
     if (Target != null)
     {
-        float distance = Mathf.Abs(Target.transform.position.x - playerAutoplay.rb.position.x);
+        float distance = Mathf.Abs(Target.transform.position.x - enemyFollowPlayer.rb.position.x);
 
-        if (distance > playerAutoplay.AttackRange)
+        if (distance > enemyFollowPlayer.AttackRange)
             monsterBotPlayerState = MonsterBotPlayerState.moving;
         else
             monsterBotPlayerState = MonsterBotPlayerState.attacking;

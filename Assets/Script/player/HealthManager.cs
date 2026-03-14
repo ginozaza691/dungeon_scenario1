@@ -10,6 +10,8 @@ public class HealthManager : MonoBehaviour
     public RectTransform health;
     public RectTransform border;
     public Image healthBar;
+    public Image subhealth;
+    [SerializeField] float lerpSpeed;
     public float healthAmount;
     public float maxHealth;
     private void Start() {
@@ -32,6 +34,10 @@ public class HealthManager : MonoBehaviour
             maxHealth+=100;
             healthAmount = maxHealth;
             maxHealthUpdate();
+        }
+        if (subhealth.fillAmount > healthBar.fillAmount)
+        {
+            subhealth.fillAmount = Mathf.Lerp(subhealth.fillAmount, healthBar.fillAmount, Time.deltaTime * lerpSpeed);
         }
     }
     public void takingDamage(float damage)

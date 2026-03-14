@@ -10,7 +10,7 @@ public enum Stateplayer
 
 public class playerSwich : MonoBehaviour
 {
-    public allplayer allplayer;
+    public Transform allplayer;
     public List<GameObject> partyMembers;
     public Transform CurrentLeader => partyMembers[leaderIndex].transform;
     public int leaderIndex;
@@ -22,19 +22,33 @@ public class playerSwich : MonoBehaviour
     public GameObject player3;
     public playerAttack playerAttack, playerAttack1, playerAttack2, playerAttack3;
     public Transform playerTranform,playerTranform1,playerTranform2,playerTranform3;
-    public EnemyFollowPlayer enemyFollowPlayer;
+
     private Stateplayer state;
 
     public bool playerActive = true;
     public bool player1Active = false;
     public bool player2Active = false;
     public bool player3Active = false;
+    void Awake()
+    {
+       allplayer = GameObject.Find("allPlayer").GetComponent<Transform>();
+        if (allplayer)
+        {
+         foreach(Transform child in allplayer)
+            {
+                partyMembers.Add(child.gameObject);
+            }   
+        }
+       
+    }
 
-void Start() {
+    void Start() {
+    
     player = partyMembers[0];
     player1 = partyMembers[1];
     player2 = partyMembers[2];
-    player3 = partyMembers[3];
+    player3 = partyMembers[3]; 
+    player.AddComponent<LeaderPositionHistory>();
     playerAttack = player.GetComponent<playerAttack>();
     playerAttack1 = player1.GetComponent<playerAttack>();
     playerAttack2 = player2.GetComponent<playerAttack>();
@@ -57,15 +71,11 @@ keboradcheck();
 
         if (playerActive == false)
         {
-
             playerActive = true;
             player1Active = false;
             player2Active = false;
             player3Active = false;
-            
 
-          
-            
             cameraTarget = playerTranform.transform;
             Target1.Follow = cameraTarget;
             
@@ -94,14 +104,10 @@ cameraTarget = playerTranform1.transform;
         if (player2Active == false)
         {
             
- 
-
             playerActive = false;
             player1Active = false;
             player2Active = true;
             player3Active = false;
-
-
 
             cameraTarget = playerTranform2.transform;
             Target1.Follow = cameraTarget;
@@ -112,15 +118,10 @@ cameraTarget = playerTranform1.transform;
     {
         if (player3Active == false)
         {
-
-
-
             playerActive = false;
             player1Active = false;
             player2Active = false;
             player3Active = true;
-
-
 
             cameraTarget = playerTranform3.transform;
             Target1.Follow = cameraTarget;

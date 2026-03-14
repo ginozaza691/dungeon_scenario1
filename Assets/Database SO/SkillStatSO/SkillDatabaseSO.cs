@@ -6,8 +6,7 @@ using UnityEngine;
 public class SkillDatabaseSO : ScriptableObject
 {
    public string skillName;
-   public float skillHP;
-   public float skillDamge;
-   public float skillDefense;
-   public Animator skillAnimator;
+   public Sprite skillIcon;
+   public GameObject skillObj;
+   public bool ultimate;
 }

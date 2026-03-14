@@ -25,7 +25,10 @@ public class TargetFinder : MonoBehaviour
     }
     void Update()
 {
-
+        if (playerAutoplay.outOfRange())
+        {
+            ClearCurrentTarget();
+        }
     if (Input.GetKeyDown(KeyCode.F))
     {
         Callback = !Callback;

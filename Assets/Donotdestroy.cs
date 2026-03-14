@@ -6,7 +6,6 @@ public class Donotdestroy : MonoBehaviour
 {
     private static GameObject[] persitanceObject = new GameObject[100];
     public int objectIndex;   
-    // Start is called before the first frame update
     void Awake()
     {
         if(persitanceObject[objectIndex] == null)

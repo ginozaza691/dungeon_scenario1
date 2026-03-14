@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: afrekingstonelizard
   m_EditorClassIdentifier: 
   monsterName: afrekingstonelizard
-  healthMonster: 10000
+  healthMonster: 5000
   defenseMonster: 100
   damgeMonster: 10
   spriteMonster: {fileID: 21300000, guid: f0777ececf718334d92dbed4330db67f, type: 3}

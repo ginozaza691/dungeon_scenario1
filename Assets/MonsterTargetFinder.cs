@@ -10,18 +10,21 @@ public class MonsterTargetFinder : MonoBehaviour
     public float radius;
     [SerializeField]LayerMask entityLayer;
     public Transform gfx;
-    public String Tag = "Player";
-    private EnemyFollowPlayer enemyFollowPlayer;
+    public string Tag = "Player";
+   [SerializeField]EnemyFollowPlayer enemyFollowPlayer;
     playerAutoplay playerAutoplay;
     [SerializeField]AIDestinationSetter aIDestinationSetter;
-
-        private void Start() 
+    void Awake()
     {
-        gfx = GetComponent<Transform>();
         playerAutoplay = GetComponent<playerAutoplay>();
-        radius = enemyFollowPlayer.lineofsite;
         aIDestinationSetter = GetComponent<AIDestinationSetter>();
-        
+        gfx = GetComponent<Transform>();
+        enemyFollowPlayer = GetComponent<EnemyFollowPlayer>();
+    }
+
+    private void Start() 
+    {
+        radius = enemyFollowPlayer.lineofsite;
     }
     void Update()
     {Collider2D hit = Physics2D.OverlapCircle(gfx.position,radius,entityLayer);

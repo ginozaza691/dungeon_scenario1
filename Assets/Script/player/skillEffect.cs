@@ -29,6 +29,7 @@ public Animator animator;
         if (collision.TryGetComponent(out MonsterHealthBar monsterHealth))
         {
             monsterHealth.takingDamage(rocketDamage);
+            onAnimationEnd1();
         }
     }
     void OnDrawGizmos()
@@ -36,8 +37,8 @@ public Animator animator;
         Gizmos.color = Color.yellow;
         Gizmos.DrawWireSphere(this.transform.position, skillRange);
     }
-    void onAnimationEnd()
+   public void onAnimationEnd1()
     {
-        Destroy(gameObject);
+        Destroy(this.gameObject);
     }
 }

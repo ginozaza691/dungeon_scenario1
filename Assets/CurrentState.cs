@@ -11,28 +11,30 @@ public enum BotPlayerState
     attacking,
     playingcharecter
 }
+public enum skillState
+{
+    cooldown,
+    ready
+}
 
 public class CurrentState : MonoBehaviour
 {
    [SerializeField] AIPath aIPath;
    [SerializeField] playerAutoplay playerAutoplay;
    [SerializeField] PlayerMovement playerMovement;
-    ABPath ai;
-    [SerializeField] public BotPlayerState botPlayerState;
+ public BotPlayerState botPlayerState;
+    public skillState skillState;
     public GameObject Target;
     [SerializeField] TargetFinder TargetFinder;
     void Update()
     {
+    //AutoplayerState
         Target = TargetFinder.Target;
-
-
     if (playerAutoplay.isLeader)
     {
         botPlayerState = BotPlayerState.playingcharecter;
         return;
     }
-
-
     if (Target != null)
     {
         float distance = Mathf.Abs(Target.transform.position.x - playerAutoplay.rb.position.x);
@@ -46,22 +48,15 @@ public class CurrentState : MonoBehaviour
     {
         botPlayerState = BotPlayerState.Idle;
     }
-        switch (botPlayerState)
-        { 
-            default:
-            case BotPlayerState.Idle:
-            break;
-            case BotPlayerState.moving:
-            break;
-            case BotPlayerState.attacking:
-            break;
-            case BotPlayerState.playingcharecter:
-            break;
-           
-        }
+    //skillState
+    
     }
     public void ChangeState(BotPlayerState newState)
 {
     botPlayerState = newState;
+}
+public void ChangeSkillState(skillState newState)
+{
+    skillState = newState;
 }
 }

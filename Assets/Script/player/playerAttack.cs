@@ -4,9 +4,10 @@ using UnityEngine;
 
 public class playerAttack : MonoBehaviour
 {
+    public SkillDatabaseSO Skill;
+    public SkillDatabaseSO Ultimate;
     CurrentState currentState;
     float timeUntilMelee;
-    float ttime;
     [SerializeField] public Animator attkanimator;
      public float meleeSpeed;
     public float playerbasedamage;

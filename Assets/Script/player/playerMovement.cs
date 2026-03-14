@@ -26,6 +26,7 @@ public class PlayerMovement : MonoBehaviour
     public Transform GetVisualRoot() => visualRoot;
     void Start()
     {
+        visualRoot = GetComponent<Transform>();
         IsGrounded= GetComponent<isGrounded>();
         baseScaleX = Mathf.Abs(visualRoot.localScale.x);
         State = GetComponent<CurrentState>();

@@ -5,6 +5,7 @@ using UnityEngine;
 using UnityEngine.Animations;
 using Pathfinding;
 using System;
+using UnityEngine.Analytics;
 
 public class playerAutoplay : MonoBehaviour
 {
@@ -16,7 +17,6 @@ LeaderPositionHistory leaderHistory;
 public float speed;
 bool lastLeaderJump;
 [SerializeField] private Transform visualRoot;
-
 public float fireRate;
 public float nextFireTime;
 public Transform target;
@@ -75,6 +75,40 @@ void Start()
             break;
     }
     }
+    void Update()
+{
+if (outOfRange())
+    {
+        Transform leader = playerSwich.CurrentLeader;
+        TeleportToTarget(leader.position);
+    }
+}
+public bool outOfRange()
+    {
+        if (isLeader || playerSwich == null) return false;
+
+    Transform leader = playerSwich.CurrentLeader;
+    if (leader == null) return false;
+        float distanceToLeader = Vector2.Distance(transform.position, leader.position);
+       return(distanceToLeader > lineofsite);
+    }
+public void TeleportToTarget(Vector3 targetPos)
+{
+
+    rb.velocity = Vector2.zero;
+    
+
+    transform.position = targetPos;
+
+    if (aIPath != null)
+    {
+        aIPath.Teleport(targetPos);
+    }
+    if (leaderHistory != null)
+    {
+        leaderHistory.frames.Clear();
+    }
+}
 
     private void PlayingCharacterState()
     {
@@ -95,7 +129,6 @@ void Start()
        }
         if (PlayerAttack.canuseUltimate())
         {
-        Debug.Log(name+"ultimata");
         PlayerAttack.ultimate(PlayerAttack.attkanimator,PlayerAttack.ultimatedmg,buffType.normalAttack);
         }
     }
@@ -104,6 +137,7 @@ void Start()
     private void MovingState()
     {
         aIPath.enabled = true;
+        LookAtTarget();
     }
 
     // ===================== JUMP =====================
@@ -187,6 +221,10 @@ void IdleState()
     {
         rb.velocity = new Vector2(0, rb.velocity.y);
     }
+    if(dir > lineofsite)
+        {
+            rb.MovePosition(followPos);
+        }
 
     bool faceRight;
 if (State.Target != null)
