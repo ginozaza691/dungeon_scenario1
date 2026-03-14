@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: None
   m_EditorClassIdentifier: 
   skillName: None
-  skillIcon: {fileID: 0}
+  skillIcon: {fileID: 21300000, guid: 8b7aff3b1d5ebf544ad7a52331adc5a5, type: 3}
   skillObj: {fileID: 5003884341656151429, guid: 51cfe9b60a8c1194b823e0abcfc6f1e3, type: 3}
   ultimate: 1

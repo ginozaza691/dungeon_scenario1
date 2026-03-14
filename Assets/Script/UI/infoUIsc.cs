@@ -21,6 +21,18 @@ void Update()
 {
     skillDatabaseSO = playerSwich_.partyMembers[playerSwich_.leaderIndex].GetComponent<playerAttack>().Skill;
     ultimateSO = playerSwich_.partyMembers[playerSwich_.leaderIndex].GetComponent<playerAttack>().Ultimate;
+    if(skillDatabaseSO.skillName != "None"){
+    SkillFrame1.sprite = skillDatabaseSO.skillIcon;}
+    else
+    {
+    SkillFrame1.sprite = skillDatabaseSO.skillIcon;
+    SkillFrame1.sprite   
+    }
+    if(ultimateSO.skillName != "None")
+        {
+        SkillFrame2.sprite = ultimateSO.skillIcon;  
+        }
+    
 
 }
 }
