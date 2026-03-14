@@ -37,10 +37,9 @@ public class CharacterStatPresenter : IDisposable
         characterStatModel.AssignBaseStat(character, spawnedModel);
     }
 
-    public void HpChange(float volume, bool isDecrease)
+    public void HpChange(int chaId,float volume, bool isDecrease)
     {
-        characterStatModel.HpChange(volume, isDecrease);
-        characterStatModel.IsPlayerDie();
+        characterStatModel.HpChange(chaId, volume, isDecrease);
     }
     public void DamageChange(float volume, bool isDecrease)
     {
@@ -73,7 +72,7 @@ public class CharacterStatPresenter : IDisposable
 
     public void ShowSelectCharacterStat(string characterId)
     {
-        characterStatView.UpdateUI(characterStatModel.GetDataOfSelectCharacter(characterId), characterStatModel.CurrentHp);
+        characterStatView.UpdateUI(characterStatModel.GetDataOfSelectCharacter(characterId));
     }
 
     public void SetSelectedCharacter()
@@ -81,11 +80,9 @@ public class CharacterStatPresenter : IDisposable
         characterStatModel.SetSelectedCharacter();
     }
 
-
     private void OnStatChangeHandler()
     {
-        characterStatView.UpdateUI(characterStatModel.GetDataOfCurrentCharacter(),
-                                   characterStatModel.CurrentHp);
+        characterStatView.UpdateUI(characterStatModel.GetDataOfCurrentCharacter());
     }
 
     private void OnPlayerDieHandler()

@@ -3,13 +3,13 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class EquipmentFactory : MonoBehaviour
+public class EquipmentFactory : MonoBehaviour, IFactory
 {
     private EquipmentModel model;
     [SerializeField] private EquipmentView[] view;
     public EquipmentPresenter Presenter { get; private set; }
 
-    private void Start()
+    public void InstantiateFactory()
     {
         SetupModel();
         SetupView();
@@ -39,11 +39,4 @@ public class EquipmentFactory : MonoBehaviour
         Presenter = new EquipmentPresenter(model, view);
         Presenter.SetupEvent();
     }
-
-   
-
-    
-
-    
-
 }

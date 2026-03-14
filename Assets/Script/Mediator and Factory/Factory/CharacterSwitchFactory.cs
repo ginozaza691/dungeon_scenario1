@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class CharacterSwitchFactory : MonoBehaviour
+public class CharacterSwitchFactory : MonoBehaviour, IFactory
 {
     private CharacterSwitchModel model;
     [SerializeField] CharacterSwitchView view;
@@ -10,7 +10,7 @@ public class CharacterSwitchFactory : MonoBehaviour
 
     [SerializeField] private ActiveCharacterSO activeCharacterSO;
 
-    private void Awake()
+    public void InstantiateFactory()
     {
         SetupModel();
         SetupPresenter();
@@ -31,4 +31,6 @@ public class CharacterSwitchFactory : MonoBehaviour
         Presenter = new CharacterSwitchPresenter(model, view);
         Presenter.SetupEvent();
     }
+
+    
 }

@@ -1,17 +1,25 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using UnityEditor.PackageManager;
 using UnityEngine;
 
 public class CharacterMediator : MonoBehaviour
 {
+    public static CharacterMediator Instance { get; private set;}
+
     [SerializeField] private EquipmentFactory equipmentFactory;
     [SerializeField] private CharacterStatFactory characterStatFactory;
     [SerializeField] private CharacterSpawnFactory characterSpawnFactory;
     [SerializeField] private CharacterSwitchFactory characterSwitchFactory;
     [SerializeField] private SelectCharacterFactory selectCharacterFactory;
 
-    private void Start()
+    private void Awake()
+    {
+        Instance = this;
+    }
+
+    public void SetupEvent()
     {
         #region Character Stat Event
         characterStatFactory.OnRetrieveSaveCharacterFromJsonRequest += HandleRetrieveSaveCharacterDataRequest;
@@ -21,7 +29,6 @@ public class CharacterMediator : MonoBehaviour
         #region Character Spawn Event
         characterSpawnFactory.Presenter.OnCharacterStatAssignRequest += HandleCharacterStatAssignRequest;
         characterSpawnFactory.Presenter.OnSelectFirstCharacterRequest += HandleSelectFirstCharacterRequest;
-        characterSpawnFactory.Presenter.OnLoadSaveCharacterDataRequest += HandleLoadSaveCharacterDataRequest;
         characterSpawnFactory.Presenter.StartSpawnCharacter();
         #endregion
 
@@ -35,7 +42,13 @@ public class CharacterMediator : MonoBehaviour
         #endregion
     }
 
-    
+    public void InstantiateFactory()
+    {
+        characterStatFactory.InstantiateFactory();
+        characterSpawnFactory.InstantiateFactory();
+        characterSwitchFactory.InstantiateFactory();
+        selectCharacterFactory.InstantiateFactory();
+    }
 
     private void OnDestroy()
     {
@@ -46,7 +59,6 @@ public class CharacterMediator : MonoBehaviour
         #region Character Spawn Event
         characterSpawnFactory.Presenter.OnCharacterStatAssignRequest -= HandleCharacterStatAssignRequest;
         characterSpawnFactory.Presenter.OnSelectFirstCharacterRequest -= HandleSelectFirstCharacterRequest;
-        characterSpawnFactory.Presenter.OnLoadSaveCharacterDataRequest -= HandleLoadSaveCharacterDataRequest;
         #endregion
 
         #region Character Switch Event

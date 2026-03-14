@@ -22,12 +22,12 @@ public class CharacterStatView : MonoBehaviour
         chaHpBar.value = baseHp;
     }
 
-    public void UpdateUI(CharacterData characterData, float hp)
+    public void UpdateUI(CharacterData characterData)
     {
         chaNameText.text = characterData.characterSO.chaName;
-        chaHpText.text = hp.ToString();
+        chaHpText.text = characterData.currentHp.ToString();
         chaDmgText.text = characterData.chaDmg.ToString();
         chaDfsText.text = characterData.chaDfs.ToString();
-        chaHpBar.value = Mathf.Clamp(hp, 0, chaHpBar.maxValue);
+        chaHpBar.value = Mathf.Clamp(characterData.currentHp, 0, chaHpBar.maxValue);
     }
 }

@@ -8,10 +8,11 @@ using UnityEngine.Rendering;
 using UnityEngine.TextCore.Text;
 
 [Serializable]
-public struct CharacterData
+public class CharacterData
 {
     public string chaId;
     public GameObject chaModelInScene;
+    public float currentHp;
     public float chaDmg;
     public float chaDfs;
     //public ChaSkill chaSkill;
@@ -24,8 +25,6 @@ public struct CharacterData
 public class CharacterStatModel
 {
     private List<CharacterData> characterData = new(); //all character dataInModel in the scene
-    public float CurrentHp { get; private set; } //Shared Hp
-    private float baseHp;
     private ActiveCharacterSO activeCharacterSO;
     private CharacterData[] saveData;
 
@@ -35,8 +34,6 @@ public class CharacterStatModel
 
     public CharacterStatModel(float baseHp, ActiveCharacterSO activeCharacterSO, CharacterData[] saveData)
     {
-        CurrentHp = baseHp;
-        this.baseHp = baseHp;
         this.activeCharacterSO = activeCharacterSO;
         this.saveData = saveData;
     }
@@ -45,8 +42,9 @@ public class CharacterStatModel
     {
         CharacterData chaData = new CharacterData();
 
-        chaData.chaId = characterData.Count.ToString();
+        chaData.chaId = characterSO.chaId;
         chaData.chaModelInScene = spawnedCha;
+        chaData.currentHp = characterSO.chaBaseHp;
         chaData.chaDmg = characterSO.chaBaseDmg;
         chaData.chaDfs = characterSO.chaBaseDfs;
         chaData.characterSO = characterSO;
@@ -57,70 +55,64 @@ public class CharacterStatModel
         activeCharacterSO.characterData.Add(chaData);
     }
 
-    public void HpChange(float volume, bool isDecrease)
+    public void HpChange(int chaId, float volume, bool isDecrease)
     {
-        if (IsPlayerDie() == true) return;
+        //if (IsPlayerDie() == true) return;
 
-        if (isDecrease == true) CurrentHp -= volume;
-        else CurrentHp += volume;
+        CharacterData chaData = new CharacterData(); //Copy
+        chaData = characterData[chaId];
 
-        if (CurrentHp > baseHp) CurrentHp = baseHp;
+        if (isDecrease == true)
+        {
+            chaData.currentHp -= volume;
+            characterData[chaId] = chaData;
+        }
+        else
+        {
+            chaData.currentHp += volume;
+            characterData[chaId] = chaData;
+        }
+
+
+        if (characterData[chaId].currentHp > characterData[chaId].characterSO.chaBaseHp)
+        {
+            chaData.currentHp = chaData.characterSO.chaBaseHp;
+            characterData[chaId] = chaData;
+        }
         OnStatChange?.Invoke();
     }
 
     public void DamageChange(float volume, bool isDecrease)
     {
-        //Update value in both model and ActiveCharacterSO
-
-        int indexDataInModel = characterData.IndexOf(activeCharacterSO.GetDataFromId(activeCharacterSO.CurrentChaId));
-        int indexDataInContainer = activeCharacterSO.characterData.IndexOf(activeCharacterSO.GetDataFromId(activeCharacterSO.CurrentChaId));
-
-        CharacterData dataInModel = characterData[indexDataInModel];
-        CharacterData dataInContainer = activeCharacterSO.GetDataFromId(activeCharacterSO.CurrentChaId);
+        CharacterData chaData = new CharacterData(); //Copy
+        chaData = activeCharacterSO.GetDataFromId(activeCharacterSO.CurrentChaId);
 
         if (isDecrease == true)
         {
-            float newDmg = dataInModel.chaDmg - volume;
-            dataInModel.chaDmg = newDmg;
-            dataInContainer.chaDmg = newDmg;
+            chaData.chaDmg -= volume;
         }
         else 
         {
-            float newDmg = dataInModel.chaDmg + volume;
-            dataInModel.chaDmg = newDmg;
-            dataInContainer.chaDmg = newDmg;
+            chaData.chaDmg += volume;
         }
-
-        characterData[indexDataInModel] = dataInModel;
-        activeCharacterSO.characterData[indexDataInContainer] = dataInContainer;
 
         OnStatChange?.Invoke();
     }
 
-    public void DefenseChange( float volume, bool isDecrease)
+    public void DefenseChange(float volume, bool isDecrease)
     {
-        int indexDataInModel = characterData.IndexOf(activeCharacterSO.GetDataFromId(activeCharacterSO.CurrentChaId));
-        int indexDataInContainer = activeCharacterSO.characterData.IndexOf(activeCharacterSO.GetDataFromId(activeCharacterSO.CurrentChaId));
-
-        CharacterData dataInModel = characterData[indexDataInModel];
-        CharacterData dataInContainer = activeCharacterSO.GetDataFromId(activeCharacterSO.CurrentChaId);
+        CharacterData chaData = new CharacterData(); //Copy
+        chaData = activeCharacterSO.GetDataFromId(activeCharacterSO.CurrentChaId);
 
         if (isDecrease == true)
         {
-            float newDfs = dataInModel.chaDfs - volume;
-            dataInModel.chaDfs = newDfs;
-            dataInContainer.chaDfs = newDfs;
+            chaData.chaDfs -= volume;
         }
 
         else 
         {
-            float newDfs = dataInModel.chaDfs + volume;
-            dataInModel.chaDfs = newDfs;
-            dataInContainer.chaDfs = newDfs;
+            chaData.chaDfs += volume;
         }
-
-        characterData[indexDataInModel] = dataInModel;
-        activeCharacterSO.characterData[indexDataInContainer] = dataInContainer;
 
         OnStatChange?.Invoke();
     }
@@ -165,16 +157,16 @@ public class CharacterStatModel
     //}
 
 
-    public bool IsPlayerDie()
-    {
-        bool isDie = false;
-        if (CurrentHp <= 0)
-        {
-            isDie = true;
-            OnPlayerDie?.Invoke();
-        }
-        return isDie;
-    }
+    //public bool IsPlayerDie()
+    //{
+    //    bool isDie = false;
+    //    if (CurrentHp <= 0)
+    //    {
+    //        isDie = true;
+    //        OnPlayerDie?.Invoke();
+    //    }
+    //    return isDie;
+    //}
 
     public CharacterData GetDataOfCurrentCharacter()
     {

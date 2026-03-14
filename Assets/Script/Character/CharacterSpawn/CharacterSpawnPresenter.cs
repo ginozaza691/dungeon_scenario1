@@ -10,7 +10,6 @@ public class CharacterSpawnPresenter : IDisposable
 
     public Action<CharacterSO, GameObject> OnCharacterStatAssignRequest;
     public Action OnSelectFirstCharacterRequest;
-    public Action OnLoadSaveCharacterDataRequest;
 
     public CharacterSpawnPresenter(CharacterSpawnModel model, CharacterSpawnView view)
     {
@@ -58,10 +57,5 @@ public class CharacterSpawnPresenter : IDisposable
     public void OnNewCharacterSpawnHandler(CharacterSO character, GameObject spawnedCha)
     {
         OnCharacterStatAssignRequest?.Invoke(character, spawnedCha);
-    }
-
-    public void OnLoadSaveCharacter()
-    {
-        OnLoadSaveCharacterDataRequest?.Invoke();
     }
 }

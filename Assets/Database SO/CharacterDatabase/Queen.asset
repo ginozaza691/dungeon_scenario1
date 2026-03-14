@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Queen
   m_EditorClassIdentifier: 
   chaId: Cha_Queen
-  chaModel: {fileID: 1262613986308913679, guid: bf9d3a381c7dde6418833a6a826e954a, type: 3}
+  chaModel: {fileID: 5074879367869687788, guid: 7933fb4ac8e4ef945b757770bffdc164, type: 3}
   chaName: Queen
   chaBaseDmg: 8
   chaBaseDfs: 1

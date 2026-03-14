@@ -23,12 +23,12 @@ public class GameStateManager : MonoBehaviour
     private void Awake()
     {
         Instance = this;
-        SetState(GameState.Start);
     }
 
     private void Start()
     {
-        
+        GameStateMediator.Instance.SetupEvent();
+        SetState(GameState.Start);
     }
 
     public void SetState(GameState newState)

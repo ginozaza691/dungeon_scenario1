@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class InventoryFactory : MonoBehaviour
+public class InventoryFactory : MonoBehaviour, IFactory
 {
     private InventoryModel model;
     [SerializeField] private InventoryView[] view;
@@ -12,7 +12,7 @@ public class InventoryFactory : MonoBehaviour
     public ItemSO testItem;
 
 
-    private void Start()
+    public void InstantiateFactory()
     {
         SetupModel();
         SetupView();

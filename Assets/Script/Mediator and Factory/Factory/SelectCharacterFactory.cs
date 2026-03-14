@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using UnityEngine;
 
-public class SelectCharacterFactory : MonoBehaviour
+public class SelectCharacterFactory : MonoBehaviour, IFactory
 {
     private SelectCharacterModel model;
     [SerializeField] private SelectCharacterView[] view;
@@ -14,8 +14,7 @@ public class SelectCharacterFactory : MonoBehaviour
     [SerializeField] private UnlockCharacterDatabase unlockCharacterDatabase;
 
     public Func<string> OnGetLevelProgressionRequest;
-
-    private void Start()
+    public void InstantiateFactory()
     {
         SetupModel();
         SetupView();

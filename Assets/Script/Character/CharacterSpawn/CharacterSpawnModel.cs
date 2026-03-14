@@ -39,7 +39,7 @@ public class CharacterSpawnModel
         if(isThisHQ == false)
         {
             //if no save character, only spawn default character
-            if(allCharacterToSpawn.Length == 0)
+            if(allCharacterToSpawn == null)
             {
                 Vector2 spawnPosition = spawnPoint.position;
                 OnCharacterSpawn?.Invoke(defaultCharacter, spawnPosition);

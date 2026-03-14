@@ -3,7 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class CharacterStatFactory : MonoBehaviour
+public class CharacterStatFactory : MonoBehaviour, IFactory
 {
     private CharacterStatModel model;
     [SerializeField] private CharacterStatView view;
@@ -15,7 +15,7 @@ public class CharacterStatFactory : MonoBehaviour
 
     public Func<CharacterData[]> OnRetrieveSaveCharacterFromJsonRequest;
 
-    private void Start()
+    public void InstantiateFactory()
     {
         SetupModel();
         SetupView();
@@ -45,5 +45,4 @@ public class CharacterStatFactory : MonoBehaviour
         Presenter = new CharacterStatPresenter(model, view);
         Presenter.SetupEvent();
     }
-
 }

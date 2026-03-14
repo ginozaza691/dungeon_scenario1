@@ -1,15 +1,23 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using UnityEditor.PackageManager;
 using UnityEngine;
 
 public class InventoryMediator : MonoBehaviour
 {
+    public static InventoryMediator Instance { get; private set; }
+
     [SerializeField] private InventoryFactory inventoryFactory;
     [SerializeField] private EquipmentFactory equipmentFactory;
     [SerializeField] private CharacterStatFactory characterStatFactory;
 
-    private void Start()
+    private void Awake()
+    {
+        Instance = this;
+    }
+
+    public void SetupEvent()
     {
         #region Inventory Event
         inventoryFactory.Presenter.OnUseItemRequest += HandleUseItemRequest;
@@ -25,6 +33,12 @@ public class InventoryMediator : MonoBehaviour
         #region Character Stat Event
         characterStatFactory.Presenter.OnLoadEquipmentRequest += HandleLoadEquipmentRequest;
         #endregion
+    }
+
+    public void InstantiateFactory()
+    {
+        inventoryFactory.InstantiateFactory();
+        equipmentFactory.InstantiateFactory();
     }
 
     private void OnDestroy()
