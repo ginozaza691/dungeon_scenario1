@@ -6,7 +6,7 @@ using UnityEngine.InputSystem;
 
 public class PlayerMovement : MonoBehaviour
 {
-    //private playerAttack playerAttack;
+    [SerializeField]private PlayerStatus playerStatus;
     private float horizontal;
     [SerializeField] public float speed = 8f;
     public float jumpPower = 15f;
@@ -18,14 +18,13 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField]private CurrentState State;
 
     [SerializeField] private Rigidbody2D rb;
-    [SerializeField] private Transform groundCheck;
-    [SerializeField] private LayerMask groundLayer;
-    [SerializeField] private LayerMask entityLayer;
     public Animator playerMoveentAnimation;
+    [SerializeField] 
     float baseScaleX;
     public Transform GetVisualRoot() => visualRoot;
     void Start()
     {
+        playerStatus = GetComponent<PlayerStatus>();
         visualRoot = GetComponent<Transform>();
         IsGrounded= GetComponent<isGrounded>();
         baseScaleX = Mathf.Abs(visualRoot.localScale.x);
@@ -33,6 +32,7 @@ public class PlayerMovement : MonoBehaviour
     }
     void Update()
     {
+    speed = playerStatus.walkspeed;
         switch (State.botPlayerState)
     {
         case BotPlayerState.Idle:
@@ -79,20 +79,27 @@ public class PlayerMovement : MonoBehaviour
             playerMoveentAnimation.SetBool("jump", IsGrounded.IsGrounded);
             rb.velocity = new Vector2(rb.velocity.x, jumpPower);
         }
-        else{playerMoveentAnimation.SetBool("jump", false);}
-        if (Input.GetKeyDown(KeyCode.J))
+         playerMoveentAnimation.SetBool("jump", !IsGrounded.IsGrounded);
+        if (Input.GetKeyDown(KeyCode.S))
         {
-            //normal Attack
-            //playerAttack.attack(this.normalAttack,this.meleeSpeed);
-        }
-        if (Input.GetKeyDown(KeyCode.K))
+    if (IsGrounded.isPlatform())
+    {
+ playerMoveentAnimation.SetBool("jump",IsGrounded.IsGrounded);
+        Collider2D platformCollider = IsGrounded.hit;
+
+        if (platformCollider != null)
         {
-            //skill
+
+            StartCoroutine(DisablePlatformCoroutine(platformCollider));
         }
-        if (Input.GetKeyDown(KeyCode.L))
+        else
         {
-            //playerAttack.ultimate(this.playerMoveentAnimation,0,buffType.atkBuff);
+        playerMoveentAnimation.SetBool("jump",false); 
         }
+
+    }
+}
+
     }
 
     private void AttackingState()
@@ -128,5 +135,11 @@ public class PlayerMovement : MonoBehaviour
         scale.x = Mathf.Abs(scale.x) * (isFacingRight ? 1 : -1);
         visualRoot.localScale = scale;
     }
+}
+private System.Collections.IEnumerator DisablePlatformCoroutine(Collider2D platformCol)
+{
+    platformCol.enabled = false;          
+    yield return new WaitForSeconds(0.5f); 
+    platformCol.enabled = true;          
 }
 }

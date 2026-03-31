@@ -4,6 +4,8 @@ using UnityEngine;
 
 public class firewave1 : MonoBehaviour
 {
+    public string SanderName;
+    [SerializeField] skillEffect skillEffect_;
     public Transform piwpiwShootingPoint;
     public GameObject bulletPrefab;
     public GameObject bulletPrefab1;
@@ -11,13 +13,25 @@ public class firewave1 : MonoBehaviour
     public float Xoffset;
     void Start()
     {
+        skillEffect_ = GetComponent<skillEffect>(); 
+        SanderName = skillEffect_.SanderName;
         Yoffset = bulletPrefab.GetComponent<skillEffect>().Yoffset;
         Xoffset = bulletPrefab.GetComponent <skillEffect>().Xoffset;
         useskill();
     }
     public void useskill()
     {
-    Instantiate(bulletPrefab,new Vector3(piwpiwShootingPoint.position.x+Xoffset,piwpiwShootingPoint.position.y+Yoffset,piwpiwShootingPoint.position.z), transform.rotation);
-    Instantiate(bulletPrefab1,new Vector3(piwpiwShootingPoint.position.x+Xoffset,piwpiwShootingPoint.position.y+Yoffset,piwpiwShootingPoint.position.z), transform.rotation);
+   GameObject  fire1 =  Instantiate(bulletPrefab,new Vector3(piwpiwShootingPoint.position.x+Xoffset,piwpiwShootingPoint.position.y+Yoffset,piwpiwShootingPoint.position.z), transform.rotation);
+    GameObject fire2 = Instantiate(bulletPrefab1,new Vector3(piwpiwShootingPoint.position.x+Xoffset,piwpiwShootingPoint.position.y+Yoffset,piwpiwShootingPoint.position.z), transform.rotation);
+     skillEffect fire11 = fire1.GetComponent<skillEffect>();
+     skillEffect1 fire22 = fire2.GetComponent<skillEffect1>();
+if (fire11 != null)
+    {
+        fire11.SanderName = SanderName;
+    }
+    if (fire22 != null)
+    {
+        fire22.SanderName = SanderName;
+    }
     }
     }

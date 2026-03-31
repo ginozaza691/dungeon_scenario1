@@ -70,13 +70,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e08e4e0658a2f204aa6f211b1949b765, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  SanderName: 
   speed: 3
   animator: {fileID: 7209003443717357063}
   rocketTime: 2
-  rocketDamage: 50
+  timeBeforeDispear: 2
+  rocketDamage: 100
   skillRange: 0
   Yoffset: 0
   Xoffset: 0
+  rotation: 0
 --- !u!50 &-5585855589591277872
 Rigidbody2D:
   serializedVersion: 4
@@ -161,6 +164,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0bf530a27693b7640b37ccff3b339a0e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  skill1: {fileID: 8630985996645372487}
+  skillEffect2: {fileID: 0}
+  SanderName: 
+  SanderName1: 
   piwpiwShootingPoint: {fileID: 4086197164228412651}
   bulletPrefab: {fileID: 8780426207411820951, guid: 4965768d1cbe79940ba5c9cc0b079756, type: 3}
   spawnDistance: 0.6

@@ -48,13 +48,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e08e4e0658a2f204aa6f211b1949b765, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speed: 0.1
+  SanderName: 
+  speed: 0
   animator: {fileID: 5236568636839738845}
-  rocketTime: 2
+  rocketTime: 10
+  timeBeforeDispear: 5
   rocketDamage: 50
   skillRange: 6
-  Yoffset: -0.657
-  Xoffset: -2
+  Yoffset: 0.675
+  Xoffset: -1.6
+  rotation: 0
 --- !u!114 &3691086709503692172
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -67,6 +70,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: adfdf67914aafdc4eb02f6cf9bff0c49, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  SanderName: 
+  skillEffect_: {fileID: 0}
   piwpiwShootingPoint: {fileID: 7287462426179060503}
   bulletPrefab: {fileID: 3859907727308585858, guid: 6b6ea10bffda0fb4c8af5c5d4bb1e92e, type: 3}
   bulletPrefab1: {fileID: 3859907727308585858, guid: 9bbf7bb66b3a906429adad99b8e0e70a, type: 3}

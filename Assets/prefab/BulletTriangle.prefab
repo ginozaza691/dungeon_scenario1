@@ -129,6 +129,7 @@ MonoBehaviour:
   enemyFollowPlayer: {fileID: 0}
   speed: 3
   dmg: 50
+  timeleft: 3
   Target: {fileID: 0}
   destroyMask:
     serializedVersion: 2

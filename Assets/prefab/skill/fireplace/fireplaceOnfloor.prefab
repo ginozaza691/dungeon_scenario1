@@ -204,13 +204,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e08e4e0658a2f204aa6f211b1949b765, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  SanderName: 
   speed: 0
   animator: {fileID: 6102169186319956203}
   rocketTime: 2
-  rocketDamage: 2
+  timeBeforeDispear: 5
+  rocketDamage: 20
   skillRange: 0
   Yoffset: 0
   Xoffset: 0
+  rotation: 0
 --- !u!95 &6102169186319956203
 Animator:
   serializedVersion: 5

@@ -16,10 +16,12 @@ public class LeaderPositionHistory : MonoBehaviour
 
     Rigidbody2D rb;
     [SerializeField] Transform visualRoot;
+    [SerializeField] Transform main;
 
     void Awake()
 {
     rb = GetComponent<Rigidbody2D>();
+    main = GetComponent<Transform>();
 
     if (visualRoot == null)
     {
@@ -41,7 +43,7 @@ public class LeaderPositionHistory : MonoBehaviour
         {
             position = rb.position,
             isJumping = rb.velocity.y > 0.1f,
-            faceRight = visualRoot.localScale.x > 0
+            faceRight = main.localScale.x > 0
         };
 
         frames.Insert(0, frame);

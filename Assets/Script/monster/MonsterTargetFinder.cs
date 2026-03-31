@@ -10,13 +10,12 @@ public class MonsterTargetFinder : MonoBehaviour
     public float radius;
     [SerializeField]LayerMask entityLayer;
     public Transform gfx;
+    public GameObject fakeTarget;
     public string Tag = "Player";
    [SerializeField]EnemyFollowPlayer enemyFollowPlayer;
-    playerAutoplay playerAutoplay;
     [SerializeField]AIDestinationSetter aIDestinationSetter;
     void Awake()
     {
-        playerAutoplay = GetComponent<playerAutoplay>();
         aIDestinationSetter = GetComponent<AIDestinationSetter>();
         gfx = GetComponent<Transform>();
         enemyFollowPlayer = GetComponent<EnemyFollowPlayer>();
@@ -28,11 +27,16 @@ public class MonsterTargetFinder : MonoBehaviour
     }
     void Update()
     {Collider2D hit = Physics2D.OverlapCircle(gfx.position,radius,entityLayer);
-if (hit != null && hit.CompareTag(Tag))
+if (hit != null && hit.CompareTag(Tag) && !fakeTarget)
 {
     Target = hit.gameObject;
     aIDestinationSetter.target = Target.transform;
 }
+else if(fakeTarget != null)
+        {
+            Target = fakeTarget;
+    aIDestinationSetter.target = fakeTarget.transform;
+        }
 else if(hit == null)
 {
     Target = null;

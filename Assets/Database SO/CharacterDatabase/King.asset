@@ -12,9 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4137dfb065910614ea43c528cbfd1279, type: 3}
   m_Name: King
   m_EditorClassIdentifier: 
+  chaIcon: {fileID: 21300000, guid: 4752428775a18c742bfff8e1ff8e2fd9, type: 3}
   chaId: Cha_King
-  chaModel: {fileID: 1262613986308913679, guid: bf9d3a381c7dde6418833a6a826e954a, type: 3}
+  chaModel: {fileID: 1555849516750718109, guid: da3c6edaccc8ffd49b3b0f1d43847f23, type: 3}
   chaName: King
-  chaBaseHp: 0
-  chaBaseDmg: 10
-  chaBaseDfs: 5
+  chaBaseHp: 1000
+  chaBaseDmg: 500
+  chaBaseDfs: 0
+  meleeSpeed: 1
+  walkSpeed: 8

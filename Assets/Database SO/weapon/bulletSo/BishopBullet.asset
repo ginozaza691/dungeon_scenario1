@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 515f6766e3d27c245b7324a1c6ff3a4c, type: 3}
+  m_Name: BishopBullet
+  m_EditorClassIdentifier: 
+  sanderName: 
+  damage: 250
+  speed: 8
+  howlong: 3
+  bullet: {fileID: 2098407259176412498, guid: 7cb02754fd4b3cf44a2405173e28e98a, type: 3}

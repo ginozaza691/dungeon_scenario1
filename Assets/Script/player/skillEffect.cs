@@ -4,23 +4,34 @@ using UnityEngine;
 
 public class skillEffect : MonoBehaviour
 {
+public string SanderName;
+public Transform Target;
  public float speed;
     private Rigidbody2D rb;
 public Animator animator;
     public float rocketTime;
+    [SerializeField] float timeBeforeDispear;
     public float rocketDamage;
     public float skillRange;
     public float Yoffset;
     public float Xoffset;
     public float rotation;
-    // private GameObject greenParticles;
+    private float _direction = 1f;
+    public void SetDirection(float dir)
+    {
+        _direction = dir;
+        
+        
+        if (rb == null) rb = GetComponent<Rigidbody2D>();
+        rb.velocity = new Vector2(speed * _direction, rb.velocity.y);
+    }
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
-        rb.velocity = transform.right * speed;
-        Destroy(gameObject,rocketTime);
+        this.transform.Rotate(rotation, 0f, 0f);
+        rb.velocity = new Vector2(speed * _direction, rb.velocity.y);
+        Destroy(gameObject, timeBeforeDispear);
     }
 
 
@@ -29,16 +40,12 @@ public Animator animator;
         if (collision.TryGetComponent(out MonsterHealthBar monsterHealth))
         {
             monsterHealth.takingDamage(rocketDamage);
-            onAnimationEnd1();
+            Sstatic.Instance.TotalDmg(rocketDamage,SanderName);
         }
     }
     void OnDrawGizmos()
     {
         Gizmos.color = Color.yellow;
         Gizmos.DrawWireSphere(this.transform.position, skillRange);
-    }
-   public void onAnimationEnd1()
-    {
-        Destroy(this.gameObject);
     }
 }

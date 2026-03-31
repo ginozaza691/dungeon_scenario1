@@ -171,7 +171,7 @@ namespace cherrydev
             DialogNodeGraph dialogNodeGraph, 
             Action<DialogVariablesHandler> onVariablesHandlerInitialized = null, 
             Action<DialogVariablesHandler> onDialogFinished = null)
-        {
+        {Debug.Log("started");
             _isDialogStarted = true;
             _boundFunctionNames.Clear();
 

@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!221 &22100000
+AnimatorOverrideController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Pixie
+  m_Controller: {fileID: 9100000, guid: 293a58736bd2b7c489f07bcc4f971c08, type: 2}
+  m_Clips:
+  - m_OriginalClip: {fileID: 7400000, guid: 832576a615d761d448fb850bb1d2678f, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 7052f28b44556db4dbf0ecf92e38782a, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 1e3b5f5790a98b342805367a855bc4c4, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 6f3380b728fa6ef42ae5a031b0395b8b, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: ce6990a656f3a924b885ba9008df36b3, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: e649dd1f4c0c7d14288e645ab0e000b3, type: 2}

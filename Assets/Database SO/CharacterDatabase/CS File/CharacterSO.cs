@@ -7,11 +7,14 @@ using UnityEngine;
 [CreateAssetMenu(menuName = "CharacterDatabase/CharacterSO)")]
 public class CharacterSO : ScriptableObject
 {
+    public Sprite chaIcon;
     public string chaId;
     public GameObject chaModel;
     public string chaName;
     public float chaBaseHp;
     public float chaBaseDmg;
     public float chaBaseDfs;
+    public float meleeSpeed;
+    public float walkSpeed;
     //public ChaSkill chabaseSkill; 
 }

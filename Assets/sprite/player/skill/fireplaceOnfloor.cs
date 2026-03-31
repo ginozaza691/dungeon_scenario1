@@ -2,6 +2,10 @@ using UnityEngine;
 
 public class fireplaceOnfloor : MonoBehaviour
 {
+    [SerializeField] skillEffect skill1;
+    [SerializeField] skillEffect1 skillEffect2;
+    public string SanderName;
+    public string SanderName1;
     public Transform piwpiwShootingPoint;
     public GameObject bulletPrefab;
 
@@ -13,8 +17,13 @@ public class fireplaceOnfloor : MonoBehaviour
 
     void Start()
     {
+        if(skill1){
+        SanderName = skill1.SanderName;}
+        if(skillEffect2){
+        SanderName1 = skillEffect2.SanderName;}
         lastX = transform.position.x;
         Yoffset = bulletPrefab.GetComponent<skillEffect>().Yoffset;
+        
     }
 
     void Update()
@@ -41,6 +50,16 @@ public class fireplaceOnfloor : MonoBehaviour
             piwpiwShootingPoint.position.z
         );
 
-        Instantiate(bulletPrefab, spawnPos, transform.rotation);
+        GameObject bull = Instantiate(bulletPrefab, spawnPos, transform.rotation);
+        skillEffect bulle = bull.GetComponent<skillEffect>();
+        if(bulle != null)
+        {
+            if(SanderName != "")
+            {bulle.SanderName = SanderName;}
+            else
+            {
+                bulle.SanderName = SanderName1;
+            }
+        }
     }
 }

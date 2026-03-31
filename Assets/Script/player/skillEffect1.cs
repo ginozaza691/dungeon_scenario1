@@ -4,6 +4,7 @@ using UnityEngine;
 
 public class skillEffect1 : MonoBehaviour
 {
+    public string SanderName;
  public float speed;
     private Rigidbody2D rb;
 public Animator animator;
@@ -27,14 +28,9 @@ public Animator animator;
                 if (collision.TryGetComponent(out MonsterHealthBar monsterHealth))
         {
             monsterHealth.takingDamage(rocketDamage);
+            Sstatic.Instance.TotalDmg(rocketDamage,SanderName);
             
         }
     }
 
-
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
 }

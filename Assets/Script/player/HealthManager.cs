@@ -1,60 +1,35 @@
+using System.Globalization;
 using System.Collections;
 using System.Collections.Generic;
-using UnityEditorInternal;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
 
 public class HealthManager : MonoBehaviour
 {
-
-    public RectTransform health;
-    public RectTransform border;
-    public Image healthBar;
-    public Image subhealth;
-    [SerializeField] float lerpSpeed;
+    public bool death;
     public float healthAmount;
     public float maxHealth;
+    [SerializeField] HealthPotionManager HealthPotionManager_;
+
+    [SerializeField] PlayerStatus playerStatus_;
     private void Start() {
-        healthAmount = maxHealth;
+        HealthPotionManager_ = HealthPotionManager.Instance;
+        playerStatus_ = GetComponent<PlayerStatus>();
+        healthAmount = playerStatus_.maxHealth;
+        maxHealth = playerStatus_.maxHealth;
     }
     void Update()
     {
-        health.sizeDelta = new Vector2(healthAmount, health.rect.height);
-        if (Input.GetKeyDown(KeyCode.DownArrow))
-        {
-            takingDamage(Random.Range(1, healthAmount/10));
-        }
-        else if (Input.GetKeyDown(KeyCode.UpArrow))
-        {
-            heal(Random.Range(1, healthAmount/10));
-        }
-        else if (Input.GetKeyDown(KeyCode.X))
-        {
-
-            maxHealth+=100;
-            healthAmount = maxHealth;
-            maxHealthUpdate();
-        }
-        if (subhealth.fillAmount > healthBar.fillAmount)
-        {
-            subhealth.fillAmount = Mathf.Lerp(subhealth.fillAmount, healthBar.fillAmount, Time.deltaTime * lerpSpeed);
+        if(healthAmount  <= 0)
+        {death = true;
+            this.gameObject.SetActive(false); 
         }
     }
     public void takingDamage(float damage)
     {
         healthAmount -= damage;
-        healthBar.fillAmount = healthAmount/maxHealth;
+        HealthPotionManager_.healthBarUpdate();
     }
-    public void heal(float healingAmount)
-    {
-        healthAmount += healingAmount;
-        healthAmount = Mathf.Clamp(healthAmount, 0,maxHealth);
-        healthBar.fillAmount = healthAmount/maxHealth;
-    }
-    public void maxHealthUpdate()
-    {
-        border.sizeDelta = new Vector2(maxHealth,border.rect.height);
-    }
-
 }
 

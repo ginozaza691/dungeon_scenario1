@@ -1,36 +1,69 @@
-using System.Collections;
-using System.Collections.Generic;
-using Unity.Mathematics;
-using Unity.VisualScripting;
 using UnityEngine;
-using UnityEngine.UIElements;
 
 public class BulletScript : MonoBehaviour
 {
-public EnemyFollowPlayer enemyFollowPlayer;
-public float speed;
-public float dmg;
-Rigidbody2D bulletRB;
-[SerializeField]public Transform Target;
-public LayerMask destroyMask;
-public HealthManager healthManager;
-public void StartGoing()
+    [Header("ตั้งค่ากระสุน")]
+    public float speed = 5f;          // ความเร็วกระสุน
+    public float rotateSpeed = 200f;  // ความไวในการหันหน้าเลี้ยวตามผู้เล่น
+    public float lifeTime = 5f;  
+    public float damage;     // เวลาที่จะทำลายตัวเองถ้าไม่โดนอะไรเลย (วินาที)
+    
+    // 🌟 ตัวแปรที่ EnemyFollowPlayer ส่งค่ามาให้
+    public Transform Target;          
+
+    private bool isGoing = false;
+    private Rigidbody2D rb;
+
+    void Awake()
     {
-    healthManager = GameObject.Find("healthManager").GetComponent<HealthManager>();
-    bulletRB = GetComponent<Rigidbody2D>();
-    Vector2 moveDir = (Target.transform.position - transform.position).normalized * speed;
-    bulletRB.velocity = new Vector2 (moveDir.x*speed, 0);
-    Destroy(this.gameObject,10);    
+        // ดึง Rigidbody2D ของกระสุนมาใช้
+        rb = GetComponent<Rigidbody2D>();
     }
-    private void OnTriggerEnter2D(Collider2D other) {
-        if(other.tag == "Player")
+
+    // 🌟 ฟังก์ชันที่ EnemyFollowPlayer สั่งให้กระสุนเริ่มทำงาน
+    public void StartGoing()
+    {
+        isGoing = true;
+        
+        // สั่งให้กระสุนทำลายตัวเองเมื่อหมดเวลา (กันกระสุนล้นฉาก)
+        Destroy(gameObject, lifeTime);
+    }
+
+    void FixedUpdate()
+    {
+        // ถ้ายังไม่สั่งยิง หรือไม่มีเป้าหมาย ให้หยุดทำงาน
+        if (!isGoing || Target == null) return;
+
+        // 1. คำนวณทิศทางจากกระสุน ไปหา ผู้เล่น
+        Vector2 direction = (Vector2)Target.position - rb.position;
+        direction.Normalize();
+
+        // 2. คำนวณการหมุนเพื่อเลี้ยวหัวกระสุนไปหาผู้เล่น (Homing)
+        float rotateAmount = Vector3.Cross(direction, transform.right).z;
+        rb.angularVelocity = -rotateAmount * rotateSpeed;
+
+        // 3. พุ่งไปข้างหน้าตามทิศทางที่หันหน้าอยู่
+        rb.velocity = transform.right * speed;
+    }
+
+    // ===================== ตรวจจับการชน =====================
+    void OnTriggerEnter2D(Collider2D hitInfo)
+    {
+        // ถ้าชนมอนสเตอร์ตัวที่ยิงมันออกมา ให้ข้ามไป (ไม่ทำลายตัวเอง)
+        // ** อย่าลืมไปตั้ง Tag มอนสเตอร์ให้เป็น "Enemy" ด้วยนะครับ **
+        if (hitInfo.CompareTag("Enemy")) return;
+
+        // ถ้าชนผู้เล่น
+        if (hitInfo.CompareTag("Player"))
         {
-            healthManager.takingDamage(dmg);
-            Destroy(this.gameObject);
+            hitInfo.GetComponent<HealthManager>().takingDamage(damage);
+
+            Destroy(gameObject); // ทำลายกระสุน
         }
-        else if(Physics2D.OverlapCircle(this.transform.position,0.2f,destroyMask))
+        // ถ้าชนกำแพง หรือ พื้น (Layer "Ground")
+        else if (hitInfo.gameObject.layer == LayerMask.NameToLayer("Ground"))
         {
-            Destroy(this.gameObject);
+            Destroy(gameObject); // ชนกำแพงแล้วระเบิดทิ้ง
         }
     }
 }

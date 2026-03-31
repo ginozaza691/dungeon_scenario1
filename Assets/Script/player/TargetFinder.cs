@@ -11,87 +11,111 @@ public class TargetFinder : MonoBehaviour
     public float radius;
     [SerializeField]LayerMask entityLayer;
     public Transform gfx;
-    public String Tag = "Enemy";
+    public string Tag = "Enemy";
     playerAutoplay playerAutoplay;
     [SerializeField]AIDestinationSetter aIDestinationSetter;
 
-        private void Start() 
+    
+    private float startupDelay = 0.2f;
+
+    private void Start() 
     {
         gfx = GetComponent<Transform>();
         playerAutoplay = GetComponent<playerAutoplay>();
         radius = playerAutoplay.lineofsite;
         aIDestinationSetter = GetComponent<AIDestinationSetter>();
-        
     }
+
     void Update()
-{
+    {
+
+        if (startupDelay > 0f)
+        {
+            startupDelay -= Time.deltaTime;
+            return; 
+        }
+
         if (playerAutoplay.outOfRange())
         {
             ClearCurrentTarget();
         }
-    if (Input.GetKeyDown(KeyCode.F))
-    {
-        Callback = !Callback;
 
-        if (Callback)
+        if (Input.GetKeyDown(KeyCode.F))
         {
-            ClearCurrentTarget();
-        }
-    }
+            Callback = !Callback;
 
-
-    if (Callback || playerAutoplay.isLeader)
-    {
-        return; 
-    }
-
-
-    if (Target == null)
-    {
-        FindNewTarget();
-    }
-}
-
-
-private void ClearCurrentTarget()
-{
-    if (Target != null)
-    {
-
-        if (Target.TryGetComponent(out EnemyFollowPlayer enemy))
-        {
-            enemy.getTargeted = false;
-        }
-    }
-
-    Target = null;
-    if (aIDestinationSetter != null)
-    {
-        aIDestinationSetter.target = null;
-    }
-}
-
-
-private void FindNewTarget()
-{
-    Collider2D[] hits = Physics2D.OverlapCircleAll(gfx.position, radius, entityLayer);
-
-    foreach (var hit in hits)
-    {
-        if (!hit.CompareTag(Tag)) continue;
-
-        if (hit.TryGetComponent(out EnemyFollowPlayer enemy))
-        {
-       
-            if (!enemy.getTargeted)
+            if (Callback)
             {
-                Target = hit.gameObject;
-                aIDestinationSetter.target = Target.transform;
-                enemy.getTargeted = true;
-                break; 
+                ClearCurrentTarget();
+            }
+        }
+
+        if (Callback || playerAutoplay.isLeader)
+        {
+            return; 
+        }
+
+        if (Target == null)
+        {
+            FindNewTarget();
+        }
+
+        if (Target != null)
+        {
+            float distanceToTarget = Vector2.Distance(gfx.position, Target.transform.position);
+            
+            if (distanceToTarget > radius)
+            {
+                ClearCurrentTarget();
+            }
+        }
+    }
+
+    private void ClearCurrentTarget()
+    {
+        if (Target != null)
+        {
+            if (Target.TryGetComponent(out EnemyFollowPlayer enemy))
+            {
+                enemy.getTargeted = false;
+            }
+        }
+
+        Target = null;
+        if (aIDestinationSetter != null)
+        {
+            aIDestinationSetter.target = null;
+        }
+    }
+
+    private void FindNewTarget()
+    {
+        Collider2D[] hits = Physics2D.OverlapCircleAll(gfx.position, radius, entityLayer);
+
+        foreach (var hit in hits)
+        {
+            if (!hit.CompareTag(Tag)) continue;
+
+            if (hit.TryGetComponent(out EnemyFollowPlayer enemy))
+            {
+                if (!enemy.getTargeted)
+                {
+                    Target = hit.gameObject;
+                    aIDestinationSetter.target = Target.transform;
+                    enemy.getTargeted = true;
+                    break; 
+                }
+                else if(hit.TryGetComponent(out MonsterStatus enemyBoss))
+                {
+                    if (enemyBoss.isBoss)
+                    {
+                    Target = hit.gameObject;
+                    aIDestinationSetter.target = Target.transform;
+                    enemy.getTargeted = true;
+                    break; 
+                    }
+                }
             }
         }
     }
 }
-}
-

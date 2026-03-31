@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 581fdb9c5f22a8b4da1ebdc465266e5b, type: 3}
+  m_Name: GreenSlime
+  m_EditorClassIdentifier: 
+  isBoss: 0
+  monsterName: GreenSlime
+  healthMonster: 5000
+  defenseMonster: 0
+  speedMonster: 3
+  damgeMonster: 250
+  meleeSpeed: 1
+  spriteMonster: {fileID: 0}
+  monsterIcon: {fileID: 0}
+  monsterModel: {fileID: 7282870299225350437, guid: efd82e3fe846faf48a13bb2d64fdc962, type: 3}

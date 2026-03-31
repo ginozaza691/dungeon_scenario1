@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 public enum Stateplayer
 {
     Idle,
@@ -10,11 +11,23 @@ public enum Stateplayer
 
 public class playerSwich : MonoBehaviour
 {
+
     public Transform allplayer;
-    public List<GameObject> partyMembers;
-    public Transform CurrentLeader => partyMembers[leaderIndex].transform;
+    string sceneName;
+    public List<GameObject> partyMembers = new List<GameObject>();
+    public Transform CurrentLeader 
+    {
+        get 
+        {
+            if (partyMembers != null && partyMembers.Count > 0 && leaderIndex < partyMembers.Count)
+            {
+                return partyMembers[leaderIndex].transform;
+            }
+            return null; 
+        }
+    }
     public int leaderIndex;
-    public Transform cameraTarget;
+   [SerializeField] public Transform cameraTarget;
     public Cinemachine.CinemachineVirtualCamera Target1;
     public GameObject player;
     public GameObject player1;
@@ -22,8 +35,10 @@ public class playerSwich : MonoBehaviour
     public GameObject player3;
     public playerAttack playerAttack, playerAttack1, playerAttack2, playerAttack3;
     public Transform playerTranform,playerTranform1,playerTranform2,playerTranform3;
+    public PlayerMovement playerMovement,playerMovement1,playerMovement2,playerMovement3;
+    public static playerSwich Instance;
 
-    private Stateplayer state;
+    [SerializeField]public int countplayer;
 
     public bool playerActive = true;
     public bool player1Active = false;
@@ -31,7 +46,13 @@ public class playerSwich : MonoBehaviour
     public bool player3Active = false;
     void Awake()
     {
-       allplayer = GameObject.Find("allPlayer").GetComponent<Transform>();
+        sceneName = SceneManager.GetActiveScene().name;
+        Instance = this;
+    }
+
+    void Start() 
+    {
+        allplayer = GameObject.Find("allPlayer").GetComponent<Transform>();
         if (allplayer)
         {
          foreach(Transform child in allplayer)
@@ -39,156 +60,221 @@ public class playerSwich : MonoBehaviour
                 partyMembers.Add(child.gameObject);
             }   
         }
-       
-    }
+        
+        countplayer = partyMembers.Count;
 
-    void Start() {
-    
-    player = partyMembers[0];
-    player1 = partyMembers[1];
-    player2 = partyMembers[2];
-    player3 = partyMembers[3]; 
-    player.AddComponent<LeaderPositionHistory>();
-    playerAttack = player.GetComponent<playerAttack>();
-    playerAttack1 = player1.GetComponent<playerAttack>();
-    playerAttack2 = player2.GetComponent<playerAttack>();
-    playerAttack3 = player3.GetComponent<playerAttack>();
-    playerTranform = player.GetComponent<Transform>();
-    playerTranform1 = player1.GetComponent<Transform>();
-    playerTranform2 = player2.GetComponent<Transform>();
-    playerTranform3 = player3.GetComponent<Transform>();
-            cameraTarget = playerTranform.transform;
+        if (countplayer > 0)
+        {
+            player = partyMembers[0];
+            player.AddComponent<LeaderPositionHistory>();
+            playerMovement = player.GetComponent<PlayerMovement>();
+            playerAttack = player.GetComponent<playerAttack>();
+            playerTranform = player.GetComponent<Transform>();
+            if(sceneName != "headQuater" )
+        {
+            cameraTarget = CurrentLeader;
             Target1.Follow = cameraTarget;
+        }
             SetLeader(CurrentLeader); 
-            
+        }
+
+        // 🛡️ ดึงค่าตัวที่ 2 - เช็คก่อนว่ามีอย่างน้อย 2 ตัว
+        if (countplayer > 1)
+        {
+            player1 = partyMembers[1];
+            playerMovement1 = player1.GetComponent<PlayerMovement>();
+            playerAttack1 = player1.GetComponent<playerAttack>();
+            playerTranform1 = player1.GetComponent<Transform>();
+        }
+
+        // 🛡️ ดึงค่าตัวที่ 3 - เช็คก่อนว่ามีอย่างน้อย 3 ตัว
+        if (countplayer > 2)
+        {
+            player2 = partyMembers[2];
+            playerMovement2 = player2.GetComponent<PlayerMovement>();
+            playerAttack2 = player2.GetComponent<playerAttack>();
+            playerTranform2 = player2.GetComponent<Transform>();
+        }
+
+        // 🛡️ ดึงค่าตัวที่ 4 - เช็คก่อนว่ามี 4 ตัวครบ
+        if (countplayer > 3)
+        {
+            player3 = partyMembers[3];
+            playerMovement3 = player3.GetComponent<PlayerMovement>();
+            playerAttack3 = player3.GetComponent<playerAttack>();
+            playerTranform3 = player3.GetComponent<Transform>();
+        }
     }
     void Update()
     {
-keboradcheck();
-    }
-    public void playerSwicth()
-    {
+        HealthPotionManager.Instance.healthBarUpdate();
+        keboradcheck();
 
-        if (playerActive == false)
+        // 🌟 1. สร้างตัวแปรนับจำนวนคนตาย โดยให้เริ่มนับจาก 0 ใหม่ทุกเฟรม
+        int currentDeadCount = 0;
+
+        foreach (Transform child in allplayer)
+        {
+            // ใช้ TryGetComponent เพื่อความปลอดภัย เผื่อมี Object แปลกปลอมหลงเข้ามา
+            if (child.TryGetComponent(out HealthManager healthManager))
+            {
+                if (healthManager.death == true)
+                {
+                    currentDeadCount++; // ถ้านอนตายอยู่ ให้นับเพิ่ม 1
+                }
+            }
+        }
+
+        if(SceneManager.GetActiveScene().ToString() == "level1"){
+        if (currentDeadCount >= countplayer && countplayer > 0)
+        {
+            level1_1State.Instance.currentState = level1_1State_.End;
+            
+
+        }
+        }
+        else if(SceneManager.GetActiveScene().ToString() == "level2")
+        {
+            if (currentDeadCount >= countplayer && countplayer > 0)
+        {
+            level2State.Instance.currentState = level2State_.end;
+            
+
+        }
+        }
+        else if(SceneManager.GetActiveScene().ToString() == "level3")
+        {
+         if (currentDeadCount >= countplayer && countplayer > 0)
+        {
+            level3State.Instance.currentState3 = level3State_ds.end3;
+            
+
+        }   
+        }
+    }
+   // เปลี่ยนจาก void เป็น bool เพื่อให้มันตอบกลับมาว่าสลับสำเร็จไหม
+    public bool playerSwicth()
+    {
+        if (playerActive == false && countplayer >= 1 && playerMovement.enabled != false)
         {
             playerActive = true;
             player1Active = false;
             player2Active = false;
             player3Active = false;
 
-            cameraTarget = playerTranform.transform;
-            Target1.Follow = cameraTarget;
-            
+
+            return true; // <--- เพิ่มตรงนี้: บอกว่าสลับสำเร็จ!
         }
+        return false; // <--- เพิ่มตรงนี้: ถ้าเงื่อนไขไม่ผ่าน บอกว่าสลับไม่สำเร็จ!
     }
-    public void player1Swicth()
+
+    public bool player1Swicth()
     {
-        if (player1Active == false)
+        if (player1Active == false && countplayer >= 2 && playerMovement1.enabled != false)
         {
-
-
             playerActive = false;
             player1Active = true;
             player2Active = false;
             player3Active = false;
 
-           
-
-cameraTarget = playerTranform1.transform;
-            Target1.Follow = cameraTarget;
-            
+ 
+            return true;
         }
+        return false;
     }
-    public void player2Swicth()
+
+    public bool player2Swicth()
     {
-        if (player2Active == false)
+        if (player2Active == false && countplayer >= 3 && playerMovement2.enabled != false)
         {
-            
             playerActive = false;
             player1Active = false;
             player2Active = true;
             player3Active = false;
 
-            cameraTarget = playerTranform2.transform;
-            Target1.Follow = cameraTarget;
-            
+
+
+            return true;
+        }
+        return false;
     }
-    }
-    public void player3Swicth()
+
+    public bool player3Swicth()
     {
-        if (player3Active == false)
+        if (player3Active == false && countplayer >= 4 && playerMovement3.enabled != false)
         {
             playerActive = false;
             player1Active = false;
             player2Active = false;
             player3Active = true;
 
-            cameraTarget = playerTranform3.transform;
-            Target1.Follow = cameraTarget;
-            
+
+
+            return true;
         }
+        return false;
     }    
-public void SwitchLeader(int newIndex)
-{
-    if (newIndex < 0 || newIndex >= partyMembers.Count)
-        return;
 
-    Transform oldLeader = CurrentLeader;
-
-    leaderIndex = newIndex;
-
-    Transform newLeader = CurrentLeader;
-
-    SetLeader(newLeader);
-}
-        void SetLeader(Transform newLeader)
+    public void SwitchLeader(int newIndex)
     {
-        // delet all old history 
+        if (newIndex < 0 || newIndex >= partyMembers.Count)
+            return;
+
+        // เปลี่ยน Index ก่อน
+        leaderIndex = newIndex;
+        Transform newLeader = CurrentLeader;
+
+        // อัปเดตกล้องให้ตามตัวใหม่
+        cameraTarget = newLeader;
+        if (Target1 != null)
+        {
+            Target1.Follow = cameraTarget;
+        }
+
+        // จัดการลอจิก AI และประวัติการเดิน
+        SetLeader(newLeader);
+    }
+
+    void SetLeader(Transform newLeader)
+    {
+        // ลบ history ของตัวเก่าทั้งหมด 
         foreach (var m in partyMembers)
         {
             var h = m.GetComponent<LeaderPositionHistory>();
             if (h != null)
                 Destroy(h);
 
-            // deactive autoplay
+            // ปิดการเล่นออโต้ (ตั้งให้ตัวเองไม่ใช่ Leader)
             var auto = m.GetComponent<playerAutoplay>();
             if (auto != null)
                 auto.isLeader = false;
         }
 
-        // add history to new leader 
+        // เพิ่ม history ให้ตัวผู้นำคนใหม่
         newLeader.gameObject.AddComponent<LeaderPositionHistory>();
 
-        // active manual control 
+        // เปิดให้ผู้เล่นบังคับ (ตั้งให้เป็น Leader)
         var leaderAuto = newLeader.GetComponent<playerAutoplay>();
         if (leaderAuto != null)
             leaderAuto.isLeader = true;
     }
+
     private void keboradcheck()
     {
-               if (Input.GetKeyDown(KeyCode.Alpha1))
+        if (Input.GetKeyDown(KeyCode.Alpha1))
         {
-            playerSwicth();
-            SwitchLeader(0);
-        
+            if (playerSwicth()) SwitchLeader(0);
         }
         else if (Input.GetKeyDown(KeyCode.Alpha2))
         {
-            player1Swicth();
-            SwitchLeader(1);
-            
+            if (player1Swicth()) SwitchLeader(1);
         }
         else if (Input.GetKeyDown(KeyCode.Alpha3))
         {
-            player2Swicth();
-            SwitchLeader(2);
-            
+            if (player2Swicth()) SwitchLeader(2);
         }
         else if (Input.GetKeyDown(KeyCode.Alpha4))
         {
-            player3Swicth();
-            SwitchLeader(3);
-            
+            if (player3Swicth()) SwitchLeader(3);
         }
-    }
-}
+    }}

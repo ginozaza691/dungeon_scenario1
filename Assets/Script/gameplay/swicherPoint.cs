@@ -34,7 +34,7 @@ public class swicherPoint : MonoBehaviour
 
         cooldown.fillAmount = currentTime/startingTime;
     }
-    int getUseSwicherPoint()
+    public int getUseSwicherPoint()
     {
         swicherPointCount -= 1;
         return swicherPointCount;

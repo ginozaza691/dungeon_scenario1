@@ -9,6 +9,7 @@ using UnityEngine.Analytics;
 
 public class playerAutoplay : MonoBehaviour
 {
+    [SerializeField]private PlayerStatus playerStatus;
 playerAttack PlayerAttack;
 [SerializeField]private CurrentState State;
 public Animator animator;
@@ -30,6 +31,7 @@ public GameObject bulletParent;
 public playerSwich playerSwich;
 public float jumpPower;
 public float forwardJumpBoost;
+isGrounded IsGrounded_;
 float baseScaleX; 
 public bool IsFacingRight => visualRoot.localScale.x > 0;
 [SerializeField] private Transform groundCheck;
@@ -38,16 +40,25 @@ public bool IsFacingRight => visualRoot.localScale.x > 0;
 [SerializeField] float offsetX = 0.6f;
 [SerializeField] float stopDistance = 0.1f;
 [SerializeField] AIPath aIPath;
+public float moveDir;
+[SerializeField] TargetFinder targetFinder;
 public Transform GetVisualRoot() => visualRoot;
 void Start()
-
 {
-    baseScaleX = Mathf.Abs(visualRoot.localScale.x);
+    playerStatus = GetComponent<PlayerStatus>();
+    playerSwich = GameObject.Find("playerSwitcher").GetComponent<playerSwich>();
+    IsGrounded_ = GetComponent<isGrounded>();
+    baseScaleX = Mathf.Abs(transform.localScale.x);
     PlayerAttack = GetComponent<playerAttack>();
     aIPath = GetComponentInChildren<AIPath>();
     State = GetComponent<CurrentState>();
     aIPath.maxSpeed = speed;
    rb.freezeRotation = true;
+   if(PlayerAttack.bullet){
+   nextFireTime = PlayerAttack.meleeSpeed;
+   fireRate = PlayerAttack.meleeSpeed;
+   bullet = PlayerAttack.bullet.bullet;
+   bulletParent = PlayerAttack.piwpiwpoint.transform.gameObject;}
 }
     void FixedUpdate()
 {
@@ -77,6 +88,12 @@ void Start()
     }
     void Update()
 {
+speed = playerStatus.walkspeed;
+        if (Input.GetKeyDown(KeyCode.S) && IsGrounded_.isPlatform())
+        {
+            Transform leader = playerSwich.CurrentLeader;
+            TeleportToTarget(leader.position);
+        }
 if (outOfRange())
     {
         Transform leader = playerSwich.CurrentLeader;
@@ -117,7 +134,12 @@ public void TeleportToTarget(Vector3 targetPos)
 
     private void AttackingState()
 {
+if (targetFinder.Target == null) return;
+target = targetFinder.Target.transform;
+    float dir = target.position.x - rb.position.x;
     aIPath.enabled = true;
+    moveDir = Mathf.Sign(dir); 
+    float dist = Mathf.Abs(dir);
     LookAtTarget(); 
     if (PlayerAttack != null)
     {
@@ -130,10 +152,21 @@ public void TeleportToTarget(Vector3 targetPos)
         if (PlayerAttack.canuseUltimate())
         {
         PlayerAttack.ultimate(PlayerAttack.attkanimator,PlayerAttack.ultimatedmg,buffType.normalAttack);
+        PlayerAttack.skilluse.useUltimate();
+        }
+    if(bullet != null && bulletParent != null){
+            if (dist <= AttackRange && Time.time > nextFireTime && dist < lineofsite)
+            {
+                Fire();
+            }
         }
     }
 }
-
+private void Fire()
+    {
+        PlayerAttack.fire(moveDir);
+        nextFireTime = Time.time + fireRate;
+    }
     private void MovingState()
     {
         aIPath.enabled = true;
@@ -161,10 +194,10 @@ public void TeleportToTarget(Vector3 targetPos)
 public void SetFacing(bool faceRight)
 {
 
-    visualRoot.localScale = new Vector3(
+    transform.localScale = new Vector3(
         faceRight ? baseScaleX : -baseScaleX,
-        visualRoot.localScale.y,
-        visualRoot.localScale.z
+        transform.localScale.y,
+        transform.localScale.z
     );
 }
 
@@ -205,8 +238,19 @@ void IdleState()
         return;
 
     LeaderFrame frame = leaderHistory.frames[followIndex];
-    Vector2 followPos = frame.position;
+    bool faceRight = frame.faceRight;
 
+    
+    if (State.Target != null)
+    {
+        float dirToTarget = State.Target.transform.position.x - rb.position.x;
+        faceRight = dirToTarget > 0;
+    }
+
+    SetFacing(faceRight);
+    FlipCheckPoint(faceRight ? 1 : -1);
+
+    Vector2 followPos = frame.position;
     float dir = followPos.x - rb.position.x;
     float moveDir = Mathf.Sign(dir);
     float dist = Mathf.Abs(dir);
@@ -226,7 +270,6 @@ void IdleState()
             rb.MovePosition(followPos);
         }
 
-    bool faceRight;
 if (State.Target != null)
 {
     float dirToTarget = State.Target.transform.position.x - rb.position.x;
@@ -237,8 +280,6 @@ else
     faceRight = frame.faceRight;
 }
 
-SetFacing(faceRight);
-FlipCheckPoint(faceRight ? 1 : -1);
 
 
     if (frame.isJumping && !lastLeaderJump && IsGrounded())

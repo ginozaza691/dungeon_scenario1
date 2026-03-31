@@ -180,7 +180,7 @@ BoxCollider2D:
   m_IsTrigger: 1
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: 2.7803288, y: 0.18215436}
+  m_Offset: {x: 2.9498806, y: 0.13210344}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -191,7 +191,7 @@ BoxCollider2D:
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 7.1504364, y: 3.0640306}
+  m_Size: {x: 4.0743446, y: 1.6802073}
   m_EdgeRadius: 0
 --- !u!114 &8257044488371814877
 MonoBehaviour:
@@ -207,8 +207,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   speed: 8
   animator: {fileID: 4141404215605541461}
-  rocketTime: 15
-  rocketDamage: 250
+  rocketTime: 20
+  timeBeforeDispear: 6
+  rocketDamage: 1000
   skillRange: 15
   Yoffset: -0.7
   Xoffset: 0
@@ -226,6 +227,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   rb: {fileID: 1150333160827450642}
+  offsetx: 3.2
+  offsety: 0.12
+  radius: 0.2
+  hit: {fileID: 0}
+  layerMask:
+    serializedVersion: 2
+    m_Bits: 8384
 --- !u!95 &4141404215605541461
 Animator:
   serializedVersion: 5
