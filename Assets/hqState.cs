@@ -85,7 +85,6 @@ playerspwner.Instance.SpawnCharacter(playerspwner.Instance.allplayerspawner[0]);
         }
         if (diaStarted[1])
         {diaStarted[1] = false;
-        Debug.Log("ffff");
             dialogBehaviour.StartDialog(dialogNodeGraph[3]);
         }
 
@@ -163,7 +162,6 @@ playerspwner.Instance.SpawnCharacter(playerspwner.Instance.allplayerspawner[0]);
         {
             levelEnd.Instance.SortAndDisplayLeaderboard(500);
         }
-        Time.timeScale = 0;
 }}
 public enum State
 {

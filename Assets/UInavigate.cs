@@ -14,7 +14,9 @@ public enum UIPanelType
     event2,
     Bishop,
     Knight,
-    shop
+    shop,
+    exit,
+    areyousure
 }
 
 // 2. สร้าง Struct สำหรับจับคู่ Enum กับ GameObject

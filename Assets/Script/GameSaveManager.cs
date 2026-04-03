@@ -1,5 +1,6 @@
 using System.IO;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 // 📦 1. สร้าง "กล่อง" สำหรับเก็บข้อมูลที่เราต้องการเซฟ
 [System.Serializable]
@@ -178,5 +179,11 @@ public class GameSaveManager : MonoBehaviour
     {
         SaveGame();
         Debug.Log("💾 บังคับเซฟค่าจาก Inspector ลงไฟล์ JSON แล้ว!");
+    }
+    public void NewGame()
+    {
+       // Debug.Log("ffff");
+        DeleteSaveFile();
+        clickScnceHQ.Instance.LoadMyScene(5);;
     }
 }
