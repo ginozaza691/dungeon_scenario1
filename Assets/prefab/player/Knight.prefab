@@ -214,6 +214,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 7981339476998971287}
+  - {fileID: 4186097601610255160}
   - {fileID: 6763360437301877680}
   - {fileID: 1930367302152521782}
   m_Father: {fileID: 0}
@@ -390,16 +391,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   IsGrounded: 0
-  platform: 0
-  hit: {fileID: 0}
-  CurrentGround:
-    serializedVersion: 2
-    m_Bits: 0
+  isGroundedOnPlatform: 0
+  isPlatformAboveHead: 0
   groundCheck: {fileID: 3775690431350275814}
+  headCheck: {fileID: 6299177414994513418}
   groundLayer:
     serializedVersion: 2
     m_Bits: 8640
   radius: 0.2
+  hitground: {fileID: 0}
+  hitplatform: {fileID: 0}
 --- !u!114 &3001993333172348256
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -980,6 +981,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4cb7ca11cc12929499f7400dc4f23775, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  defaultq: {x: 0, y: 0, z: 0, w: 0}
   playerMove: {fileID: 4977075653427215370}
   playerAttack: {fileID: 6259168742337154632}
   piwpiwShootingPoint: {fileID: 2539414473370168940}
@@ -1078,6 +1080,37 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!1 &6299177414994513418
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4186097601610255160}
+  m_Layer: 2
+  m_Name: Groundabrove
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4186097601610255160
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6299177414994513418}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.5, y: 10.5, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 3114090706391866057}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &7053513388168742111
 GameObject:
   m_ObjectHideFlags: 0

@@ -78,14 +78,24 @@ public class PlayerMovement : MonoBehaviour
             
             playerMoveentAnimation.SetBool("jump", IsGrounded.IsGrounded);
             rb.velocity = new Vector2(rb.velocity.x, jumpPower);
+            if (IsGrounded.isPlatformAboveHead)
+            {
+                 Collider2D platformCollider = IsGrounded.hitplatform;
+                 if (platformCollider != null)
+        {
+
+            StartCoroutine(DisablePlatformCoroutine(platformCollider));
+        }
+            }
+            
         }
          playerMoveentAnimation.SetBool("jump", !IsGrounded.IsGrounded);
         if (Input.GetKeyDown(KeyCode.S))
         {
-    if (IsGrounded.isPlatform())
+    if (IsGrounded.isGroundedOnPlatform)
     {
  playerMoveentAnimation.SetBool("jump",IsGrounded.IsGrounded);
-        Collider2D platformCollider = IsGrounded.hit;
+        Collider2D platformCollider = IsGrounded.hitground;
 
         if (platformCollider != null)
         {

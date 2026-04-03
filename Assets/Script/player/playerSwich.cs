@@ -125,33 +125,29 @@ public class playerSwich : MonoBehaviour
             }
         }
 
-        if(SceneManager.GetActiveScene().ToString() == "level1"){
-        if (currentDeadCount >= countplayer && countplayer > 0)
-        {
-            level1_1State.Instance.currentState = level1_1State_.End;
-            
+        string currentScene = SceneManager.GetActiveScene().name;
 
-        }
-        }
-        else if(SceneManager.GetActiveScene().ToString() == "level2")
-        {
-            if (currentDeadCount >= countplayer && countplayer > 0)
-        {
-            level2State.Instance.currentState = level2State_.end;
-            
-
-        }
-        }
-        else if(SceneManager.GetActiveScene().ToString() == "level3")
-        {
-         if (currentDeadCount >= countplayer && countplayer > 0)
-        {
-            level3State.Instance.currentState3 = level3State_ds.end3;
-            
-
-        }   
-        }
+// 🌟 เช็คว่าตัวละครตายหมดหรือยัง
+if (currentDeadCount >= countplayer && countplayer > 0)
+{
+    if (currentScene == "level1")
+    {
+        level1_1State.Instance.currentState = level1_1State_.End;
     }
+    else if (currentScene == "level2")
+    {
+        level2State.Instance.currentState = level2State_.end;
+    }
+    else if (currentScene == "level3")
+    {
+        level3State.Instance.currentState3 = level3State_ds.end3;
+    }
+    else if (currentScene == "level4")
+    {
+        level4.Instance.CurrentState = level4_.End;
+    }
+}}
+        
    // เปลี่ยนจาก void เป็น bool เพื่อให้มันตอบกลับมาว่าสลับสำเร็จไหม
     public bool playerSwicth()
     {

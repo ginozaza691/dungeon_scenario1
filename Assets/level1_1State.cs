@@ -51,9 +51,12 @@ public class level1_1State : MonoBehaviour
     [SerializeField] GameObject barrier1;
     [SerializeField] GameObject barrier2;
     [Header("Health Manager")]
-[SerializeField] GameObject opended;
+    [SerializeField] GameObject opended;
     [SerializeField] GameObject[] UIthatnotshow = new GameObject[6];
-    
+    [SerializeField] PlayerMovement KingplayerMovement;
+    [SerializeField] playerAttack kingattack;
+    [SerializeField] Rigidbody2D kingrb;
+    [SerializeField] HealthManager kinghealthManager;
     private void Awake()
     {
         Instance = this;
@@ -79,6 +82,10 @@ public class level1_1State : MonoBehaviour
                     {
                         KingAnimator = pAttack.attkanimator;
                     }
+                    KingplayerMovement = newlySpawnedKing.GetComponent<PlayerMovement>();
+                    kingattack = newlySpawnedKing.GetComponent<playerAttack>();
+                    kingrb = newlySpawnedKing.GetComponent<Rigidbody2D>();
+                    kinghealthManager = newlySpawnedKing.GetComponent<HealthManager>();
                 }
                 else
                 {
@@ -127,6 +134,8 @@ public class level1_1State : MonoBehaviour
             dialogBehaviour.BindExternalFunction("pause", pause);
             dialogBehaviour.BindExternalFunction("add_Allies", add_allies);
             dialogBehaviour.BindExternalFunction("End", End);
+            dialogBehaviour.BindExternalFunction("unlockPlayer", unlockPlayer);
+            dialogBehaviour.BindExternalFunction("lockPlayer", lockPlayer);
         }
 
 
@@ -212,7 +221,7 @@ public class level1_1State : MonoBehaviour
     
     private void HandleGetAttackByWolf2_1()
     {
-
+        kinghealthManager.immune = true;
         if (checkbox != null && checkbox.Count > 5 && StartedDialog != null && StartedDialog.Count > 5)
         {
             if (checkbox[5] != null && checkbox[5].hit && !StartedDialog[5])
@@ -239,8 +248,7 @@ public class level1_1State : MonoBehaviour
 
     private void HandleEnd()
     {   if(!StartedDialog[6]){
-        UIopen.Instance.closrIngameUI();
-        End();
+        UIopen.Instance.closrIngameUI(); 
         if (healthPotionManager_ != null) potion = healthPotionManager_.healthPotion;
         
         if (GameSaveManager_ != null)
@@ -257,6 +265,8 @@ public class level1_1State : MonoBehaviour
 
     private void HandleGetAttackByWolf2_2()
     {
+                                kingattack.enabled =true;
+                KingplayerMovement.enabled = true;
         if (StartedDialog != null && StartedDialog.Count > 5 && StartedDialog[5])
         {
             StartedDialog[5] = false;
@@ -265,9 +275,7 @@ public class level1_1State : MonoBehaviour
 
         if (Input.GetKeyDown(KeyCode.L))
         {
-            if (KingAnimator != null) KingAnimator.Play("cutscenceUltimate");
             resume();
-            
             if (wolfPack != null && wolfPack.Length > 4 && wolfPack[4] != null)
             {
                 MonsterHealthBar hpBar = wolfPack[4].GetComponent<MonsterHealthBar>();
@@ -280,6 +288,7 @@ public class level1_1State : MonoBehaviour
 
     private void HandleHowToSwapCharecter()
     {
+        
         if (checkbox != null && checkbox.Count > 4 && dialogBehaviour != null)
         {
             if (checkbox[4] != null && checkbox[4].hit == true)
@@ -293,6 +302,8 @@ public class level1_1State : MonoBehaviour
                 {
                     if (dialogNodeGraph != null && dialogNodeGraph.Count > 3)
                     {
+                        kingattack.enabled = false;
+                        KingplayerMovement.enabled = false;
                         dialogBehaviour.StartDialog(dialogNodeGraph[3]);
                     }
                     StartedDialog[4] = true;
@@ -316,10 +327,13 @@ public class level1_1State : MonoBehaviour
                 if (playerSwich_ != null && playerSwich_.playerAttack != null)
                 {
                     playerSwich_.playerAttack.Ultimate = ultimate;
+                    kingattack.setnewSkill();
                 }
                 
                 if (Timeline2 != null) Timeline2.Play();
                 currentState = level1_1State_.getAttackByWolf2_2;
+                kingattack.enabled =false;
+                KingplayerMovement.enabled = false;
             }
         }
     }
@@ -331,11 +345,7 @@ public class level1_1State : MonoBehaviour
 
     private void HandleGetAttackByWolf1()
     {
-        if (playerSwich_ != null && playerSwich_.playerAttack != null)
-        {
-            playerSwich_.playerAttack.Skill = skil;
-            playerSwich_.playerAttack.Ultimate = none;
-        }
+
 
         if (barrier1 != null) barrier1.SetActive(true);
 
@@ -345,6 +355,12 @@ public class level1_1State : MonoBehaviour
             {
                 StartedDialog[3] = true;
                 if (Timeline != null) Timeline.Play();
+                        if (playerSwich_ != null && playerSwich_.playerAttack != null)
+        {
+            playerSwich_.playerAttack.Skill = skil;
+            playerSwich_.playerAttack.Ultimate = none;
+            kingattack.setnewSkill();
+        }
                 Time.timeScale = 0;
             }
         }
@@ -371,7 +387,7 @@ public class level1_1State : MonoBehaviour
     private void HandleHowToWalk()
     {
 
-        // ... (โค้ดที่เหลือของคุณ) ...
+
 
         if (UIthatnotshow != null)
         {
@@ -388,6 +404,7 @@ public class level1_1State : MonoBehaviour
         {
             playerSwich_.playerAttack.Skill = none;
             playerSwich_.playerAttack.Ultimate = none;
+            kingattack.setnewSkill();
         }
 
         if (checkbox != null && checkbox.Count > 3 && StartedDialog != null && StartedDialog.Count > 2 && dialogBehaviour != null)
@@ -480,7 +497,18 @@ public class level1_1State : MonoBehaviour
         {
             levelEnd.Instance.SortAndDisplayLeaderboard(500);
         }
-        Time.timeScale = 1;
+        Time.timeScale = 0;
+    }
+    public void unlockPlayer()
+    {
+                kingattack.enabled = true;
+        KingplayerMovement.enabled = true;
+    }
+    public void lockPlayer()
+    {
+        kingrb.velocity =new Vector2(0,0) ;
+        kingattack.enabled = false;
+        KingplayerMovement.enabled = false;
     }
 }
 

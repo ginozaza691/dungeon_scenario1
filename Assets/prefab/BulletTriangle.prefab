@@ -126,15 +126,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cd7ea0db83ea09e44b0280fdfb4c9e81, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  enemyFollowPlayer: {fileID: 0}
   speed: 3
-  dmg: 50
-  timeleft: 3
+  rotateSpeed: 200
+  lifeTime: 5
+  damage: 100
   Target: {fileID: 0}
-  destroyMask:
-    serializedVersion: 2
-    m_Bits: 192
-  healthManager: {fileID: 0}
 --- !u!68 &2792944381003011727
 EdgeCollider2D:
   m_ObjectHideFlags: 0

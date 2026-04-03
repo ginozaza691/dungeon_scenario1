@@ -154,17 +154,7 @@ public class GameSaveManager : MonoBehaviour
         }
     
     }
-    void Update()
-    {
-        if (Input.GetKeyDown(KeyCode.S))
-        {
-            SaveGame();
-        }
-        if (Input.GetKeyDown(KeyCode.L))
-        {
-            LoadGame();
-        }
-    }
+
     // ==========================================
     // 🛠️ เมนูลัดสำหรับนักพัฒนา (Developer Tools)
     // ==========================================

@@ -7,6 +7,7 @@ using UnityEngine.UI;
 
 public class HealthManager : MonoBehaviour
 {
+    public bool immune;
     public bool death;
     public float healthAmount;
     public float maxHealth;
@@ -27,9 +28,9 @@ public class HealthManager : MonoBehaviour
         }
     }
     public void takingDamage(float damage)
-    {
+    {if(!immune){
         healthAmount -= damage;
-        HealthPotionManager_.healthBarUpdate();
+        HealthPotionManager_.healthBarUpdate();}
     }
 }
 

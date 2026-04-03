@@ -7,6 +7,7 @@ using UnityEngine;
 
 public class skilluse : MonoBehaviour
 {
+    public Quaternion defaultq; 
     public PlayerMovement playerMove;
     public playerAttack playerAttack;
     public Transform piwpiwShootingPoint;
@@ -24,22 +25,6 @@ public class skilluse : MonoBehaviour
     public float lastUltimateTime;
     public float YoffsetUltimate;
     public float XoffsetUltimate;
-    void Start()
-    {
-        skillSo = playerAttack.Skill.skillObj.GetComponent<skillEffect>();
-        Yoffset = skillSo.Yoffset;
-        Xoffset = skillSo.Xoffset;
-        skillRange = skillSo.skillRange;
-        skillCoolDown = skillSo.rocketTime;
-        lastSkillTime = -skillCoolDown;
-
-        ultimate = playerAttack.Ultimate.skillObj.GetComponent<skillEffect>();
-        YoffsetUltimate = ultimate.Yoffset;
-        XoffsetUltimate = ultimate.Xoffset;
-        ultimateRange = ultimate.skillRange;
-        ultimateCoolDown = ultimate.rocketTime;
-        lastUltimateTime = -ultimateCoolDown;
-    }
 public void useskill()
 {
     if (skillSo == null || !CanUseSkill()) return;
@@ -54,8 +39,7 @@ public void useskill()
         piwpiwShootingPoint.position.z
     );
 
-    
-    GameObject skill = Instantiate(playerAttack.Skill.skillObj, spawnPos, Quaternion.identity);
+    GameObject skill = Instantiate(playerAttack.Skill.skillObj, spawnPos, defaultq);
 
    skillEffect effect = skill.GetComponent<skillEffect>();
     if (effect != null)
@@ -81,8 +65,7 @@ public void useUltimate()
         piwpiwShootingPoint.position.y + YoffsetUltimate,
         piwpiwShootingPoint.position.z
     );
-
-    GameObject ult = Instantiate(playerAttack.Ultimate.skillObj, spawnPos, Quaternion.identity);
+    GameObject ult = Instantiate(playerAttack.Ultimate.skillObj, spawnPos, defaultq);
     skillEffect effect = ult.GetComponent<skillEffect>();
 if (effect != null)
     {
@@ -97,11 +80,25 @@ if (effect != null)
 }
 public bool CanUseultimate()
     {
-        return Time.time >= lastUltimateTime + ultimateCoolDown;
+        if(Time.time >= lastUltimateTime + ultimateCoolDown && ultimate.name != "none")
+        {
+            return true;
+        }
+        else
+        {
+            return false;
+        }
     }
     public bool CanUseSkill()
 {
-    return Time.time >= lastSkillTime + skillCoolDown;
+    if(Time.time >= lastSkillTime + skillCoolDown&& skillSo.name != "none")
+        {
+            return true;
+        }
+        else
+        {
+            return false;
+        };
 }
     
     void OnDrawGizmos()
@@ -134,4 +131,21 @@ public float GetUltimateCooldownPercent()
     if (ultimateCoolDown <= 0) return 0;
     return GetUltimateCooldownRemaining() / ultimateCoolDown;
 }
+public void setnewSkill()
+    {
+        skillSo = playerAttack.Skill.skillObj.GetComponent<skillEffect>();
+        Yoffset = skillSo.Yoffset;
+        Xoffset = skillSo.Xoffset;
+        skillRange = skillSo.skillRange;
+        skillCoolDown = skillSo.rocketTime;
+        lastSkillTime = -skillCoolDown;
+ 
+
+        ultimate = playerAttack.Ultimate.skillObj.GetComponent<skillEffect>();
+        YoffsetUltimate = ultimate.Yoffset;
+        XoffsetUltimate = ultimate.Xoffset;
+        ultimateRange = ultimate.skillRange;
+        ultimateCoolDown = ultimate.rocketTime;
+        lastUltimateTime = -ultimateCoolDown;
+    }
 }

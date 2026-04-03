@@ -12,13 +12,14 @@ public Animator animator;
     public float rocketDamage;
     public float Yoffset;
     public float Xoffset;
+    public float minus;
     // private GameObject greenParticles;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
-        rb.velocity = -transform.right * speed;
+        rb.velocity = (minus*transform.right) * speed;
         Destroy(gameObject,rocketTime);
     }
 

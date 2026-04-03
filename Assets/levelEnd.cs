@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class levelEnd : MonoBehaviour
 {
@@ -88,4 +89,24 @@ public class levelEnd : MonoBehaviour
         string formattedTime = string.Format("{0:00}:{1:00}:{2:00}", hours, minutes, seconds); // เปลี่ยน . เป็น : จะดูเป็นเวลามากขึ้นครับ
         timemer.text = formattedTime;
     }
+ // จำเป็นต้องใช้เพื่อจัดการกับด่าน (Scene)
+
+
+
+    // ฟังก์ชันสำหรับเริ่มด่านใหม่
+    public void RestartLevel()
+    {
+        // โหลด Scene ปัจจุบันที่กำลังเล่นอยู่ขึ้นมาใหม่
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+    }
+
+    // ฟังก์ชันสำหรับกดออกจากเกม
+    public void ExitGame()
+    {
+        Debug.Log("ออกจากเกมแล้ว!"); // แสดงข้อความใน Console เพื่อให้รู้ว่าปุ่มทำงานตอนทดสอบใน Editor
+        
+        // คำสั่งปิดโปรแกรม
+        Application.Quit(); 
+    }
+
 }

@@ -31,6 +31,7 @@ public class playerAttack : MonoBehaviour
         playerStatus = GetComponent<PlayerStatus>();
         IsGrounded = GetComponent<isGrounded>();
         currentState = GetComponent<CurrentState>();
+        skilluse.setnewSkill();
     }
     void Update()
     {
@@ -161,7 +162,12 @@ public float GetUltimateCooldownRemaining()
 {
     return skilluse.GetUltimateCooldownRemaining();
 
-}}
+}
+public void setnewSkill()
+    {
+        skilluse.setnewSkill();
+    }
+}
 public enum buffType
 {
     atkBuff,

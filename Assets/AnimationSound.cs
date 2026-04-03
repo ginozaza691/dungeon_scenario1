@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class AnimationSound : MonoBehaviour
 {
-    public AudioSource audioSource; // ลาก Audio Source ตัวเองมาใส่ช่องนี้ใน Inspector
+    public AudioSource[] audioSource; // ลาก Audio Source ตัวเองมาใส่ช่องนี้ใน Inspector
 
     // ฟังก์ชันนี้แหละที่เราจะให้ Animation เรียกใช้
     public void PlayDeadSound() 
@@ -10,8 +10,8 @@ public class AnimationSound : MonoBehaviour
 
         if (audioSource != null)
         {
-            Debug.Log("Audio");
-            audioSource.Play();
+        for (int i = 0; i < audioSource.Length; i++){
+            audioSource[i].Play();}
         }
     }
 }

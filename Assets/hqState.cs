@@ -17,6 +17,8 @@ public class hqState : MonoBehaviour
     [SerializeField]DialogBehaviour dialogBehaviour;
     [SerializeField]DialogNodeGraph[] dialogNodeGraph;
     [SerializeField] bool[] diaStarted; 
+    [SerializeField] GameObject END;
+    bool opendEnd;
 
     void Start()
     {
@@ -37,6 +39,24 @@ playerspwner.Instance.SpawnCharacter(playerspwner.Instance.allplayerspawner[0]);
     }
     void Update()
     {
+         // 🌟 ระบบสลับ เปิด/ปิด UI ด้วยปุ่ม Escape
+        if (Input.GetKeyDown(KeyCode.Escape))
+        {
+            opendEnd = !opendEnd; // สลับค่า สลับจาก true เป็น false หรือ false เป็น true
+
+            if (opendEnd) 
+            {
+                // ถ้าเปิด UI
+                if (END != null) END.SetActive(true); // เปิดหน้าต่าง UI
+                End(); // ฟังก์ชันนี้มี Time.timeScale = 0 หยุดเวลาให้อยู่แล้ว
+            }
+            else 
+            {
+                // ถ้าปิด UI
+                if (END != null) END.SetActive(false); // ปิดหน้าต่าง UI
+                Time.timeScale = 1f; // ให้เกมกลับมาเดินปกติ
+            }
+        }
         switch (currentState)
         {   case State.None:
             NoneHadle();
@@ -137,8 +157,14 @@ playerspwner.Instance.SpawnCharacter(playerspwner.Instance.allplayerspawner[0]);
     {
         GameSaveManager.instance.isKnightUnlocked = true;
     }
-
-}
+    public void End()
+    {
+        if (levelEnd.Instance != null)
+        {
+            levelEnd.Instance.SortAndDisplayLeaderboard(500);
+        }
+        Time.timeScale = 0;
+}}
 public enum State
 {
     firstStart,

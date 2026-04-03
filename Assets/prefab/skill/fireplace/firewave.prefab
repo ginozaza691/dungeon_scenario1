@@ -10,10 +10,10 @@ GameObject:
   m_Component:
   - component: {fileID: 4086197164228412651}
   - component: {fileID: 7209003443717357063}
-  - component: {fileID: 8630985996645372487}
   - component: {fileID: -5585855589591277872}
   - component: {fileID: 7783061602475626857}
   - component: {fileID: 8324202199694632327}
+  - component: {fileID: -767818556411006546}
   m_Layer: 0
   m_Name: firewave
   m_TagString: Untagged
@@ -58,28 +58,6 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!114 &8630985996645372487
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3859907727308585858}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e08e4e0658a2f204aa6f211b1949b765, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  SanderName: 
-  speed: 3
-  animator: {fileID: 7209003443717357063}
-  rocketTime: 2
-  timeBeforeDispear: 2
-  rocketDamage: 100
-  skillRange: 0
-  Yoffset: 0
-  Xoffset: 0
-  rotation: 0
 --- !u!50 &-5585855589591277872
 Rigidbody2D:
   serializedVersion: 4
@@ -164,14 +142,34 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0bf530a27693b7640b37ccff3b339a0e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  skill1: {fileID: 8630985996645372487}
-  skillEffect2: {fileID: 0}
+  skill1: {fileID: 0}
+  skillEffect2: {fileID: -767818556411006546}
   SanderName: 
   SanderName1: 
   piwpiwShootingPoint: {fileID: 4086197164228412651}
   bulletPrefab: {fileID: 8780426207411820951, guid: 4965768d1cbe79940ba5c9cc0b079756, type: 3}
   spawnDistance: 0.6
   Yoffset: 0
+--- !u!114 &-767818556411006546
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3859907727308585858}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fc91f1aa45402d54fb7c5fcca351e4ba, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  SanderName: 
+  speed: 3
+  animator: {fileID: 0}
+  rocketTime: 2
+  rocketDamage: 100
+  Yoffset: 0
+  Xoffset: -1.6
+  minus: 1
 --- !u!1 &5722890108698522327
 GameObject:
   m_ObjectHideFlags: 0

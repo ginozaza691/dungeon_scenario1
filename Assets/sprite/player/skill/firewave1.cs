@@ -15,15 +15,15 @@ public class firewave1 : MonoBehaviour
     {
         skillEffect_ = GetComponent<skillEffect>(); 
         SanderName = skillEffect_.SanderName;
-        Yoffset = bulletPrefab.GetComponent<skillEffect>().Yoffset;
-        Xoffset = bulletPrefab.GetComponent <skillEffect>().Xoffset;
+        Yoffset = bulletPrefab.GetComponent<skillEffect1>().Yoffset;
+        Xoffset = bulletPrefab.GetComponent <skillEffect1>().Xoffset;
         useskill();
     }
     public void useskill()
     {
    GameObject  fire1 =  Instantiate(bulletPrefab,new Vector3(piwpiwShootingPoint.position.x+Xoffset,piwpiwShootingPoint.position.y+Yoffset,piwpiwShootingPoint.position.z), transform.rotation);
     GameObject fire2 = Instantiate(bulletPrefab1,new Vector3(piwpiwShootingPoint.position.x+Xoffset,piwpiwShootingPoint.position.y+Yoffset,piwpiwShootingPoint.position.z), transform.rotation);
-     skillEffect fire11 = fire1.GetComponent<skillEffect>();
+     skillEffect1 fire11 = fire1.GetComponent<skillEffect1>();
      skillEffect1 fire22 = fire2.GetComponent<skillEffect1>();
 if (fire11 != null)
     {

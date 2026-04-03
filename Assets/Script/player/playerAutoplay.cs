@@ -89,7 +89,7 @@ void Start()
     void Update()
 {
 speed = playerStatus.walkspeed;
-        if (Input.GetKeyDown(KeyCode.S) && IsGrounded_.isPlatform())
+        if (Input.GetKeyDown(KeyCode.S) && IsGrounded_.isPlatformAboveHead)
         {
             Transform leader = playerSwich.CurrentLeader;
             TeleportToTarget(leader.position);

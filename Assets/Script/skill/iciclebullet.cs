@@ -15,30 +15,28 @@ public class iciclebullet : MonoBehaviour
     void Awake()
     {
         animator = GetComponent<Animator>();
-    rb = GetComponent<Rigidbody2D>();
+    }
+    void Start()
+    {
     }
 
-
-    void OnTriggerEnter2D(Collider2D collision)
+   void OnTriggerEnter2D(Collider2D collision)
     {
-     
-        float facingDir = Mathf.Sign(transform.localScale.x);
-
-
-        Vector2 checkPosition = new Vector2(this.transform.position.x + (offsetx * facingDir), this.transform.position.y + offsety);
-        Vector2 boxSize = new Vector2(2f, 0.5f);
-
-       
-        hit = Physics2D.OverlapBox(checkPosition, boxSize, 0f, layerMask);
-
-        if (collision.TryGetComponent(out MonsterHealthBar monsterHealth))
+        // เช็คว่า Object ที่กระสุนวิ่งไปชน (collision) อยู่ใน LayerMask ที่เราตั้งไว้หรือไม่
+        if (((1 << collision.gameObject.layer) & layerMask) != 0)
         {
-            rb.velocity = Vector2.zero;
-            animator.SetTrigger("hit");
-        }
-        else if (hit)
-        {
-            animator.SetTrigger("hit");
+            
+            // สั่งเล่นแอนิเมชัน
+            if (animator != null)
+            {
+                animator.SetTrigger("hit");
+            }
+
+            // (แถม) ถ้าอยากให้กระสุนหยุดวิ่งตอนชน ให้เซ็ตความเร็วเป็น 0 ตรงนี้ได้เลยครับ
+            if (rb != null)
+            {
+                rb.velocity = Vector2.zero;
+            }
         }
     }
 

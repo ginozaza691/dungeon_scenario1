@@ -25,7 +25,7 @@ MonoBehaviour:
     CharacterName: Maid
     Text: Their role is that of pawns though somewhat weak, they are a valuable allies
       for you in exploring the dungeon and strictly following your orders.
-    CharacterSprite: {fileID: 21300000, guid: 202f2f1eaa743274cb5b1ca6449631dc, type: 3}
+    CharacterSprite: {fileID: 21300000, guid: 94ef56637063bf54b9a1f837deae94bf, type: 3}
   ParentNodes:
   - {fileID: -5394370240033257425}
   ChildNode: {fileID: -5174148892640483452}
@@ -57,7 +57,7 @@ MonoBehaviour:
   _sentence:
     CharacterName: Maid
     Text: Player, you should have met your team by now, right?
-    CharacterSprite: {fileID: 21300000, guid: 202f2f1eaa743274cb5b1ca6449631dc, type: 3}
+    CharacterSprite: {fileID: 21300000, guid: 94ef56637063bf54b9a1f837deae94bf, type: 3}
   ParentNodes:
   - {fileID: -5297510262486619619}
   ChildNode: {fileID: -7701382223021613680}
@@ -90,7 +90,8 @@ MonoBehaviour:
     CharacterName: '*phone*'
     Text: RING RING RING
     CharacterSprite: {fileID: 0}
-  ParentNodes: []
+  ParentNodes:
+  - {fileID: 8156884329131541056}
   ChildNode: {fileID: -5394370240033257425}
   _isExternalFunc: 0
   _externalFunctionName: 
@@ -120,7 +121,7 @@ MonoBehaviour:
   _sentence:
     CharacterName: Maid
     Text: Finally, good luck with your mission.
-    CharacterSprite: {fileID: 21300000, guid: 202f2f1eaa743274cb5b1ca6449631dc, type: 3}
+    CharacterSprite: {fileID: 21300000, guid: 94ef56637063bf54b9a1f837deae94bf, type: 3}
   ParentNodes:
   - {fileID: -7701382223021613680}
   ChildNode: {fileID: 1408708885488297888}
@@ -128,6 +129,32 @@ MonoBehaviour:
   _externalFunctionName: 
   CharacterNameKey: 
   SentenceTextKey: 
+--- !u!114 &-356137128802010854
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 54f4b3c64aaf434ea0df52154c1c7680, type: 3}
+  m_Name: External Function Node
+  m_EditorClassIdentifier: 
+  NodeGraph: {fileID: 11400000}
+  Rect:
+    serializedVersion: 2
+    x: 1291.2
+    y: 369.2
+    width: 190
+    height: 80
+  IsDragging: 1
+  IsSelected: 0
+  _functionName: unlockPlayer
+  _description: 
+  ParentNodes:
+  - {fileID: 8908020762409512138}
+  ChildNode: {fileID: 0}
 --- !u!114 &11400000
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -147,6 +174,8 @@ MonoBehaviour:
   - {fileID: -5174148892640483452}
   - {fileID: 1408708885488297888}
   - {fileID: 8908020762409512138}
+  - {fileID: -356137128802010854}
+  - {fileID: 8156884329131541056}
   VariablesConfig: {fileID: 11400000, guid: 0ac7521342518e946a09382f11854b5d, type: 2}
   _localizationTableName: 
   _characterNamesLocalizationName: 
@@ -185,6 +214,31 @@ MonoBehaviour:
   _externalFunctionName: 
   CharacterNameKey: 
   SentenceTextKey: 
+--- !u!114 &8156884329131541056
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 54f4b3c64aaf434ea0df52154c1c7680, type: 3}
+  m_Name: External Function Node
+  m_EditorClassIdentifier: 
+  NodeGraph: {fileID: 11400000}
+  Rect:
+    serializedVersion: 2
+    x: 216.8
+    y: 412.40002
+    width: 190
+    height: 80
+  IsDragging: 0
+  IsSelected: 1
+  _functionName: lockPlayer
+  _description: 
+  ParentNodes: []
+  ChildNode: {fileID: -5297510262486619619}
 --- !u!114 &8908020762409512138
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -212,7 +266,7 @@ MonoBehaviour:
     CharacterSprite: {fileID: 0}
   ParentNodes:
   - {fileID: 1408708885488297888}
-  ChildNode: {fileID: 0}
+  ChildNode: {fileID: -356137128802010854}
   _isExternalFunc: 0
   _externalFunctionName: 
   CharacterNameKey: 

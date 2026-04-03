@@ -4,11 +4,14 @@ using System.Collections.Generic;
 using UnityEngine;
 
 public class level4 : MonoBehaviour
-{
+{public static level4 Instance; 
     public level4_ CurrentState;
     bool opend;
     [SerializeField] GameObject opendEnd;
     // Start is called before the first frame update
+    private void Awake() {
+        Instance = this;
+    }
     void Start()
     {
         if (TeamManager.Instance != null && TeamManager.Instance.selectedCharacterIDs.Count > 0)

@@ -169,6 +169,7 @@ MonoBehaviour:
   rocketDamage: 100
   Yoffset: 0
   Xoffset: 0
+  minus: -1
 --- !u!1 &5722890108698522327
 GameObject:
   m_ObjectHideFlags: 0
