@@ -9988,10 +9988,6 @@ PlayableDirector:
   m_SceneBindings:
   - key: {fileID: -5888375309234075609, guid: 09ce2fdce1ab7a1428542caeff49113f, type: 2}
     value: {fileID: 1970840832}
-  - key: {fileID: 4888170024621267500, guid: 09ce2fdce1ab7a1428542caeff49113f, type: 2}
-    value: {fileID: 520660001}
-  - key: {fileID: -833158174819720814, guid: 09ce2fdce1ab7a1428542caeff49113f, type: 2}
-    value: {fileID: 271522517}
   - key: {fileID: -7826504721700802735, guid: 09ce2fdce1ab7a1428542caeff49113f, type: 2}
     value: {fileID: 1326286284}
   - key: {fileID: 6824835795078957699, guid: 09ce2fdce1ab7a1428542caeff49113f, type: 2}
@@ -10004,6 +10000,14 @@ PlayableDirector:
     value: {fileID: 190430765}
   - key: {fileID: -1856704941490844769, guid: 09ce2fdce1ab7a1428542caeff49113f, type: 2}
     value: {fileID: 2012025012}
+  - key: {fileID: -1318498288851887436, guid: 09ce2fdce1ab7a1428542caeff49113f, type: 2}
+    value: {fileID: 819488787}
+  - key: {fileID: -3466417450878815851, guid: 09ce2fdce1ab7a1428542caeff49113f, type: 2}
+    value: {fileID: 206307321}
+  - key: {fileID: -3817583988669079702, guid: 09ce2fdce1ab7a1428542caeff49113f, type: 2}
+    value: {fileID: 1583788737}
+  - key: {fileID: -5031075220217419713, guid: 09ce2fdce1ab7a1428542caeff49113f, type: 2}
+    value: {fileID: 1054198824}
   m_ExposedReferences:
     m_References: []
 --- !u!4 &436940327
