@@ -4744,8 +4744,8 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1671246657}
-        m_TargetAssemblyTypeName: GameSaveManager, Assembly-CSharp
+      - m_Target: {fileID: 862424169}
+        m_TargetAssemblyTypeName: UInavigate, Assembly-CSharp
         m_MethodName: NewGame
         m_Mode: 1
         m_Arguments:
@@ -6933,7 +6933,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &707356539
 RectTransform:
   m_ObjectHideFlags: 0
@@ -7014,9 +7014,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 862424164}
-        m_TargetAssemblyTypeName: levelEnd, Assembly-CSharp
-        m_MethodName: 
+      - m_Target: {fileID: 707356540}
+        m_TargetAssemblyTypeName: UIButtonNavigate, Assembly-CSharp
+        m_MethodName: OnButtonClicked
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}

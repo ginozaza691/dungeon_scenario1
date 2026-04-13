@@ -151,7 +151,7 @@ public class GameSaveManager : MonoBehaviour
         else
         {
             Debug.Log("⚠️ ไม่พบไฟล์เซฟ เริ่มต้นเกมใหม่ด้วยค่าเริ่มต้น");
-            // ถ้าไม่เจอไฟล์เซฟ จะปล่อยให้ใช้ค่าตั้งต้นที่คุณตั้งไว้ใน Inspector ครับ
+            ResetValuesToDefault();
         }
     
     }
@@ -180,10 +180,31 @@ public class GameSaveManager : MonoBehaviour
         SaveGame();
         Debug.Log("💾 บังคับเซฟค่าจาก Inspector ลงไฟล์ JSON แล้ว!");
     }
-    public void NewGame()
+    // ==========================================
+    // 🔄 ฟังก์ชันสำหรับ รีเซ็ตค่าเริ่มต้น (New Game)
+    // ==========================================
+    public void ResetValuesToDefault()
     {
-       // Debug.Log("ffff");
-        DeleteSaveFile();
-        clickScnceHQ.Instance.LoadMyScene(5);;
+        currentHealthPotion = 0; // หรือใส่จำนวนเริ่มต้นที่ต้องการ
+        money = 0;
+        
+        isBishopUnlocked = false;
+        isKnightUnlocked = false;
+        hotEvent = false;
+
+        isShopUnlocked = false;
+        isBishopEvent1Done = false;
+        isBishopEvent2Done = false;
+        isKnightEvent1Done = false;
+
+        isLevel1Unlocked = true; // ด่าน 1 ต้องเปิดไว้เสมอ
+        isLevel2Unlocked = false;
+        isLevel3Unlocked = false;
+        isLevel4Unlocked = false;
+
+        firstStart = false; // สมมติว่า true คือเริ่มเกมครั้งแรก
+        goToTurea = false;
+
+        Debug.Log("🔄 รีเซ็ตตัวแปรทั้งหมดกลับเป็นค่าเริ่มต้นของ New Game แล้ว!");
     }
 }

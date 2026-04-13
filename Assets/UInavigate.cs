@@ -84,4 +84,11 @@ public class UInavigate : MonoBehaviour
         Debug.LogWarning($"หา GameObject ของ {type} ไม่เจอ! ลืมลากใส่ List หรือเปล่าครับ?");
         return null;
     }
+    public void NewGame()
+    {
+       // Debug.Log("ffff");
+        GameSaveManager.instance.DeleteSaveFile();
+        GameSaveManager.instance.LoadGame();
+        clickScnceHQ.Instance.LoadMyScene(5);
+    }
 }
