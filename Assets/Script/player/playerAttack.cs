@@ -3,10 +3,12 @@ using System.Collections.Generic;
 using System.Xml.Schema;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class playerAttack : MonoBehaviour
 {
-    [SerializeField]public PlayerStatus playerStatus;
+    public PlayerStatus playerStatus;
+    [SerializeField] private playerSwich PlayerSwitch;
     
     public SkillDatabaseSO Skill;
     public SkillDatabaseSO Ultimate;
@@ -32,6 +34,7 @@ public class playerAttack : MonoBehaviour
         IsGrounded = GetComponent<isGrounded>();
         currentState = GetComponent<CurrentState>();
         skilluse.setnewSkill();
+        PlayerSwitch = GameObject.Find("playerSwitcher").GetComponent<playerSwich>();
     }
     void Update()
     {
@@ -56,12 +59,18 @@ public class playerAttack : MonoBehaviour
             skill(this.attkanimator,buffType.normalAttack);
             skilluse.useskill();
         }}
+
+        // Check Ultimate Use
+
+        // if use ultimate in other scene not level1 scene
         if (Input.GetKeyDown(KeyCode.L) && currentState.botPlayerState == BotPlayerState.playingcharecter)
         {
             if(skilluse.CanUseultimate()){
             ultimate(attkanimator,0,buffType.atkBuff);
             skilluse.useUltimate();}
         }
+
+        
     }
     void OnTriggerEnter2D(Collider2D swordCollider2D)
     {

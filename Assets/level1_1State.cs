@@ -326,6 +326,7 @@ public class level1_1State : MonoBehaviour
                 
                 if (playerSwich_ != null && playerSwich_.playerAttack != null)
                 {
+                    playerSwich_.SwitchLeader(0);
                     playerSwich_.playerAttack.Ultimate = ultimate;
                     kingattack.setnewSkill();
                 }

@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using Pathfinding;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public enum BotPlayerState
@@ -33,6 +34,7 @@ public class CurrentState : MonoBehaviour
     if (playerAutoplay.isLeader)
     {
         botPlayerState = BotPlayerState.playingcharecter;
+            Debug.Log($"{transform.name} State = {botPlayerState}");
         return;
     }
     if (Target != null)
