@@ -38,7 +38,7 @@ public bool IsFacingRight => visualRoot.localScale.x > 0;
 [SerializeField] private Transform groundAheadCheck;
 [SerializeField] private LayerMask groundLayer;
 [SerializeField] float offsetX = 0.6f;
-[SerializeField] float stopDistance = 0.1f;
+[SerializeField] float stopDistance = 0.2f;
 [SerializeField] AIPath aIPath;
 public float moveDir;
 [SerializeField] TargetFinder targetFinder;
@@ -225,61 +225,57 @@ public void SetFacing(bool faceRight)
 void IdleState()
 {
     aIPath.enabled = false;
-    if (isLeader) return;
-    if (playerSwich == null) return;
+    if (isLeader || playerSwich == null) return;
 
     Transform leader = playerSwich.CurrentLeader;
     if (leader == null) return;
 
     leaderHistory = leader.GetComponent<LeaderPositionHistory>();
-    if (leaderHistory == null) return;
-
-    if (leaderHistory.frames.Count <= followIndex)
-        return;
+    if (leaderHistory == null || leaderHistory.frames.Count <= followIndex) return;
 
     LeaderFrame frame = leaderHistory.frames[followIndex];
+    Vector2 followPos = frame.position;
+
+   
+    float dirX = followPos.x - rb.position.x;
+    float dist = Mathf.Abs(dirX);
+    float moveDir = Mathf.Sign(dirX);
+
     bool faceRight = frame.faceRight;
 
-    
+
     if (State.Target != null)
     {
-        float dirToTarget = State.Target.transform.position.x - rb.position.x;
-        faceRight = dirToTarget > 0;
+
+        faceRight = (State.Target.transform.position.x - rb.position.x) > 0;
     }
+    else if (dist > stopDistance)
+    {
+
+        faceRight = dirX > 0;
+    }
+
 
     SetFacing(faceRight);
     FlipCheckPoint(faceRight ? 1 : -1);
 
-    Vector2 followPos = frame.position;
-    float dir = followPos.x - rb.position.x;
-    float moveDir = Mathf.Sign(dir);
-    float dist = Mathf.Abs(dir);
 
-    // walk
     if (dist > stopDistance && IsGrounded())
     {
+ 
         rb.velocity = new Vector2(moveDir * speed, rb.velocity.y);
     }
-    // stand still
     else if (IsGrounded())
     {
+
         rb.velocity = new Vector2(0, rb.velocity.y);
     }
-    if(dir > lineofsite)
-        {
-            rb.MovePosition(followPos);
-        }
 
-if (State.Target != null)
-{
-    float dirToTarget = State.Target.transform.position.x - rb.position.x;
-    faceRight = dirToTarget > 0;
-}
-else
-{
-    faceRight = frame.faceRight;
-}
 
+    if (Vector2.Distance(transform.position, followPos) > lineofsite) 
+    {
+        rb.MovePosition(followPos);
+    }
 
 
     if (frame.isJumping && !lastLeaderJump && IsGrounded())
@@ -287,9 +283,42 @@ else
         Jump(moveDir);
     }
 
-    animator.SetBool("jump", !IsGrounded());
-    animator.SetBool("walking", rb.velocity.x != 0);
 
+    animator.SetBool("jump", !IsGrounded());
+    
+
+    bool currentWalkingState = animator.GetBool("walking");
+
+    if (currentWalkingState)
+    {
+
+        if (dist <= stopDistance)
+        {
+            currentWalkingState = false;
+        }
+    }
+    else
+    {
+
+        float startWalkBuffer = 0.5f;
+        if (dist > stopDistance + startWalkBuffer)
+        {
+            currentWalkingState = true;
+        }
+    }
+
+
+    if (currentWalkingState && IsGrounded())
+    {
+        rb.velocity = new Vector2(moveDir * speed, rb.velocity.y);
+    }
+    else if (IsGrounded())
+    {
+        rb.velocity = new Vector2(0, rb.velocity.y);
+    }
+
+
+    animator.SetBool("walking", currentWalkingState);
     lastLeaderJump = frame.isJumping;
 }
 private void LookAtTarget()

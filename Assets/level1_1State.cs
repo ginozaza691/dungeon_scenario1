@@ -64,7 +64,7 @@ public class level1_1State : MonoBehaviour
 
     void Start()
     {
-
+        Time.timeScale = 1;
         if (TeamManager.Instance != null && TeamManager.Instance.selectedCharacterIDs.Count > 0)
         {
 

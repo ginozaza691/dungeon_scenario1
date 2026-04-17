@@ -21,7 +21,7 @@ public GameObject[] monsters;
     }
     void Start()
     {
-        openCloseWindow.ToggleOpenClose();
+        StartCoroutine(startUI());
         if (TeamManager.Instance != null && TeamManager.Instance.selectedCharacterIDs.Count > 0)
         {
             for (int i = 0; i < TeamManager.Instance.selectedCharacterIDs.Count; i++)
@@ -141,7 +141,12 @@ public GameObject[] monsters;
         if (allDead)
         {
             monterallded = true;
-}}}
+}}IEnumerator startUI()
+    {
+        openCloseWindow.ToggleOpenClose();
+        yield return new WaitForSeconds(2);
+        openCloseWindow.ToggleOpenClose();
+    }}
 public enum level2State_
 {
     Start,

@@ -12940,7 +12940,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: d46b978df573bcd40bac9eb2f912fc3e, type: 2}
   - {fileID: 11400000, guid: ccdf14ff91725e14b96700773d515e44, type: 2}
   - {fileID: 11400000, guid: 59823e919dff60f4b95b27af32683b9d, type: 2}
-  - {fileID: 11400000, guid: 7f3395ac068a3c54db1060f92194d893, type: 2}
+  - {fileID: 11400000, guid: 7cfccaead251b684c8504fb44a43b84a, type: 2}
   spwanpoint: {fileID: 675992843}
   spawnPoint2: {fileID: 162390154}
 --- !u!1 &682163217

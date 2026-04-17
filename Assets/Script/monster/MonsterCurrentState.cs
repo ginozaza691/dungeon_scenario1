@@ -15,7 +15,6 @@ public class MonsterCurrentState : MonoBehaviour
 {
    //[SerializeField] AIPath aIPath;
    [SerializeField] EnemyFollowPlayer enemyFollowPlayer;
-    ABPath ai;
     [SerializeField] public MonsterBotPlayerState monsterBotPlayerState;
     public GameObject Target;
     [SerializeField] MonsterTargetFinder TargetFinder;
