@@ -71,7 +71,7 @@ public class TargetFinder : MonoBehaviour
         }
     }
 
-    private void ClearCurrentTarget()
+    public void ClearCurrentTarget()
     {
         if (Target != null)
         {

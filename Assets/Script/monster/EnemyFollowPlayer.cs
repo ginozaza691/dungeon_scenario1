@@ -71,21 +71,17 @@ public class EnemyFollowPlayer : MonoBehaviour
     
     void moving()
     {
-        // 🌟 ดึงเป้าหมายมาคำนวณทิศทางและการหันหน้า "เสมอ" ไม่ว่าจะเดินพื้นหรือบิน
         if (targetFinder.Target == null) return;
         target = targetFinder.Target.transform;
 
         float dir = target.position.x - rb.position.x;
-        
         moveDir = Mathf.Sign(dir); 
         isFacingRight = moveDir > 0;
 
-        // เรียกให้หันหน้าหาผู้เล่น
         FacePlayer();
 
         if(!fly)
         {
-            // --- LOGIC สำหรับมอนสเตอร์เดินพื้น ---
             aIPath.enabled = false;
 
             float dist = Mathf.Abs(dir);
@@ -114,29 +110,31 @@ public class EnemyFollowPlayer : MonoBehaviour
                 animator.SetBool("walk", true);
             }
 
-            rb.velocity = new Vector2(horizontalVelocity, rb.velocity.y);
+    
+            bool shouldJump = IsGrounded() && IsLedgeAhead() && horizontalVelocity != 0;
 
-            if (IsGrounded() && IsLedgeAhead() && horizontalVelocity != 0)
+
+            if (IsGrounded() && !shouldJump)
+            {
+                rb.velocity = new Vector2(horizontalVelocity, rb.velocity.y);
+            }
+
+            if (shouldJump)
             {
                 Jump(moveDir);
             }
         }
         else
         {
-            // --- LOGIC สำหรับมอนสเตอร์บิน ---
             aIPath.enabled = true;
-            aIPath.canMove = true; // เปิดให้เดิน
-            
-            // 🌟 อัปเดตเป้าหมายให้ A* บินไปหาด้วย
+            aIPath.canMove = true; 
             aIPath.destination = target.position; 
-            
-            // ถ้ามีแอนิเมชันบิน สามารถสั่ง set bool ตรงนี้ได้เลยครับ (ถ้าใช้ parameter "walk" ร่วมกันก็เปิดไว้ได้)
             animator.SetBool("walk", true);
         }
     }
-
    void attacking()
     {
+        rb.velocity = Vector3.zero;
         if (targetFinder.Target == null) return;
         target = targetFinder.Target.transform;
 
@@ -188,16 +186,24 @@ public class EnemyFollowPlayer : MonoBehaviour
     {
         if (srd != null)
         {
-            // ถ้า Sprite วาดต้นฉบับหันไปทางซ้าย ให้ใช้: srd.flipX = isFacingRight;
-            // ถ้า Sprite วาดต้นฉบับหันไปทางขวา ให้ใช้: srd.flipX = !isFacingRight;
-            
+            // พลิก Sprite
             srd.flipX = !isFacingRight; 
+        }
+
+        // 🌟 สลับฝั่งจุดเช็คหลุม (groundAheadCheck) ตามหน้ามอนสเตอร์
+        if (groundAheadCheck != null)
+        {
+            Vector3 pos = groundAheadCheck.localPosition;
+            // ใช้ Mathf.Abs เพื่อดึงค่าบวกเสมอ แล้วคูณทิศทาง (ขวา=1, ซ้าย=-1)
+            pos.x = Mathf.Abs(pos.x) * (isFacingRight ? 1f : -1f);
+            groundAheadCheck.localPosition = pos;
         }
     }
 
     // ===================== JUMP =====================
     void Jump(float dir)
     {
+        Debug.Log("jumped");
         rb.velocity = new Vector2(rb.velocity.x, 0f);
 
         rb.AddForce(Vector2.up * jumpPower, ForceMode2D.Impulse);

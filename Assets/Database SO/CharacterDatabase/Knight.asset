@@ -20,4 +20,4 @@ MonoBehaviour:
   chaBaseDmg: 1000
   chaBaseDfs: 0
   meleeSpeed: 2
-  walkSpeed: 10
+  walkSpeed: 8

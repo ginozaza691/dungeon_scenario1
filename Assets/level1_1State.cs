@@ -258,6 +258,7 @@ public class level1_1State : MonoBehaviour
             GameSaveManager_.money =+500;
             GameSaveManager_.isBishopUnlocked = Bn1;
             GameSaveManager_.isKnightUnlocked = Bn2;
+            GameSaveManager_.isBishopEvent1Done = true;
             GameSaveManager_.SaveGame();
         StartedDialog[6] = true;
         }}
@@ -322,6 +323,7 @@ public class level1_1State : MonoBehaviour
 
             if (wolfpackhealth != null && wolfpackhealth.healthAmount <= wolfpackhealth.maxHealth * 0.15)
             {
+                if(playerSwich_.playerSwicth()) playerSwich_.SwitchLeader(0);
                 if (status != null) status.immune = true;
                 
                 if (playerSwich_ != null && playerSwich_.playerAttack != null)
@@ -340,7 +342,7 @@ public class level1_1State : MonoBehaviour
 
     private void HandleHowToUseSkill()
     {
-        // ว่างไว้ตามเดิม
+ 
     }
 
     private void HandleGetAttackByWolf1()

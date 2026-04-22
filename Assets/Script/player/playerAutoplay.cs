@@ -9,7 +9,8 @@ using UnityEngine.Analytics;
 
 public class playerAutoplay : MonoBehaviour
 {
-    [SerializeField]private PlayerStatus playerStatus;
+    [SerializeField]private PlayerStatus playerStatus;
+    [SerializeField]float startWalkBuffer = 0.5f;
 playerAttack PlayerAttack;
 [SerializeField]private CurrentState State;
 public Animator animator;
@@ -40,291 +41,369 @@ public bool IsFacingRight => visualRoot.localScale.x > 0;
 [SerializeField] float offsetX = 0.6f;
 [SerializeField] float stopDistance = 0.2f;
 [SerializeField] AIPath aIPath;
+
+private bool isAIPathPaused = false;
 public float moveDir;
 [SerializeField] TargetFinder targetFinder;
 public Transform GetVisualRoot() => visualRoot;
 void Start()
 {
-    playerStatus = GetComponent<PlayerStatus>();
-    playerSwich = GameObject.Find("playerSwitcher").GetComponent<playerSwich>();
-    IsGrounded_ = GetComponent<isGrounded>();
-    baseScaleX = Mathf.Abs(transform.localScale.x);
-    PlayerAttack = GetComponent<playerAttack>();
-    aIPath = GetComponentInChildren<AIPath>();
-    State = GetComponent<CurrentState>();
-    aIPath.maxSpeed = speed;
-   rb.freezeRotation = true;
-   if(PlayerAttack.bullet){
-   nextFireTime = PlayerAttack.meleeSpeed;
-   fireRate = PlayerAttack.meleeSpeed;
-   bullet = PlayerAttack.bullet.bullet;
-   bulletParent = PlayerAttack.piwpiwpoint.transform.gameObject;}
+    playerStatus = GetComponent<PlayerStatus>();
+    playerSwich = GameObject.Find("playerSwitcher").GetComponent<playerSwich>();
+    IsGrounded_ = GetComponent<isGrounded>();
+    baseScaleX = Mathf.Abs(transform.localScale.x);
+    PlayerAttack = GetComponent<playerAttack>();
+    aIPath = GetComponentInChildren<AIPath>();
+    State = GetComponent<CurrentState>();
+    aIPath.maxSpeed = speed;
+   rb.freezeRotation = true;
+   if(PlayerAttack.bullet){
+   nextFireTime = PlayerAttack.meleeSpeed;
+   fireRate = PlayerAttack.meleeSpeed;
+   bullet = PlayerAttack.bullet.bullet;
+   bulletParent = PlayerAttack.piwpiwpoint.transform.gameObject;}
 }
-    void FixedUpdate()
+    void FixedUpdate()
 {
 
-    switch (State.botPlayerState)
-    {
-        case BotPlayerState.Idle:
-            IdleState();
-            break;
+    switch (State.botPlayerState)
+    {
+        case BotPlayerState.Idle:
+            IdleState();
+            break;
 
-        case BotPlayerState.ready:
-            //ReadyState();
-            break;
+        case BotPlayerState.ready:
+            //ReadyState();
+            break;
 
-        case BotPlayerState.moving:
-            MovingState();
-            break;
+        case BotPlayerState.moving:
+            MovingState();
+            break;
 
-        case BotPlayerState.attacking:
-            AttackingState();
-            break;
+        case BotPlayerState.attacking:
+            AttackingState();
+            break;
 
-        case BotPlayerState.playingcharecter:
-            PlayingCharacterState();
-            break;
-    }
-    }
-    void Update()
+        case BotPlayerState.playingcharecter:
+            PlayingCharacterState();
+            break;
+    }
+    }
+    void Update()
 {
 speed = playerStatus.walkspeed;
-        if (Input.GetKeyDown(KeyCode.S) && IsGrounded_.isPlatformAboveHead)
-        {
-            Transform leader = playerSwich.CurrentLeader;
-            TeleportToTarget(leader.position);
-        }
+        if (Input.GetKeyDown(KeyCode.S) && IsGrounded_.isPlatformAboveHead)
+        {
+            Transform leader = playerSwich.CurrentLeader;
+            TeleportToTarget(leader.position);
+        }
 if (outOfRange())
-    {
-        Transform leader = playerSwich.CurrentLeader;
-        TeleportToTarget(leader.position);
-    }
+    {
+        Transform leader = playerSwich.CurrentLeader;
+        TeleportToTarget(leader.position);
+    }
 }
 public bool outOfRange()
-    {
-        if (isLeader || playerSwich == null) return false;
+    {
+        if (isLeader || playerSwich == null) return false;
 
-    Transform leader = playerSwich.CurrentLeader;
-    if (leader == null) return false;
-        float distanceToLeader = Vector2.Distance(transform.position, leader.position);
-       return(distanceToLeader > lineofsite);
-    }
+    Transform leader = playerSwich.CurrentLeader;
+    if (leader == null) return false;
+        float distanceToLeader = Vector2.Distance(transform.position, leader.position);
+       return(distanceToLeader > lineofsite);
+    }
 public void TeleportToTarget(Vector3 targetPos)
 {
 
-    rb.velocity = Vector2.zero;
-    
+    rb.velocity = Vector2.zero;
+    
 
-    transform.position = targetPos;
+    transform.position = targetPos;
 
-    if (aIPath != null)
-    {
-        aIPath.Teleport(targetPos);
-    }
-    if (leaderHistory != null)
-    {
-        leaderHistory.frames.Clear();
-    }
+    if (aIPath != null)
+    {
+        aIPath.Teleport(targetPos);
+    }
+    if (leaderHistory != null)
+    {
+        leaderHistory.frames.Clear();
+    }
 }
 
-    private void PlayingCharacterState()
-    {
-        aIPath.enabled = false;
-    }
+    private void PlayingCharacterState()
+    {
+        aIPath.enabled = false;
+    }
 
-    private void AttackingState()
+    private void AttackingState()
 {
 if (targetFinder.Target == null) return;
 target = targetFinder.Target.transform;
-    float dir = target.position.x - rb.position.x;
-    aIPath.enabled = true;
-    moveDir = Mathf.Sign(dir); 
-    float dist = Mathf.Abs(dir);
-    LookAtTarget(); 
-    if (PlayerAttack != null)
-    {
-        PlayerAttack.attack(PlayerAttack.attkanimator, PlayerAttack.meleeSpeed);
-        if(PlayerAttack.skilluse.CanUseSkill())
-       {
-       PlayerAttack.skill(PlayerAttack.attkanimator,buffType.normalAttack);
-       PlayerAttack.skilluse.useskill();
-       }
-        if (PlayerAttack.canuseUltimate())
-        {
-        PlayerAttack.ultimate(PlayerAttack.attkanimator,PlayerAttack.ultimatedmg,buffType.normalAttack);
-        PlayerAttack.skilluse.useUltimate();
-        }
-    if(bullet != null && bulletParent != null){
-            if (dist <= AttackRange && Time.time > nextFireTime && dist < lineofsite)
-            {
-                Fire();
-            }
-        }
-    }
+    float dir = target.position.x - rb.position.x;
+    aIPath.enabled = true;
+    moveDir = Mathf.Sign(dir); 
+    float dist = Mathf.Abs(dir);
+    LookAtTarget(); 
+    if (PlayerAttack != null)
+    {
+        PlayerAttack.attack(PlayerAttack.attkanimator, PlayerAttack.meleeSpeed);
+        if(PlayerAttack.skilluse.CanUseSkill())
+       {
+       PlayerAttack.skill(PlayerAttack.attkanimator,buffType.normalAttack);
+       PlayerAttack.skilluse.useskill();
+       }
+        if (PlayerAttack.canuseUltimate())
+        {
+        PlayerAttack.ultimate(PlayerAttack.attkanimator,PlayerAttack.ultimatedmg,buffType.normalAttack);
+        PlayerAttack.skilluse.useUltimate();
+        }
+    if(bullet != null && bulletParent != null){
+            if (dist <= AttackRange && Time.time > nextFireTime && dist < lineofsite)
+            {
+                Fire();
+            }
+        }
+    }
 }
 private void Fire()
-    {
-        PlayerAttack.fire(moveDir);
-        nextFireTime = Time.time + fireRate;
-    }
-    private void MovingState()
-    {
-        aIPath.enabled = true;
-        LookAtTarget();
-    }
+    {
+        PlayerAttack.fire(moveDir);
+        nextFireTime = Time.time + fireRate;
+    }
+private void MovingState()
+    {
+        if (targetFinder.Target == null)
+        {
+            State.botPlayerState = BotPlayerState.Idle;
+            animator.SetBool("walking", false);
+            return;
+        }
 
-    // ===================== JUMP =====================
-    void Jump(float dir)
-    {
-        rb.velocity = new Vector2(rb.velocity.x, 0f);
+        target = targetFinder.Target.transform;
 
-        rb.AddForce(Vector2.up * jumpPower, ForceMode2D.Impulse);
-        rb.AddForce(Vector2.right * dir * forwardJumpBoost, ForceMode2D.Impulse);
-    }
+        float diffX = target.position.x - transform.position.x;
+        float diffY = target.position.y - transform.position.y;
+        
+        float distX = Mathf.Abs(diffX);
+        float distY = Mathf.Abs(diffY);
+        float totalDist = Vector2.Distance(transform.position, target.position);
+
+        LookAtTarget();
+
+        // 🌟 อนุญาตให้ AIPath ทำงานก็ต่อเมื่อไม่ได้ติดสถานะ Pause (กระโดด)
+        if (!isAIPathPaused)
+        {
+            aIPath.enabled = true;
+            aIPath.destination = target.position;
+        }
+
+        if (totalDist <= AttackRange)
+        {
+            animator.SetBool("walking", false);
+            State.botPlayerState = BotPlayerState.attacking;
+        }
+        else
+        {
+            bool isWalking = animator.GetBool("walking");
+            if (!isWalking && totalDist > AttackRange + 0.2f)
+            {
+                animator.SetBool("walking", true);
+            }
+        }
+
+        // 🌟 รวมเงื่อนไขกระโดด (ข้ามหลุม หรือ ข้ามเนินสูง)
+        bool shouldJump = IsGrounded() && IsLedgeAhead();
+        
+        // ถ้าต้องกระโดด และ ไม่ได้ติดคูลดาวน์ Pause อยู่
+        if ((shouldJump || diffY > 1.5f) && IsGrounded() && !isAIPathPaused) 
+        {
+            StartCoroutine(PauseAIPathRoutine(1.2f)); // สั่งปิด 0.5 วินาที
+            Jump(Mathf.Sign(diffX));
+        }
+    }
 
 
-    // ===================== GROUND =====================
-    bool IsGrounded()
-    {
-        if(Physics2D.OverlapCircle(groundCheck.position, 0.2f, groundLayer))
-        return true;
-        else
-        return false;
-    }
+    // ===================== GROUND =====================
+    
+    bool IsLedgeAhead()
+    {
+        RaycastHit2D hit = Physics2D.Raycast(
+            groundAheadCheck.position,
+            Vector2.down,
+            0.2f,
+            groundLayer
+        );
+
+        return !hit;
+    }
+    // ===================== JUMP =====================
+    void Jump(float dir)
+    {
+        rb.velocity = new Vector2(rb.velocity.x, 0f);
+
+        rb.AddForce(Vector2.up * jumpPower, ForceMode2D.Impulse);
+        rb.AddForce(Vector2.right * dir * forwardJumpBoost, ForceMode2D.Impulse);
+    }
+
+
+    // ===================== GROUND =====================
+    bool IsGrounded()
+    {
+        if(Physics2D.OverlapCircle(groundCheck.position, 0.2f, groundLayer))
+        {
+            if (!isAIPathPaused && State.botPlayerState == BotPlayerState.moving)
+            {
+                aIPath.enabled = true;
+            }
+            return true;
+        }
+        else
+        {
+            return false;
+        }
+    }
 public void SetFacing(bool faceRight)
 {
 
-    transform.localScale = new Vector3(
-        faceRight ? baseScaleX : -baseScaleX,
-        transform.localScale.y,
-        transform.localScale.z
-    );
+    transform.localScale = new Vector3(
+        faceRight ? baseScaleX : -baseScaleX,
+        transform.localScale.y,
+        transform.localScale.z
+    );
 }
 
 
-    // ===================== DEBUG =====================
-    void OnDrawGizmos()
-    {
-        if (groundAheadCheck != null)
-        {
-            Gizmos.color = Color.green;
-            Gizmos.DrawLine(groundAheadCheck.position,groundAheadCheck.position);
+    // ===================== DEBUG =====================
+    void OnDrawGizmos()
+    {
+        if (groundAheadCheck != null)
+        {
+            Gizmos.color = Color.green;
+            Gizmos.DrawLine(groundAheadCheck.position,groundAheadCheck.position);
 
-            
-        }
-        Gizmos.color = Color.red;
-        Gizmos.DrawWireSphere(this.transform.position,AttackRange);
-    }
+            
+        }
+        Gizmos.color = Color.red;
+        Gizmos.DrawWireSphere(this.transform.position,AttackRange);
+    }
 
-    
-    void FlipCheckPoint(float dir) 
-    { 
-        Vector3 pos = groundAheadCheck.localPosition; pos.x = Mathf.Abs(offsetX) * Mathf.Sign(dir); 
-        groundAheadCheck.localPosition = pos; 
-    }
+    
+    void FlipCheckPoint(float dir) 
+    { 
+        Vector3 pos = groundAheadCheck.localPosition; pos.x = Mathf.Abs(offsetX) * Mathf.Sign(dir); 
+        groundAheadCheck.localPosition = pos; 
+    }
 void IdleState()
 {
-    aIPath.enabled = false;
-    if (isLeader || playerSwich == null) return;
+    aIPath.enabled = false;
+    if (isLeader || playerSwich == null) return;
 
-    Transform leader = playerSwich.CurrentLeader;
-    if (leader == null) return;
+    Transform leader = playerSwich.CurrentLeader;
+    if (leader == null) return;
 
-    leaderHistory = leader.GetComponent<LeaderPositionHistory>();
-    if (leaderHistory == null || leaderHistory.frames.Count <= followIndex) return;
+    leaderHistory = leader.GetComponent<LeaderPositionHistory>();
+    if (leaderHistory == null || leaderHistory.frames.Count <= followIndex) return;
 
-    LeaderFrame frame = leaderHistory.frames[followIndex];
-    Vector2 followPos = frame.position;
+    LeaderFrame frame = leaderHistory.frames[followIndex];
+    Vector2 followPos = frame.position;
 
-   
-    float dirX = followPos.x - rb.position.x;
-    float dist = Mathf.Abs(dirX);
-    float moveDir = Mathf.Sign(dirX);
+   
+    float dirX = followPos.x - rb.position.x;
+    float dist = Mathf.Abs(dirX);
+    float moveDir = Mathf.Sign(dirX);
 
-    bool faceRight = frame.faceRight;
-
-
-    if (State.Target != null)
-    {
-
-        faceRight = (State.Target.transform.position.x - rb.position.x) > 0;
-    }
-    else if (dist > stopDistance)
-    {
-
-        faceRight = dirX > 0;
-    }
+    bool faceRight = frame.faceRight;
 
 
-    SetFacing(faceRight);
-    FlipCheckPoint(faceRight ? 1 : -1);
+    if (State.Target != null)
+    {
+
+        faceRight = (State.Target.transform.position.x - rb.position.x) > 0;
+    }
+    else if (dist > stopDistance)
+    {
+
+        faceRight = dirX > 0;
+    }
 
 
-    if (dist > stopDistance && IsGrounded())
-    {
- 
-        rb.velocity = new Vector2(moveDir * speed, rb.velocity.y);
-    }
-    else if (IsGrounded())
-    {
-
-        rb.velocity = new Vector2(0, rb.velocity.y);
-    }
+    SetFacing(faceRight);
+    FlipCheckPoint(faceRight ? 1 : -1);
 
 
-    if (Vector2.Distance(transform.position, followPos) > lineofsite) 
-    {
-        rb.MovePosition(followPos);
-    }
+    if (dist > stopDistance && IsGrounded())
+    {
+ 
+        rb.velocity = new Vector2(moveDir * speed, rb.velocity.y);
+    }
+    else if (IsGrounded())
+    {
+
+        rb.velocity = new Vector2(0, rb.velocity.y);
+    }
 
 
-    if (frame.isJumping && !lastLeaderJump && IsGrounded())
-    {
-        Jump(moveDir);
-    }
+    if (Vector2.Distance(transform.position, followPos) > lineofsite) 
+    {
+        rb.MovePosition(followPos);
+    }
 
 
-    animator.SetBool("jump", !IsGrounded());
-    
-
-    bool currentWalkingState = animator.GetBool("walking");
-
-    if (currentWalkingState)
-    {
-
-        if (dist <= stopDistance)
-        {
-            currentWalkingState = false;
-        }
-    }
-    else
-    {
-
-        float startWalkBuffer = 0.5f;
-        if (dist > stopDistance + startWalkBuffer)
-        {
-            currentWalkingState = true;
-        }
-    }
+    if (frame.isJumping && !lastLeaderJump && IsGrounded())
+    {
+        Jump(moveDir);
+    }
 
 
-    if (currentWalkingState && IsGrounded())
-    {
-        rb.velocity = new Vector2(moveDir * speed, rb.velocity.y);
-    }
-    else if (IsGrounded())
-    {
-        rb.velocity = new Vector2(0, rb.velocity.y);
-    }
+    animator.SetBool("jump", !IsGrounded());
+    
+
+    bool currentWalkingState = animator.GetBool("walking");
+
+    if (currentWalkingState)
+    {
+
+        if (dist <= stopDistance)
+        {
+            currentWalkingState = false;
+        }
+    }
+    else
+    {
+
+        
+        if (dist > stopDistance + startWalkBuffer)
+        {
+            currentWalkingState = true;
+        }
+    }
 
 
-    animator.SetBool("walking", currentWalkingState);
-    lastLeaderJump = frame.isJumping;
+    if (currentWalkingState && IsGrounded())
+    {
+        rb.velocity = new Vector2(moveDir * speed, rb.velocity.y);
+    }
+    else if (IsGrounded())
+    {
+        rb.velocity = new Vector2(0, rb.velocity.y);
+    }
+
+
+    animator.SetBool("walking", currentWalkingState);
+    lastLeaderJump = frame.isJumping;
 }
 private void LookAtTarget()
 {
-    if (target == null) return;
-    bool targetIsRight = target.position.x > transform.position.x;
-    SetFacing(targetIsRight);
+    if (target == null) return;
+    bool targetIsRight = target.position.x > transform.position.x;
+    SetFacing(targetIsRight);
 }
+// ===================== COROUTINE =====================
+    private IEnumerator PauseAIPathRoutine(float time)
+    {
+        isAIPathPaused = true;
+        aIPath.enabled = false;   // ปิด AIPath
+        yield return new WaitForSeconds(time); // รอเวลา 0.5 วินาที
+        isAIPathPaused = false;   // ปลดล็อคให้ระบบอื่นเปิด AIPath กลับมาได้
+    }
 }

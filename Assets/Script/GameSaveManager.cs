@@ -185,8 +185,8 @@ public class GameSaveManager : MonoBehaviour
     // ==========================================
     public void ResetValuesToDefault()
     {
-        currentHealthPotion = 0; // หรือใส่จำนวนเริ่มต้นที่ต้องการ
-        money = 0;
+        currentHealthPotion = 10; // หรือใส่จำนวนเริ่มต้นที่ต้องการ
+        money = 500;
         
         isBishopUnlocked = false;
         isKnightUnlocked = false;

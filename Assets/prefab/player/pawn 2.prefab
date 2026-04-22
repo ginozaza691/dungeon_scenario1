@@ -602,6 +602,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   playerStatus: {fileID: 796734007261400579}
+  startWalkBuffer: 0.5
   State: {fileID: 695436666050941889}
   animator: {fileID: 6783719108263988356}
   followIndex: 7
@@ -618,15 +619,15 @@ MonoBehaviour:
   bullet: {fileID: 0}
   bulletParent: {fileID: 0}
   playerSwich: {fileID: 0}
-  jumpPower: 20
-  forwardJumpBoost: 8
+  jumpPower: 10
+  forwardJumpBoost: 2
   groundCheck: {fileID: 8398846465912346263}
   groundAheadCheck: {fileID: 7747664435961592968}
   groundLayer:
     serializedVersion: 2
     m_Bits: 8512
   offsetX: 0.6
-  stopDistance: 0.7
+  stopDistance: 0.5
   aIPath: {fileID: 6925338647875478254}
   moveDir: 0
   targetFinder: {fileID: 3882793558486483435}
@@ -810,6 +811,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b916760c96e1f004a8f757d88638c133, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  immune: 0
   death: 0
   healthAmount: 0
   maxHealth: 0

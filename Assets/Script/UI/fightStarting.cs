@@ -30,13 +30,6 @@ private void Awake() {
         
         openCloseWindow = GetComponent<OpenCloseWindow>();
         Bossbar.SetActive(false);
-
-        Scene scene = SceneManager.GetActiveScene();
-        if(scene.name != sannem)
-        {
-            ui.SetActive(true);
-        }
-            
     }
     void Update()
     {

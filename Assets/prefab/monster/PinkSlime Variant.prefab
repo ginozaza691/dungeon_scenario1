@@ -8,6 +8,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 299507094544475282, guid: efd82e3fe846faf48a13bb2d64fdc962, type: 3}
+      propertyPath: m_SortingLayer
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2954438571185920616, guid: efd82e3fe846faf48a13bb2d64fdc962, type: 3}
       propertyPath: monsterSO
       value: 
@@ -92,6 +96,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4959978166718107573, guid: efd82e3fe846faf48a13bb2d64fdc962, type: 3}
+      propertyPath: jumpPower
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 4959978166718107573, guid: efd82e3fe846faf48a13bb2d64fdc962, type: 3}
+      propertyPath: forwardJumpBoost
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 7244412706032876244, guid: efd82e3fe846faf48a13bb2d64fdc962, type: 3}
       propertyPath: m_Color.b
       value: 0.8150358
@@ -103,6 +115,10 @@ PrefabInstance:
     - target: {fileID: 7244412706032876244, guid: efd82e3fe846faf48a13bb2d64fdc962, type: 3}
       propertyPath: m_Color.r
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7244412706032876244, guid: efd82e3fe846faf48a13bb2d64fdc962, type: 3}
+      propertyPath: m_SortingLayer
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7282870299225350437, guid: efd82e3fe846faf48a13bb2d64fdc962, type: 3}
       propertyPath: m_Name

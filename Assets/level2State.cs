@@ -1,3 +1,4 @@
+using System.Threading;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -15,12 +16,14 @@ public GameObject[] monsters;
     [SerializeField] bool[] startdialog;
     [SerializeField] GameObject barrier;
     [SerializeField] OpenCloseWindow openCloseWindow;
+    [SerializeField] UIopen uIopen; 
     bool opend;
     private void Awake() {
         Instance = this;
     }
     void Start()
     {
+        Time.timeScale = 1;
         StartCoroutine(startUI());
         if (TeamManager.Instance != null && TeamManager.Instance.selectedCharacterIDs.Count > 0)
         {
@@ -90,8 +93,9 @@ public GameObject[] monsters;
 
     private void BossHandle()
     {
+       
         if (!startdialog[0])
-        {
+        { uIopen.BossUI();
             startdialog[0] = true;
          UIopen.Instance.updateBossHealthBar(Boss.GetComponent<MonsterHealthBar>().healthAmount,Boss.GetComponent<MonsterStatus>().healthMonster,Boss.GetComponent<MonsterStatus>().monsterName,Boss.GetComponent<MonsterStatus>().monsterIcon);   
          UIopen.Instance.BossUI();

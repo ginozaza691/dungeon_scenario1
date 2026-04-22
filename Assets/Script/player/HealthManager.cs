@@ -23,7 +23,10 @@ public class HealthManager : MonoBehaviour
     void Update()
     {
         if(healthAmount  <= 0)
-        {death = true;
+        {
+            TargetFinder Targetfinder_ = GetComponent<TargetFinder>(); 
+            Targetfinder_.ClearCurrentTarget();
+            death = true;
             this.gameObject.SetActive(false); 
         }
     }

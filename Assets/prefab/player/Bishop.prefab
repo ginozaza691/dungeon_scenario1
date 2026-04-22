@@ -477,6 +477,7 @@ GameObject:
   - component: {fileID: 2522056787468668300}
   - component: {fileID: 893695121134878098}
   - component: {fileID: 8107020820747504135}
+  - component: {fileID: 4695110798455783392}
   m_Layer: 2
   m_Name: visualroot
   m_TagString: Untagged
@@ -574,6 +575,20 @@ SpriteRenderer:
   m_WasSpriteAssigned: 0
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &4695110798455783392
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7857456723346307608}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 781e6e827e920754e9f2001e10d7e233, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  playerMovement: {fileID: 8472045196343925639}
+  rb: {fileID: 2994357371594051964}
 --- !u!1 &8037006320387499163
 GameObject:
   m_ObjectHideFlags: 0
@@ -753,6 +768,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   playerStatus: {fileID: 1294324152916296373}
+  startWalkBuffer: 0.5
   State: {fileID: 3802870539585904800}
   animator: {fileID: 893695121134878098}
   followIndex: 5
@@ -769,15 +785,15 @@ MonoBehaviour:
   bullet: {fileID: 0}
   bulletParent: {fileID: 0}
   playerSwich: {fileID: 0}
-  jumpPower: 20
-  forwardJumpBoost: 8
+  jumpPower: 10
+  forwardJumpBoost: 2
   groundCheck: {fileID: 4316246073140808714}
   groundAheadCheck: {fileID: 2098347813946114125}
   groundLayer:
     serializedVersion: 2
     m_Bits: 8512
   offsetX: 0.6
-  stopDistance: 0.5
+  stopDistance: 0.4
   aIPath: {fileID: 4210864804598631735}
   moveDir: 0
   targetFinder: {fileID: 1713626278948459454}
@@ -961,6 +977,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b916760c96e1f004a8f757d88638c133, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  immune: 0
   death: 0
   healthAmount: 0
   maxHealth: 0

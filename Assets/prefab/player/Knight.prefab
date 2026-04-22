@@ -350,6 +350,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   playerStatus: {fileID: 2868173827065894007}
+  startWalkBuffer: 0.5
   State: {fileID: 3001993333172348256}
   animator: {fileID: 6273504608394445932}
   followIndex: 5
@@ -366,15 +367,15 @@ MonoBehaviour:
   bullet: {fileID: 0}
   bulletParent: {fileID: 0}
   playerSwich: {fileID: 0}
-  jumpPower: 20
-  forwardJumpBoost: 8
+  jumpPower: 10
+  forwardJumpBoost: 2
   groundCheck: {fileID: 7981339476998971287}
   groundAheadCheck: {fileID: 6763360437301877680}
   groundLayer:
     serializedVersion: 2
     m_Bits: 8512
   offsetX: 0.6
-  stopDistance: 0.5
+  stopDistance: 0.7
   aIPath: {fileID: 6157486626154744221}
   moveDir: 0
   targetFinder: {fileID: 1474037586367436434}
@@ -518,7 +519,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Callback: 0
   Target: {fileID: 0}
-  radius: 0
+  radius: 10
   entityLayer:
     serializedVersion: 2
     m_Bits: 256
@@ -558,6 +559,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b916760c96e1f004a8f757d88638c133, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  immune: 0
   death: 0
   healthAmount: 0
   maxHealth: 0
@@ -574,6 +576,7 @@ GameObject:
   - component: {fileID: 1930367302152521782}
   - component: {fileID: 6273504608394445932}
   - component: {fileID: 4248763753345392207}
+  - component: {fileID: 8985360657415495056}
   m_Layer: 2
   m_Name: visualroot
   m_TagString: Untagged
@@ -671,6 +674,20 @@ SpriteRenderer:
   m_WasSpriteAssigned: 0
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &8985360657415495056
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2702177165465782607}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 781e6e827e920754e9f2001e10d7e233, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  playerMovement: {fileID: 4977075653427215370}
+  rb: {fileID: 1628203134252979339}
 --- !u!1 &3062576083089464953
 GameObject:
   m_ObjectHideFlags: 0
