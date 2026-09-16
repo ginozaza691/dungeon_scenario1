@@ -5,6 +5,7 @@ using UnityEngine.UI;
 using TMPro;
 using Unity.VisualScripting;
 using System.Linq;
+using System;
 
 public class HealthPotionManager : MonoBehaviour
 {
@@ -49,30 +50,28 @@ public class HealthPotionManager : MonoBehaviour
     }
     public bool canUseHealthPotion()
     {
+        bool anyPlayerHealthNotFull = false;
         if(healthPotion <= 0) return false;
-        int index = playerSwich_.leaderIndex;
-        if (healthAmount[index] >= maxHealth[index]) return false;
-        else return true;
+        for(int index = 0; index < playerSwich_.partyMembers.Count;index++){
+        if (healthAmount[index] <= maxHealth[index]) anyPlayerHealthNotFull = true;}
+        return anyPlayerHealthNotFull;
 
     }
     public void heal(float healingAmount, int i)
     {
-
-        healthAmount[i] += healingAmount;
-        healthAmount[i] = Mathf.Clamp(healthAmount[i], 0, maxHealth[i]);
-
-
-        if (maxHealth[i] > 0) 
-        {
-            healthBar[i].fillAmount = healthAmount[i] / maxHealth[i];
-            subhealth[i].fillAmount = healthBar[i].fillAmount;
-        }
-
-
         Transform player = playerSwich_.partyMembers[i].transform;
+        
         if (player.TryGetComponent(out HealthManager status))
         {
-            status.healthAmount = healthAmount[i]; 
+            if (status.death) return;
+            healthAmount[i] += healingAmount;
+            healthAmount[i] = Mathf.Clamp(healthAmount[i], 0, maxHealth[i]);
+            if (maxHealth[i] > 0) 
+            {
+                healthBar[i].fillAmount = healthAmount[i] / maxHealth[i];
+                subhealth[i].fillAmount = healthBar[i].fillAmount;
+            }
+            status.healthAmount = healthAmount[i];
         }
     }
     public void maxHealthUpdate()
@@ -101,10 +100,9 @@ public class HealthPotionManager : MonoBehaviour
     {
         if (canUseHealthPotion())
         {
-            int index = playerSwich_.leaderIndex;
-
+for(int index = 0;index < playerSwich_.partyMembers.Count;index++){
             float healValue = maxHealth[index] * 0.25f;
-            heal(healValue, index);
+            heal(healValue, index);}
 
             healthPotion--;
             tMP_Text.text = healthPotion.ToString();

@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   isBoss: 0
   monsterName: Pixie
-  healthMonster: 1000
+  healthMonster: 1000000
   defenseMonster: 0
   speedMonster: 8
   damgeMonster: 100

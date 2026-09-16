@@ -325,7 +325,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   playerStatus: {fileID: 2868173827065894007}
-  Skill: {fileID: 11400000, guid: 311653bfe4fc79a4fbaf3beefc51754d, type: 2}
+  Skill: {fileID: 11400000, guid: b2a334ddb8c17fa41b5a22a688117871, type: 2}
   Ultimate: {fileID: 11400000, guid: 7d273154e87673a46be364a9483bc496, type: 2}
   bullet: {fileID: 0}
   piwpiwpoint: {fileID: 2539414473370168940}

@@ -1,4 +1,5 @@
 using Microsoft.Win32.SafeHandles;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using Unity.Mathematics;
@@ -29,7 +30,7 @@ public void useskill()
 {
     if (skillSo == null || !CanUseSkill()) return;
 
-
+UltimateManager.Instance.UseUltimate(Convert.ToInt32(skillCoolDown));
     float direction = playerMove.IsFacingRight ? 1f : -1f;
 
     
@@ -57,7 +58,7 @@ public void useskill()
 public void useUltimate()
 {
     if (ultimate == null || !CanUseultimate()) return;
-
+UltimateManager.Instance.UseUltimate(Convert.ToInt32(ultimateCoolDown));
     float direction = playerMove.IsFacingRight ? 1f : -1f;
 
     Vector3 spawnPos = new Vector3(
@@ -80,7 +81,8 @@ if (effect != null)
 }
 public bool CanUseultimate()
     {
-        if(Time.time >= lastUltimateTime + ultimateCoolDown && ultimate.name != "none")
+        if(/*Time.time >= lastUltimateTime + ultimateCoolDown && ultimate.name != "none" 
+        && */UltimateManager.Instance.TryUseUltimate(Convert.ToInt32(ultimateCoolDown)))
         {
             return true;
         }
@@ -91,7 +93,8 @@ public bool CanUseultimate()
     }
     public bool CanUseSkill()
 {
-    if(Time.time >= lastSkillTime + skillCoolDown&& skillSo.name != "none")
+    if(/*Time.time >= lastSkillTime + skillCoolDown&& skillSo.name != "none" 
+    && */UltimateManager.Instance.TryUseUltimate(Convert.ToInt32(skillCoolDown)))
         {
             return true;
         }
@@ -137,7 +140,7 @@ public void setnewSkill()
         Yoffset = skillSo.Yoffset;
         Xoffset = skillSo.Xoffset;
         skillRange = skillSo.skillRange;
-        skillCoolDown = skillSo.rocketTime;
+        skillCoolDown = skillSo.cooldown;
         lastSkillTime = -skillCoolDown;
  
 
@@ -145,7 +148,7 @@ public void setnewSkill()
         YoffsetUltimate = ultimate.Yoffset;
         XoffsetUltimate = ultimate.Xoffset;
         ultimateRange = ultimate.skillRange;
-        ultimateCoolDown = ultimate.rocketTime;
+        ultimateCoolDown = ultimate.cooldown;
         lastUltimateTime = -ultimateCoolDown;
     }
 }

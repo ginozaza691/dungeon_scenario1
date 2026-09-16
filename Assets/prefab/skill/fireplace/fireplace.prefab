@@ -52,7 +52,7 @@ MonoBehaviour:
   Target: {fileID: 0}
   speed: 0
   animator: {fileID: 5236568636839738845}
-  rocketTime: 10
+  cooldown: 1
   timeBeforeDispear: 5
   rocketDamage: 50
   skillRange: 6

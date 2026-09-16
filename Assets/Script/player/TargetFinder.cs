@@ -14,6 +14,7 @@ public class TargetFinder : MonoBehaviour
     public string Tag = "Enemy";
     playerAutoplay playerAutoplay;
     [SerializeField]AIDestinationSetter aIDestinationSetter;
+    bool AttkGroup = false;
 
     
     private float startupDelay = 0.2f;
@@ -28,7 +29,6 @@ public class TargetFinder : MonoBehaviour
 
     void Update()
     {
-
         if (startupDelay > 0f)
         {
             startupDelay -= Time.deltaTime;
@@ -43,11 +43,19 @@ public class TargetFinder : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.F))
         {
             Callback = !Callback;
+            if (Callback) ClearCurrentTarget();
+        }
 
-            if (Callback)
-            {
-                ClearCurrentTarget();
-            }
+        // 🌟 บังคับหาเป้าหมายใหม่เมื่อสลับโหมด
+        if (Input.GetKeyDown(KeyCode.Z) && !AttkGroup)
+        {
+            AttkGroup = true;
+            ClearCurrentTarget(); // เคลียร์เป้าหมายเดิมเพื่อวิ่งไปรุม
+        }
+        if (Input.GetKeyDown(KeyCode.X) && AttkGroup)
+        {
+            AttkGroup = false;
+            ClearCurrentTarget(); // เคลียร์เป้าหมายเดิมเพื่อกระจายกันตี
         }
 
         if (Callback || playerAutoplay.isLeader)
@@ -71,13 +79,13 @@ public class TargetFinder : MonoBehaviour
         }
     }
 
-    public void ClearCurrentTarget()
+public void ClearCurrentTarget()
     {
         if (Target != null)
         {
             if (Target.TryGetComponent(out EnemyFollowPlayer enemy))
             {
-                enemy.getTargeted = false;
+                enemy.getTargeted = false; 
             }
         }
 
@@ -88,34 +96,44 @@ public class TargetFinder : MonoBehaviour
         }
     }
 
-    private void FindNewTarget()
+private void FindNewTarget()
     {
         Collider2D[] hits = Physics2D.OverlapCircleAll(gfx.position, radius, entityLayer);
 
-        foreach (var hit in hits)
-        {
-            if (!hit.CompareTag(Tag)) continue;
 
-            if (hit.TryGetComponent(out EnemyFollowPlayer enemy))
+        if (AttkGroup)
+        {
+            foreach (var hit in hits)
             {
-                if (!enemy.getTargeted)
+                if (hit.CompareTag(Tag) && hit.TryGetComponent(out EnemyFollowPlayer enemy))
                 {
-                    Target = hit.gameObject;
-                    aIDestinationSetter.target = Target.transform;
-                    enemy.getTargeted = true;
-                    break; 
-                }
-                else if(hit.TryGetComponent(out MonsterStatus enemyBoss))
-                {
-                    if (enemyBoss.isBoss)
+                    if (enemy.getTargeted) 
                     {
-                    Target = hit.gameObject;
-                    aIDestinationSetter.target = Target.transform;
-                    enemy.getTargeted = true;
-                    break; 
+                        AssignTarget(hit.gameObject, enemy);
+                        return; 
                     }
                 }
             }
         }
+
+
+        foreach (var hit in hits)
+        {
+            if (hit.CompareTag(Tag) && hit.TryGetComponent(out EnemyFollowPlayer enemy))
+            {
+
+                if (!enemy.getTargeted || AttkGroup)
+                {
+                    AssignTarget(hit.gameObject, enemy);
+                    return;
+                }
+            }
+        }
     }
-}
+    private void AssignTarget(GameObject newTarget, EnemyFollowPlayer enemyScript)
+    {
+        Target = newTarget;
+        aIDestinationSetter.target = Target.transform;
+        enemyScript.getTargeted = true;
+    }
+    }

@@ -25,8 +25,7 @@ void Start()
 {
     playerSwich_ = GameObject.Find("playerSwitcher").GetComponent<playerSwich>();
 }
-void Update()
-{
+void Update(){
     skillDatabaseSO = playerSwich_.partyMembers[playerSwich_.leaderIndex].GetComponent<playerAttack>().Skill;
     ultimateSO = playerSwich_.partyMembers[playerSwich_.leaderIndex].GetComponent<playerAttack>().Ultimate;
     playerAttack_ = playerSwich_.partyMembers[playerSwich_.leaderIndex].GetComponent<playerAttack>();
@@ -50,22 +49,22 @@ void Update()
         {
             SkillFrame2.color = new Color32(255,0,0,140);
         }
-        if(coolDownskill_ > 0 )
-        {
-           // cooldownText.text = cooldownTime.ToString("F1");
-           cooldownSKill.fillAmount = playerAttack_.GetSkillCooldownPercent();
-        }
-        else
-        {
-            cooldownSKill.fillAmount = 0f;
-        }
-        if(cooldownultimate_ > 0)
-        {
-            cooldownultimate.fillAmount = playerAttack_.GetUltimateCooldownPercent();
-        }
-        else
-        {
-            cooldownultimate.fillAmount = 0f;
-        }
+        // if(coolDownskill_ > 0 )
+        // {
+        //    // cooldownText.text = cooldownTime.ToString("F1");
+        //    cooldownSKill.fillAmount = playerAttack_.GetSkillCooldownPercent();
+        // }
+        // else
+        // {
+        //     cooldownSKill.fillAmount = 0f;
+        // }
+        // if(cooldownultimate_ > 0)
+        // {
+        //     cooldownultimate.fillAmount = playerAttack_.GetUltimateCooldownPercent();
+        // }
+        // else
+        // {
+        //     cooldownultimate.fillAmount = 0f;
+        // }
 }
 }

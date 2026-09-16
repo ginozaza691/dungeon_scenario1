@@ -266,8 +266,9 @@ public class level1_1State : MonoBehaviour
 
     private void HandleGetAttackByWolf2_2()
     {
-                                kingattack.enabled =true;
-                KingplayerMovement.enabled = true;
+        if(playerSwich_.playerSwicth()) playerSwich_.SwitchLeader(0);
+        kingattack.enabled =true;
+        KingplayerMovement.enabled = true;
         if (StartedDialog != null && StartedDialog.Count > 5 && StartedDialog[5])
         {
             StartedDialog[5] = false;
@@ -323,7 +324,7 @@ public class level1_1State : MonoBehaviour
 
             if (wolfpackhealth != null && wolfpackhealth.healthAmount <= wolfpackhealth.maxHealth * 0.15)
             {
-                if(playerSwich_.playerSwicth()) playerSwich_.SwitchLeader(0);
+                
                 if (status != null) status.immune = true;
                 
                 if (playerSwich_ != null && playerSwich_.playerAttack != null)

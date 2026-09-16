@@ -18,6 +18,9 @@ public class DeathZone : MonoBehaviour
         else if(playerAutoplay_.isLeader)
         {
             level1_1State_2.setlevel1_1State(level1_1State_.End);
+            level2State.Instance.End();
+            level3State.Instance.End();
+            level4.Instance.End();
         }
     }
 }
