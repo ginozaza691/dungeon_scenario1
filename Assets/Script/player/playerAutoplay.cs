@@ -5,6 +5,7 @@ using UnityEngine;
 using UnityEngine.Animations;
 using Pathfinding;
 using System;
+using UnityEngine.Analytics;
 
 public class playerAutoplay : MonoBehaviour
 {

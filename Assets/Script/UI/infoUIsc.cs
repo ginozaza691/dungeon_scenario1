@@ -1,4 +1,4 @@
-using System.Collections;
+﻿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
@@ -25,11 +25,7 @@ void Start()
 {
     playerSwich_ = GameObject.Find("playerSwitcher").GetComponent<playerSwich>();
 }
-void Update()
-{
-    if (playerSwich_ == null || playerSwich_.partyMembers == null || playerSwich_.leaderIndex < 0 || playerSwich_.leaderIndex >= playerSwich_.partyMembers.Count)
-        return;
-
+void Update(){
     skillDatabaseSO = playerSwich_.partyMembers[playerSwich_.leaderIndex].GetComponent<playerAttack>().Skill;
     ultimateSO = playerSwich_.partyMembers[playerSwich_.leaderIndex].GetComponent<playerAttack>().Ultimate;
     playerAttack_ = playerSwich_.partyMembers[playerSwich_.leaderIndex].GetComponent<playerAttack>();
