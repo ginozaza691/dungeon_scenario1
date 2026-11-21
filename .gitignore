@@ -77,3 +77,6 @@ crashlytics-build.properties
 .fake
 # Agent tooling (local only)
 /.agents/
+
+# C# Dev Kit / VS Code caches
+*.lscache
