@@ -30,14 +30,14 @@ public class Monsterskilluse : MonoBehaviour
         Yoffset = skillSo.Yoffset;
         Xoffset = skillSo.Xoffset;
         skillRange = skillSo.skillRange;
-        skillCoolDown = skillSo.rocketTime;
+        skillCoolDown = skillSo.cooldown;
         lastSkillTime = -skillCoolDown;
 
         ultimate = monsterAttack.Ultimate.skillObj.GetComponent<skillEffect>();
         YoffsetUltimate = ultimate.Yoffset;
         XoffsetUltimate = ultimate.Xoffset;
         ultimateRange = ultimate.skillRange;
-        ultimateCoolDown = ultimate.rocketTime;
+        ultimateCoolDown = ultimate.cooldown;
         lastUltimateTime = -ultimateCoolDown;
     }
 public void useskill()

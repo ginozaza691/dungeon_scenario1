@@ -12,7 +12,7 @@ private void Start() {
     for (int i = 0; i < playerPotail.Count(); i++)
         {
 
-            if (i < playerSwich.Instance.allplayer.childCount)
+            if (i < 0)
             {
 
                 Transform child = playerSwich.Instance.allplayer.GetChild(i);

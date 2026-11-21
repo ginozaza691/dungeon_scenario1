@@ -1,4 +1,4 @@
-using System.Collections;
+﻿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -24,14 +24,14 @@ public Animator animator;
         
         
         if (rb == null) rb = GetComponent<Rigidbody2D>();
-        rb.velocity = new Vector2(speed * _direction, rb.velocity.y);
+        rb.linearVelocity = new Vector2(speed * _direction, rb.linearVelocity.y);
     }
 
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
         this.transform.Rotate(rotation, 0f, 0f);
-        rb.velocity = new Vector2(speed * _direction, rb.velocity.y);
+        rb.linearVelocity = new Vector2(speed * _direction, rb.linearVelocity.y);
         Destroy(gameObject, timeBeforeDispear);
     }
 

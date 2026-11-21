@@ -50,7 +50,7 @@ MonoBehaviour:
   Target: {fileID: 0}
   speed: 0
   animator: {fileID: 0}
-  rocketTime: 20
+  cooldown: 0
   timeBeforeDispear: 0
   rocketDamage: 0
   skillRange: 0

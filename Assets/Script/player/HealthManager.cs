@@ -13,19 +13,18 @@ public class HealthManager : MonoBehaviour
     public float maxHealth;
     [SerializeField] HealthPotionManager HealthPotionManager_;
 
-    [SerializeField] PlayerStatus playerStatus_;
+    [SerializeField] PlayerStatus_chess playerStatus_;
     private void Start() {
         HealthPotionManager_ = HealthPotionManager.Instance;
-        playerStatus_ = GetComponent<PlayerStatus>();
-        healthAmount = playerStatus_.maxHealth;
-        maxHealth = playerStatus_.maxHealth;
+
+        maxHealth = playerStatus_.MaxHp;
+        healthAmount = maxHealth;
     }
     void Update()
     {
         if(healthAmount  <= 0)
         {
-            TargetFinder Targetfinder_ = GetComponent<TargetFinder>(); 
-            Targetfinder_.ClearCurrentTarget();
+
             death = true;
             this.gameObject.SetActive(false); 
         }
@@ -33,7 +32,11 @@ public class HealthManager : MonoBehaviour
     public void takingDamage(float damage)
     {if(!immune){
         healthAmount -= damage;
-        HealthPotionManager_.healthBarUpdate();}
-    }
+
+        
+        // Record damage received by player in DamageTracker
+        string playerName = (playerStatus_ != null) ? playerStatus_.name : gameObject.name;
+        DungeonGame.DamageTracker.Instance?.RecordDamageReceived("Monster", playerName, damage);
+    }}
 }
 

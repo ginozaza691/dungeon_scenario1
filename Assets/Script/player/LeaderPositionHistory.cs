@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using UnityEngine;
 
 [System.Serializable]
@@ -42,7 +42,7 @@ public class LeaderPositionHistory : MonoBehaviour
         LeaderFrame frame = new LeaderFrame
         {
             position = rb.position,
-            isJumping = rb.velocity.y > 0.1f,
+            isJumping = rb.linearVelocity.y > 0.1f,
             faceRight = main.localScale.x > 0
         };
 

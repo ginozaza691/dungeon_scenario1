@@ -16,7 +16,7 @@ GameObject:
   - component: {fileID: 4152284979442853863}
   - component: {fileID: 2190088770824160433}
   m_Layer: 0
-  m_Name: kingUltimate
+  m_Name: kingultimate
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -50,9 +50,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   SanderName: 
+  Target: {fileID: 0}
   speed: 0
   animator: {fileID: 7437039157675767590}
-  rocketTime: 20
+  cooldown: 0
   timeBeforeDispear: 5
   rocketDamage: 0
   skillRange: 0

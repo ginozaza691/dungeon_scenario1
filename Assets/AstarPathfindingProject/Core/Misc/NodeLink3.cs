@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 using System.Collections.Generic;
 
 namespace Pathfinding {
@@ -283,14 +283,14 @@ namespace Pathfinding {
 		private readonly static Color GizmosColorSelected = new Color(235.0f/255.0f, 123.0f/255.0f, 32.0f/255.0f, 1.0f);
 
 		public virtual void OnDrawGizmosSelected () {
-			OnDrawGizmos(true);
+			DrawGizmos(true);
 		}
 
 		public void OnDrawGizmos () {
-			OnDrawGizmos(false);
+			DrawGizmos(false);
 		}
 
-		public void OnDrawGizmos (bool selected) {
+		public void DrawGizmos (bool selected) {
 			Color col = selected ? GizmosColorSelected : GizmosColor;
 
 			if (StartTransform != null) {

@@ -1,4 +1,4 @@
-using System.Collections;
+﻿using System.Collections;
 using System.Collections.Generic;
 using Cainos.PixelArtPlatformer_VillageProps;
 using JetBrains.Annotations;
@@ -116,7 +116,7 @@ public class EnemyFollowPlayer : MonoBehaviour
 
             if (IsGrounded() && !shouldJump)
             {
-                rb.velocity = new Vector2(horizontalVelocity, rb.velocity.y);
+                rb.linearVelocity = new Vector2(horizontalVelocity, rb.linearVelocity.y);
             }
 
             if (shouldJump)
@@ -134,7 +134,7 @@ public class EnemyFollowPlayer : MonoBehaviour
     }
    void attacking()
     {
-        rb.velocity = Vector3.zero;
+        rb.linearVelocity = Vector3.zero;
         if (targetFinder.Target == null) return;
         target = targetFinder.Target.transform;
 
@@ -204,7 +204,7 @@ public class EnemyFollowPlayer : MonoBehaviour
     void Jump(float dir)
     {
         Debug.Log("jumped");
-        rb.velocity = new Vector2(rb.velocity.x, 0f);
+        rb.linearVelocity = new Vector2(rb.linearVelocity.x, 0f);
 
         rb.AddForce(Vector2.up * jumpPower, ForceMode2D.Impulse);
         rb.AddForce(Vector2.right * dir * forwardJumpBoost, ForceMode2D.Impulse);

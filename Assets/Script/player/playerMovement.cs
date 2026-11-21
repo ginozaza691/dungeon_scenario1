@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -77,7 +77,7 @@ public class PlayerMovement : MonoBehaviour
         {
             
             playerMoveentAnimation.SetBool("jump", IsGrounded.IsGrounded);
-            rb.velocity = new Vector2(rb.velocity.x, jumpPower);
+            rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpPower);
             if (IsGrounded.isPlatformAboveHead)
             {
                  Collider2D platformCollider = IsGrounded.hitplatform;
@@ -131,7 +131,7 @@ public class PlayerMovement : MonoBehaviour
     {
         switch (this.State.botPlayerState){
         case BotPlayerState.playingcharecter:
-           rb.velocity = new Vector2(horizontal * speed, rb.velocity.y);
+           rb.linearVelocity = new Vector2(horizontal * speed, rb.linearVelocity.y);
             break;
         }
         

@@ -16,5 +16,5 @@ public class CharacterSO : ScriptableObject
     public float chaBaseDfs;
     public float meleeSpeed;
     public float walkSpeed;
-    //public ChaSkill chabaseSkill; 
+    public int turnPointPlayer;
 }

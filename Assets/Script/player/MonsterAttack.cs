@@ -42,7 +42,10 @@ public class MonsterAttack : MonoBehaviour
         if(swordCollider2D.TryGetComponent(out HealthManager healthManager)){
             healthManager.takingDamage(monsterbasedamage);
         }
-
+        if(swordCollider2D.TryGetComponent(out playerAutoplay playerAutoplay))
+            {
+                playerAutoplay.TakeStun(0.1f,0f,swordCollider2D.transform.position);
+            }
         }
     }
     public void attack(Animator ani,float meleeSpeed)

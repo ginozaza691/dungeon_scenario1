@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 
 namespace Pathfinding {
 	[AddComponentMenu("Pathfinding/GraphUpdateScene")]
@@ -291,16 +291,16 @@ namespace Pathfinding {
 
 		/// <summary>Draws some gizmos</summary>
 		void OnDrawGizmos () {
-			OnDrawGizmos(false);
+			DrawGizmos(false);
 		}
 
 		/// <summary>Draws some gizmos</summary>
 		void OnDrawGizmosSelected () {
-			OnDrawGizmos(true);
+			DrawGizmos(true);
 		}
 
 		/// <summary>Draws some gizmos</summary>
-		void OnDrawGizmos (bool selected) {
+		void DrawGizmos (bool selected) {
 			Color c = selected ? new Color(227/255f, 61/255f, 22/255f, 1.0f) : new Color(227/255f, 61/255f, 22/255f, 0.9f);
 
 			if (selected) {

@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -45,7 +45,10 @@ namespace cherrydev
 
         private bool _isDialogStarted;
         private bool _isCurrentSentenceSkipped;
+        // อ่านเฉพาะในบล็อก #if UNITY_LOCALIZATION — ปิด warning ว่าเขียนแต่ไม่ถูกใช้
+#pragma warning disable 0414
         private bool _isCurrentSentenceTyping;
+#pragma warning restore 0414
 
         private readonly List<string> _boundFunctionNames = new();
 

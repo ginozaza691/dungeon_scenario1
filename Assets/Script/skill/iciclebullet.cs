@@ -1,4 +1,4 @@
-using System.Collections;
+﻿using System.Collections;
 using System.Collections.Generic;
 using Unity.Burst.Intrinsics;
 using UnityEngine;
@@ -35,7 +35,7 @@ public class iciclebullet : MonoBehaviour
             // (แถม) ถ้าอยากให้กระสุนหยุดวิ่งตอนชน ให้เซ็ตความเร็วเป็น 0 ตรงนี้ได้เลยครับ
             if (rb != null)
             {
-                rb.velocity = Vector2.zero;
+                rb.linearVelocity = Vector2.zero;
             }
         }
     }

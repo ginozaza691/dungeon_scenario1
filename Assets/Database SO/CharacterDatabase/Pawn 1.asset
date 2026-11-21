@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Pawn 1
   m_EditorClassIdentifier: 
   chaIcon: {fileID: 21300000, guid: 202f2f1eaa743274cb5b1ca6449631dc, type: 3}
-  chaId: Cha_Pawn_01
+  chaId: Cha_Pawn_02
   chaModel: {fileID: 5959414713011352983, guid: 330d510de1c390f4ca1549461855b7ec, type: 3}
   chaName: Pawn1
   chaBaseHp: 1000

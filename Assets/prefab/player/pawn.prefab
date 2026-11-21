@@ -294,8 +294,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   defaultq: {x: 0, y: 0, z: 0, w: 0}
-  playerMove: {fileID: 525256747314359401}
-  playerAttack: {fileID: 7576810247101230207}
+  playerMove: {fileID: 0}
+  playerAttack: {fileID: 0}
   piwpiwShootingPoint: {fileID: 5527133897145404582}
   skillSo: {fileID: 0}
   skillRange: 0
@@ -463,19 +463,11 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 424789964225927375}
-  - component: {fileID: 4310214425277400142}
-  - component: {fileID: 4640067794670448112}
-  - component: {fileID: 525256747314359401}
-  - component: {fileID: 7576810247101230207}
-  - component: {fileID: 8840007667224875259}
-  - component: {fileID: 5238775039715603097}
-  - component: {fileID: 9109637642304034005}
-  - component: {fileID: 6925338647875478254}
-  - component: {fileID: 5068057623403841069}
-  - component: {fileID: 3882793558486483435}
-  - component: {fileID: 695436666050941889}
-  - component: {fileID: -5631862129123435987}
-  - component: {fileID: -25042524936721092}
+  - component: {fileID: 5914772123123611796}
+  - component: {fileID: 2116920807761998610}
+  - component: {fileID: 7023026475022867652}
+  - component: {fileID: 6411151083266826613}
+  - component: {fileID: -4832763480633024426}
   m_Layer: 9
   m_Name: pawn
   m_TagString: Player
@@ -493,7 +485,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: -0.38, y: 0, z: 0}
-  m_LocalScale: {x: 0.15, y: 0.15, z: 0}
+  m_LocalScale: {x: 0.08, y: 0.08, z: 0}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 8398846465912346263}
@@ -502,79 +494,7 @@ Transform:
   - {fileID: 7854857894019958873}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!50 &4310214425277400142
-Rigidbody2D:
-  serializedVersion: 4
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5959414713011352983}
-  m_BodyType: 0
-  m_Simulated: 1
-  m_UseFullKinematicContacts: 0
-  m_UseAutoMass: 0
-  m_Mass: 1
-  m_LinearDrag: 0
-  m_AngularDrag: 0
-  m_GravityScale: 4
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_Interpolate: 1
-  m_SleepingMode: 0
-  m_CollisionDetection: 1
-  m_Constraints: 4
---- !u!61 &4640067794670448112
-BoxCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5959414713011352983}
-  m_Enabled: 1
-  m_Density: 1
-  m_Material: {fileID: 6200000, guid: 4143c36e594970a4c8f5877eedbec75d, type: 2}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ForceSendLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ForceReceiveLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ContactCaptureLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_CallbackLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_IsTrigger: 0
-  m_UsedByEffector: 0
-  m_UsedByComposite: 0
-  m_Offset: {x: 0.024282932, y: 0.18737686}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 3.84, y: 2.16}
-    newSize: {x: 3.84, y: 2.16}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  serializedVersion: 2
-  m_Size: {x: 4.5485945, y: 5.8818693}
-  m_EdgeRadius: 0
---- !u!114 &525256747314359401
+--- !u!114 &5914772123123611796
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -583,19 +503,20 @@ MonoBehaviour:
   m_GameObject: {fileID: 5959414713011352983}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4f2cd47d133d4a249b5222ba8ae37aff, type: 3}
+  m_Script: {fileID: 11500000, guid: 8516ee7277a99454785e4d1f8a8bec7e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  playerStatus: {fileID: -5631862129123435987}
-  speed: 8
-  jumpPower: 20
-  visualRoot: {fileID: 7854857894019958873}
-  IsGrounded: {fileID: 5238775039715603097}
-  State: {fileID: 695436666050941889}
-  rb: {fileID: 4310214425277400142}
-  playerMoveentAnimation: {fileID: 6783719108263988356}
-  baseScaleX: 0
---- !u!114 &7576810247101230207
+  cell: {x: 0, y: 0}
+  isPlayerPiece: 1
+  pieceType: 6
+  straightRange: 1
+  diagonalRange: 0
+  canMoveStraight: 1
+  canMoveDiagonal: 0
+  canMoveKnightStyle: 0
+  manager: {fileID: 0}
+  hasMovedThisTurn: 0
+--- !u!114 &2116920807761998610
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -604,23 +525,13 @@ MonoBehaviour:
   m_GameObject: {fileID: 5959414713011352983}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: bb730e290a6c21a4dbcffc7d7603a313, type: 3}
+  m_Script: {fileID: 11500000, guid: 676b651dcd8bab84aa7e1d5ef97b466b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  playerStatus: {fileID: -5631862129123435987}
-  Skill: {fileID: 11400000, guid: 311653bfe4fc79a4fbaf3beefc51754d, type: 2}
-  Ultimate: {fileID: 11400000, guid: 4e37676b22dbe824ba8c47cb286e03e6, type: 2}
-  bullet: {fileID: 0}
-  piwpiwpoint: {fileID: 0}
-  attkanimator: {fileID: 6783719108263988356}
-  meleeSpeed: 1
-  playerbasedamage: 100
-  swordCollider2D: {fileID: 5367382132412575273}
-  skilluse: {fileID: 1546550334084818721}
-  ultimatedmg: 0
-  ultimateCoolDown: 0
-  totalDmg: 0
---- !u!114 &8840007667224875259
+  normalAttack: {fileID: 11400000, guid: ff3517a1bb7138042ad376fa9e4e1bfd, type: 2}
+  skill2: {fileID: 0}
+  ultimate: {fileID: 0}
+--- !u!114 &7023026475022867652
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -629,40 +540,16 @@ MonoBehaviour:
   m_GameObject: {fileID: 5959414713011352983}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8d39751656929c543a35c29f2187f45e, type: 3}
+  m_Script: {fileID: 11500000, guid: 3baef33f0a087054d9ec1954388c88f3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  playerStatus: {fileID: -5631862129123435987}
-  startWalkBuffer: 0.5
-  State: {fileID: 695436666050941889}
-  animator: {fileID: 6783719108263988356}
-  followIndex: 3
-  speed: 8
-  visualRoot: {fileID: 7854857894019958873}
-  fireRate: 0
-  nextFireTime: 0
-  target: {fileID: 0}
-  srd: {fileID: 7214629246376201141}
-  rb: {fileID: 4310214425277400142}
-  lineofsite: 10
-  isLeader: 0
-  AttackRange: 0.8
-  bullet: {fileID: 0}
-  bulletParent: {fileID: 0}
-  playerSwich: {fileID: 0}
-  jumpPower: 10
-  forwardJumpBoost: 2
-  groundCheck: {fileID: 8398846465912346263}
-  groundAheadCheck: {fileID: 7747664435961592968}
-  groundLayer:
-    serializedVersion: 2
-    m_Bits: 8512
-  offsetX: 0.6
-  stopDistance: 0.5
-  aIPath: {fileID: 6925338647875478254}
-  moveDir: 0
-  targetFinder: {fileID: 3882793558486483435}
---- !u!114 &5238775039715603097
+  playerStatus_Chess: {fileID: 6411151083266826613}
+  attackStyle: 0
+  damageMultiplier: 1
+  damageBonus: 0
+  _finalDamage: 0
+  _attackerName: 
+--- !u!114 &6411151083266826613
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -671,166 +558,20 @@ MonoBehaviour:
   m_GameObject: {fileID: 5959414713011352983}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f6b0a89c0f6cd784397f93e8d51f1193, type: 3}
+  m_Script: {fileID: 11500000, guid: 50ecbcf123a07e0458520c5caaade2d8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  IsGrounded: 1
-  isGroundedOnPlatform: 0
-  isPlatformAboveHead: 0
-  groundCheck: {fileID: 3844647677114154408}
-  headCheck: {fileID: 3735769766819099772}
-  groundLayer:
-    serializedVersion: 2
-    m_Bits: 8640
-  radius: 0.2
-  hitground: {fileID: 0}
-  hitplatform: {fileID: 0}
---- !u!114 &9109637642304034005
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5959414713011352983}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 373b52eb9bf8c40f785bb6947a1aee66, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  version: 1
-  drawGizmos: 1
-  detailedGizmos: 1
-  startEndModifier:
-    addPoints: 0
-    exactStartPoint: 3
-    exactEndPoint: 3
-    useRaycasting: 0
-    mask:
-      serializedVersion: 2
-      m_Bits: 4294967295
-    useGraphRaycasting: 0
-  traversableTags: -1
-  tagPenalties: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
-  graphMask:
-    value: -1
---- !u!114 &6925338647875478254
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5959414713011352983}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f6eb1402c17e84a9282a7f0f62eb584f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  version: 5
-  radius: 0.5
-  height: 2
-  canMove: 1
-  maxSpeed: 8
-  gravity: {x: NaN, y: NaN, z: NaN}
-  groundMask:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  centerOffsetCompatibility: NaN
-  repathRateCompatibility: NaN
-  canSearchCompability: 0
-  orientation: 1
-  enableRotation: 0
-  autoRepath:
-    mode: 2
-    interval: 0.5
-    sensitivity: 10
-    maximumInterval: 2
-    visualizeSensitivity: 0
-  targetCompatibility: {fileID: 0}
-  maxAcceleration: 10
-  rotationSpeed: 360
-  slowdownDistance: 0.6
-  pickNextWaypointDist: 1.3
-  endReachedDistance: 0.8
-  alwaysDrawGizmos: 0
-  slowWhenNotFacingTarget: 1
-  whenCloseToDestination: 0
-  constrainInsideGraph: 0
---- !u!114 &5068057623403841069
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5959414713011352983}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c9679e68a0f1144e79c664d9a11ca121, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  version: 1
-  target: {fileID: 0}
---- !u!114 &3882793558486483435
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5959414713011352983}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5c923e4f68ca6a54ab1144d493cd15ad, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  Callback: 0
-  Target: {fileID: 0}
-  radius: 10
-  entityLayer:
-    serializedVersion: 2
-    m_Bits: 256
-  gfx: {fileID: 424789964225927375}
-  Tag: Enemy
-  aIDestinationSetter: {fileID: 5068057623403841069}
---- !u!114 &695436666050941889
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5959414713011352983}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d47350cbf796c4b438e957f6dd157d4e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  aIPath: {fileID: 6925338647875478254}
-  playerAutoplay: {fileID: 8840007667224875259}
-  playerMovement: {fileID: 525256747314359401}
-  botPlayerState: 0
-  skillState: 0
-  Target: {fileID: 0}
-  TargetFinder: {fileID: 3882793558486483435}
---- !u!114 &-5631862129123435987
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5959414713011352983}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0bed08978f992d44dbdf06f7103f67e0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  chaIcon: {fileID: 0}
-  characterSO: {fileID: 11400000, guid: ccdf14ff91725e14b96700773d515e44, type: 2}
-  maxHealth: 0
-  damge: 0
-  defence: 0
-  meleeSpeed: 0
-  walkspeed: 0
-  totalDmg: 0
-  Name: 
---- !u!114 &-25042524936721092
+  characterData: {fileID: 11400000, guid: ccdf14ff91725e14b96700773d515e44, type: 2}
+  _icon: {fileID: 0}
+  _id: 
+  _chaName: 
+  _maxHp: 0
+  _currentHp: 0
+  _baseDamage: 0
+  _baseDefense: 0
+  _meleeSpeed: 0
+  _walkSpeed: 0
+--- !u!114 &-4832763480633024426
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -847,7 +588,7 @@ MonoBehaviour:
   healthAmount: 0
   maxHealth: 0
   HealthPotionManager_: {fileID: 0}
-  playerStatus_: {fileID: -5631862129123435987}
+  playerStatus_: {fileID: 6411151083266826613}
 --- !u!1 &7139632789323832007
 GameObject:
   m_ObjectHideFlags: 0
@@ -951,8 +692,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 781e6e827e920754e9f2001e10d7e233, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  playerMovement: {fileID: 525256747314359401}
-  rb: {fileID: 4310214425277400142}
+  playerMovement: {fileID: 0}
+  rb: {fileID: 0}
 --- !u!1 &8722711858468386956
 GameObject:
   m_ObjectHideFlags: 0

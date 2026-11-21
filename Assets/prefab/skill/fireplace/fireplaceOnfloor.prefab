@@ -205,9 +205,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   SanderName: 
+  Target: {fileID: 0}
   speed: 0
   animator: {fileID: 6102169186319956203}
-  rocketTime: 2
+  cooldown: 0
   timeBeforeDispear: 5
   rocketDamage: 20
   skillRange: 0

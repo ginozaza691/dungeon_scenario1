@@ -9,7 +9,8 @@ public enum BotPlayerState
     ready,
     moving,
     attacking,
-    playingcharecter
+    playingcharecter,
+    Stunned
 }
 public enum skillState
 {

@@ -1,4 +1,4 @@
-using System.Collections;
+﻿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -21,7 +21,7 @@ public class PlayerBulletScript : MonoBehaviour
         bulletRB = GetComponent<Rigidbody2D>();
         
 
-        bulletRB.velocity = new Vector2(directionX * speed, 0);
+        bulletRB.linearVelocity = new Vector2(directionX * speed, 0);
         
 
         Destroy(this.gameObject, timeleft);    

@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using UnityEditor;
 using UnityEditor.Callbacks;
@@ -105,7 +105,7 @@ namespace cherrydev
         [OnOpenAsset(0)]
         public static bool OnDoubleClickAsset(int instanceID, int line)
         {
-            DialogNodeGraph nodeGraph = EditorUtility.InstanceIDToObject(instanceID) as DialogNodeGraph;
+            DialogNodeGraph nodeGraph = EditorUtility.EntityIdToObject(instanceID) as DialogNodeGraph;
 
             if (_currentNodeGraph != null)
                 SetUpNodes();

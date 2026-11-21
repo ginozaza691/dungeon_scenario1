@@ -1,14 +1,14 @@
-using System.Reflection.Emit;
+﻿using System.Reflection.Emit;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Animations;
 using Pathfinding;
 using System;
-using UnityEngine.Analytics;
 
 public class playerAutoplay : MonoBehaviour
 {
+    private float stunTimer = 0f;
     [SerializeField]private PlayerStatus playerStatus;
     [SerializeField]float startWalkBuffer = 0.5f;
 playerAttack PlayerAttack;
@@ -87,9 +87,18 @@ void Start()
         case BotPlayerState.playingcharecter:
             PlayingCharacterState();
             break;
+        case BotPlayerState.Stunned:
+            StunnedState();
+            break;
+            }
     }
-    }
-    void Update()
+
+    private void StunnedState()
+    {
+        aIPath.enabled = false;
+    }
+
+    void Update()
 {
 speed = playerStatus.walkspeed;
         if (Input.GetKeyDown(KeyCode.S) && IsGrounded_.isPlatformAboveHead)
@@ -115,7 +124,7 @@ public bool outOfRange()
 public void TeleportToTarget(Vector3 targetPos)
 {
 
-    rb.velocity = Vector2.zero;
+    rb.linearVelocity = Vector2.zero;
     
 
     transform.position = targetPos;
@@ -190,7 +199,7 @@ private void MovingState()
 
         LookAtTarget();
 
-        // 🌟 อนุญาตให้ AIPath ทำงานก็ต่อเมื่อไม่ได้ติดสถานะ Pause (กระโดด)
+
         if (!isAIPathPaused)
         {
             aIPath.enabled = true;
@@ -211,19 +220,18 @@ private void MovingState()
             }
         }
 
-        // 🌟 รวมเงื่อนไขกระโดด (ข้ามหลุม หรือ ข้ามเนินสูง)
         bool shouldJump = IsGrounded() && IsLedgeAhead();
         
-        // ถ้าต้องกระโดด และ ไม่ได้ติดคูลดาวน์ Pause อยู่
+
         if ((shouldJump || diffY > 1.5f) && IsGrounded() && !isAIPathPaused) 
         {
-            StartCoroutine(PauseAIPathRoutine(1.2f)); // สั่งปิด 0.5 วินาที
+            StartCoroutine(PauseAIPathRoutine(1.2f)); 
             Jump(Mathf.Sign(diffX));
         }
     }
 
 
-    // ===================== GROUND =====================
+
     
     bool IsLedgeAhead()
     {
@@ -236,17 +244,17 @@ private void MovingState()
 
         return !hit;
     }
-    // ===================== JUMP =====================
+
     void Jump(float dir)
     {
-        rb.velocity = new Vector2(rb.velocity.x, 0f);
+        rb.linearVelocity = new Vector2(rb.linearVelocity.x, 0f);
 
         rb.AddForce(Vector2.up * jumpPower, ForceMode2D.Impulse);
         rb.AddForce(Vector2.right * dir * forwardJumpBoost, ForceMode2D.Impulse);
     }
 
 
-    // ===================== GROUND =====================
+ 
     bool IsGrounded()
     {
         if(Physics2D.OverlapCircle(groundCheck.position, 0.2f, groundLayer))
@@ -273,7 +281,7 @@ public void SetFacing(bool faceRight)
 }
 
 
-    // ===================== DEBUG =====================
+   
     void OnDrawGizmos()
     {
         if (groundAheadCheck != null)
@@ -334,12 +342,12 @@ void IdleState()
     if (dist > stopDistance && IsGrounded())
     {
  
-        rb.velocity = new Vector2(moveDir * speed, rb.velocity.y);
+        rb.linearVelocity = new Vector2(moveDir * speed, rb.linearVelocity.y);
     }
     else if (IsGrounded())
     {
 
-        rb.velocity = new Vector2(0, rb.velocity.y);
+        rb.linearVelocity = new Vector2(0, rb.linearVelocity.y);
     }
 
 
@@ -381,11 +389,11 @@ void IdleState()
 
     if (currentWalkingState && IsGrounded())
     {
-        rb.velocity = new Vector2(moveDir * speed, rb.velocity.y);
+        rb.linearVelocity = new Vector2(moveDir * speed, rb.linearVelocity.y);
     }
     else if (IsGrounded())
     {
-        rb.velocity = new Vector2(0, rb.velocity.y);
+        rb.linearVelocity = new Vector2(0, rb.linearVelocity.y);
     }
 
 
@@ -398,12 +406,57 @@ private void LookAtTarget()
     bool targetIsRight = target.position.x > transform.position.x;
     SetFacing(targetIsRight);
 }
-// ===================== COROUTINE =====================
+
     private IEnumerator PauseAIPathRoutine(float time)
     {
         isAIPathPaused = true;
-        aIPath.enabled = false;   // ปิด AIPath
-        yield return new WaitForSeconds(time); // รอเวลา 0.5 วินาที
-        isAIPathPaused = false;   // ปลดล็อคให้ระบบอื่นเปิด AIPath กลับมาได้
+        aIPath.enabled = false;  
+        yield return new WaitForSeconds(time); 
+        isAIPathPaused = false;   
     }
+
+public void TakeStun(float duration, float knockbackForce, Vector2 attackerPosition)
+{
+
+    State.botPlayerState = BotPlayerState.Stunned;
+    stunTimer = duration;
+
+   
+    if (aIPath != null) aIPath.enabled = false;
+
+
+    if (rb != null)
+    {
+        rb.linearVelocity = Vector2.zero;
+        Vector2 knockbackDir = ((Vector2)transform.position - attackerPosition).normalized;
+  
+        rb.AddForce(new Vector2(knockbackDir.x, 0.1f).normalized * knockbackForce, ForceMode2D.Impulse);
+    }
+
+
+    if (animator != null)
+    {
+        animator.SetTrigger("Hurt");
+        animator.SetBool("isStunned", true);
+    }
+}
+
+
+private void Stunned()
+{
+
+    stunTimer -= Time.deltaTime;
+
+   
+    if (stunTimer <= 0f)
+    {
+   
+        if (animator != null) animator.SetBool("isStunned", false);
+
+        if (aIPath != null) aIPath.enabled = true;
+
+
+        State.botPlayerState = BotPlayerState.Idle; 
+    }
+}
 }

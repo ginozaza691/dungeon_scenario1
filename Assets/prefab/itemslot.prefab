@@ -89,7 +89,7 @@ GameObject:
   - component: {fileID: 2929556494738512873}
   - component: {fileID: 1911295609275026813}
   m_Layer: 5
-  m_Name: ItemSlot
+  m_Name: itemslot
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

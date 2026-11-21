@@ -15,15 +15,10 @@ public float speedMonster;
 public float meleeSpeed;
 public Sprite spriteMonster;
 public Sprite monsterIcon;
-public Animator animatorMonster;
 public MonsterSO monsterSO;
-public MonsterHealthBar monsterHealthBar;
-public TMP_Text tMPro;
+
 private void Start() {
-tMPro.text = monsterSO.monsterName;
 healthMonster = monsterSO.healthMonster;   
-monsterHealthBar.maxHealth = healthMonster;
-monsterHealthBar.healthAmount = healthMonster;
 defenseMonster = monsterSO.defenseMonster;
 damgeMonster = monsterSO.damgeMonster;
 spriteMonster = monsterSO.spriteMonster;

@@ -9,7 +9,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 0}
+  m_Script: {fileID: 11500000, guid: 5fa2037d3a28fed48907943e88df2f7c, type: 3}
   m_Name: Sword
   m_EditorClassIdentifier: Assembly-CSharp::WeaponSO
   itemId: 0
@@ -20,3 +20,6 @@ MonoBehaviour:
   itemType: 2
   slotType: 1
   damage: 10
+  category: 2
+  buffStat: 0
+  buffAmount: 0

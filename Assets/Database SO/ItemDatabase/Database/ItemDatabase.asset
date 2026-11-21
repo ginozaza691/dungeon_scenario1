@@ -13,7 +13,6 @@ MonoBehaviour:
   m_Name: ItemDatabase
   m_EditorClassIdentifier: 
   items:
-  - {fileID: 11400000, guid: 1e453176dca99ad4bb2c570f64e68e30, type: 2}
   - {fileID: 11400000, guid: 93de13ec5a4e6eb44be48cf68996be67, type: 2}
-  - {fileID: 11400000, guid: dc1d9b53c92215442acbd8045f3ed726, type: 2}
-  - {fileID: 11400000, guid: b30487344e67b8c45afadaed5b678baf, type: 2}
+  - {fileID: 11400000, guid: 0692b777597a01b439beb31b170bec4b, type: 2}
+  - {fileID: 11400000, guid: 87db30a5e1c88a84781c5e3f3f02e19a, type: 2}

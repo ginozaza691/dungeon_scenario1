@@ -1,4 +1,4 @@
-using System.Collections;
+﻿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -19,7 +19,7 @@ public Animator animator;
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
-        rb.velocity = (minus*transform.right) * speed;
+        rb.linearVelocity = (minus*transform.right) * speed;
         Destroy(gameObject,rocketTime);
     }
 
